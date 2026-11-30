@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>هاتها بجملتها | منصة الشراء التعاوني</title>
+  <title>هاتها بجملتها | سوق الشراء الجماعي وتكسير الأسعار</title>
   <style>
     :root {
       --primary: #0f766e;
@@ -22,18 +22,125 @@
     body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
 
     header {
-      background: var(--primary);
+      background: linear-gradient(135deg, #0d5c55 0%, #0f766e 55%, #115e59 100%);
       color: #fff;
-      padding: 1rem 1.5rem;
+      padding: 1rem 1.4rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(13, 92, 85, 0.22);
     }
-    header h1 { margin: 0; font-size: 1.4rem; }
-    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    /* لوجو هاتها بجملتها الاحترافي */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.5);
+      flex-shrink: 0;
+    }
+    .logo-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .logo-title {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .logo-title span {
+      color: #fde68a;
+    }
+    .logo-tagline {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: #e6fffa;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    /* الجزء الأوسط داخل الهيدر: شارة اتصال صغيرة + بحث */
+    .header-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 260px;
+      max-width: 520px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+    .dot.online { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+
+    .header-search-wrap {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 9px;
+      padding: 2px 4px 2px 8px;
+      flex: 1;
+      min-width: 190px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .header-search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 0.42rem 0.45rem;
+      font-size: 0.86rem;
+      color: var(--text);
+      background: transparent;
+      min-width: 0;
+    }
+    .header-search-clear {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 0.22rem 0.5rem;
+      font-size: 0.75rem;
+      border-radius: 6px;
+    }
+
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; flex-shrink: 0; }
 
     button {
       cursor: pointer;
@@ -46,48 +153,35 @@
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
+    .btn-back-store {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.72rem 1.4rem;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
+    }
+    .btn-back-store:hover { background: var(--primary-dark); transform: translateY(-1px); }
     .btn-accent { background: var(--accent); color: #111; }
     .btn-accent:hover { filter: brightness(0.95); }
     .btn-outline { background: transparent; border: 1px solid #fff; color: #fff; }
     .btn-outline:hover { background: rgba(255,255,255,0.15); }
-    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.82rem; }
+    .btn-sm { padding: 0.38rem 0.75rem; font-size: 0.82rem; }
     .btn-wa { background: var(--whatsapp); color: #fff; }
     .btn-sms { background: #2563eb; color: #fff; }
     .btn-push { background: #7c3aed; color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
 
-    .container { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
-
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 0.6rem 1rem;
-      border-radius: 10px;
-      margin-bottom: 1rem;
-      font-size: 0.85rem;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #94a3b8;
-      margin-left: 6px;
-    }
-    .dot.online { background: var(--success); }
+    .container { max-width: 1120px; margin: 1.15rem auto 2rem; padding: 0 1rem; }
 
     .saved-user-bar {
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
       color: #065f46;
-      padding: 0.75rem 1rem;
+      padding: 0.7rem 1rem;
       border-radius: 10px;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -95,6 +189,96 @@
       gap: 8px;
       font-size: 0.9rem;
     }
+
+    .category-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 1rem;
+      scrollbar-width: thin;
+    }
+    .cat-pill {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .hero-carousel {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #0f766e, #115e59);
+      color: #fff;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.16);
+      min-height: 155px;
+      display: flex;
+      align-items: center;
+    }
+    .carousel-slide {
+      width: 100%;
+      padding: 1.35rem 3.2rem;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .carousel-slide.active { display: flex; }
+    .carousel-tag {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .carousel-slide h3 { margin: 0; font-size: 1.2rem; }
+    .carousel-slide p { margin: 0; font-size: 0.9rem; opacity: 0.92; max-width: 720px; }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.45);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      padding: 0;
+      font-size: 1rem;
+      line-height: 34px;
+      text-align: center;
+    }
+    .carousel-arrow.prev { right: 10px; }
+    .carousel-arrow.next { left: 10px; }
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+      padding: 0;
+    }
+    .carousel-dot.active { background: #f59e0b; width: 20px; border-radius: 999px; }
 
     .grid {
       display: grid;
@@ -139,6 +323,17 @@
       background: rgba(15, 23, 42, 0.78);
       color: #fff;
       font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .cat-mini-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(15, 118, 110, 0.9);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
     }
@@ -231,11 +426,11 @@
       border: 1px solid var(--border);
     }
 
-    /* عارض الصور مع تكبير وتصغير وتقليب */
+    /* عارض الصور مع سحب يمين/يسار + تكبير + تصغير */
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.92);
+      background: rgba(2, 6, 23, 0.94);
       display: none;
       flex-direction: column;
       justify-content: space-between;
@@ -262,17 +457,21 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: auto;
+      overflow: hidden;
       position: relative;
       margin: 0.75rem 0;
+      touch-action: pan-y;
+      cursor: grab;
     }
+    .lightbox-stage:active { cursor: grabbing; }
     .lightbox-img {
       max-width: 92%;
-      max-height: 75vh;
+      max-height: 74vh;
       object-fit: contain;
       border-radius: 10px;
       transition: transform 0.2s ease;
       user-select: none;
+      -webkit-user-drag: none;
     }
     .lightbox-bottom {
       display: flex;
@@ -282,8 +481,25 @@
       flex-wrap: wrap;
     }
 
+    /* شريط العودة لمكتبة السلع ثابت في مكانه داخل الإدارة */
     .admin-section { display: none; }
     .admin-section.active { display: block; }
+    .admin-sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
     .panel-box {
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
       padding: 1.25rem; margin-bottom: 1.5rem;
@@ -311,10 +527,38 @@
 <body>
 
 <header>
-  <div>
-    <h1>هاتها بجملتها</h1>
-    <small style="opacity:0.9;">نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد</small>
+  <a href="#storeView" onclick="switchToStore(); return false;" class="brand-logo" aria-label="هاتها بجملتها">
+    <div class="logo-mark" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+        <path d="M3 6h18"></path>
+        <path d="M12 11v6"></path>
+        <path d="M9 14h6"></path>
+      </svg>
+    </div>
+    <div class="logo-text-group">
+      <h1 class="logo-title">هاتها <span>بجملتها</span></h1>
+      <span class="logo-tagline">نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد</span>
+    </div>
+  </a>
+
+  <div class="header-center">
+    <span class="conn-pill" id="connPill">
+      <span class="dot" id="connDot"></span>
+      <span id="connText">جاري الاتصال...</span>
+    </span>
+    <div class="header-search-wrap">
+      <input
+        type="text"
+        id="searchInput"
+        class="header-search-input"
+        placeholder="ابحث عن سلعة أو منطقة..."
+        oninput="renderProducts()"
+      />
+      <button type="button" class="header-search-clear" onclick="clearSearch()">مسح</button>
+    </div>
   </div>
+
   <div class="header-actions">
     <button class="btn-outline btn-sm" onclick="requestPushPermission()">تفعيل إشعارات العروض</button>
     <button class="btn-accent btn-sm" onclick="openAdminGate()">بوابة الإدارة / إضافة سلعة</button>
@@ -322,11 +566,6 @@
 </header>
 
 <div class="container">
-  <div class="status-bar">
-    <span><span class="dot" id="connDot"></span><span id="connText">جاري الاتصال بقاعدة البيانات...</span></span>
-    <span style="color:var(--muted);">حفظ مباشر ومستمر على السيرفر</span>
-  </div>
-
   <div class="saved-user-bar" id="savedUserBar" style="display:none;">
     <span id="savedUserText"></span>
     <button class="btn-sm" style="background:#d1fae5; color:#065f46;" onclick="clearSavedUser()">تغيير البيانات</button>
@@ -334,17 +573,56 @@
 
   <!-- واجهة مكتبة السلع -->
   <div id="storeView">
-    <h2 style="margin-top:0;">السلع المتاحة للتجميع حالياً</h2>
+    <!-- شريط الأقسام (Navigator) -->
+    <nav class="category-nav" aria-label="أقسام المنتجات" id="categoryNav">
+      <button type="button" class="cat-pill active" data-cat="الكل" onclick="selectCategory('الكل')">الكل</button>
+      <button type="button" class="cat-pill" data-cat="بقالة" onclick="selectCategory('بقالة')">بقالة</button>
+      <button type="button" class="cat-pill" data-cat="صيدلية" onclick="selectCategory('صيدلية')">صيدلية</button>
+      <button type="button" class="cat-pill" data-cat="مطاعم" onclick="selectCategory('مطاعم')">مطاعم</button>
+      <button type="button" class="cat-pill" data-cat="أجهزة وموبايلات" onclick="selectCategory('أجهزة وموبايلات')">أجهزة وموبايلات</button>
+      <button type="button" class="cat-pill" data-cat="منزل ومطبخ" onclick="selectCategory('منزل ومطبخ')">منزل ومطبخ</button>
+      <button type="button" class="cat-pill" data-cat="عروض موسمية" onclick="selectCategory('عروض موسمية')">عروض موسمية</button>
+    </nav>
+
+    <!-- كاروسيل تلقائي كل 5 ثوانٍ -->
+    <section class="hero-carousel" id="heroCarousel" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()">
+      <div class="carousel-slide active">
+        <span class="carousel-tag">صفقات جملة حقيقية</span>
+        <h3>اجمع العدد مع جيرانك واكسر السعر</h3>
+        <p>كلما زاد عدد المشتركين في العرض اقتربنا من سعر الجملة المباشر مع استلام منظم في نقطة واضحة.</p>
+      </div>
+      <div class="carousel-slide">
+        <span class="carousel-tag">بقالة وصيدلية ومطاعم</span>
+        <h3>احتياجاتك اليومية والعروض المميزة في مكان واحد</h3>
+        <p>تنقّل بين الأقسام بسهولة، وابحث عن أي سلعة، واطّلع على صور المنتج بتفاصيلها قبل الحجز.</p>
+      </div>
+      <div class="carousel-slide">
+        <span class="carousel-tag">حجز سريع ومؤمّن</span>
+        <h3>اختر نقطة الاستلام أو اكتب عنوانك بضغطة واحدة</h3>
+        <p>بياناتك محفوظة على هاتفك لسرعة الحجز، وحجوزاتك مسجلة مباشرة على السيرفر دون فقدان.</p>
+      </div>
+
+      <button type="button" class="carousel-arrow prev" onclick="stepCarousel(-1)" aria-label="السابق">›</button>
+      <button type="button" class="carousel-arrow next" onclick="stepCarousel(1)" aria-label="التالي">‹</button>
+
+      <div class="carousel-dots" id="carouselDots">
+        <button type="button" class="carousel-dot active" onclick="goToSlide(0)" aria-label="شريحة 1"></button>
+        <button type="button" class="carousel-dot" onclick="goToSlide(1)" aria-label="شريحة 2"></button>
+        <button type="button" class="carousel-dot" onclick="goToSlide(2)" aria-label="شريحة 3"></button>
+      </div>
+    </section>
+
+    <h2 style="margin-top:0;" id="storeHeading">السلع المتاحة للتجميع حالياً</h2>
     <div class="grid" id="productsGrid"></div>
   </div>
 
   <!-- لوحة الإدارة -->
   <div id="adminView" class="admin-section">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:8px;">
-      <h2 style="margin:0;">لوحة إدارة هاتها بجملتها</h2>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="exportSubscribersCSV()">تصدير بيانات العملاء (CSV)</button>
-        <button class="btn-primary btn-sm" onclick="switchToStore()">العودة لمكتبة السلع</button>
+    <div class="admin-sticky-bar">
+      <h2 style="margin:0; font-size:1.15rem;">لوحة إدارة هاتها بجملتها</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b; padding:0.55rem 0.9rem;" onclick="exportSubscribersCSV()">تصدير العملاء (CSV)</button>
+        <button type="button" class="btn-back-store" onclick="switchToStore()">← العودة لمكتبة السلع</button>
       </div>
     </div>
 
@@ -355,6 +633,17 @@
           <div class="form-group">
             <label>اسم السلعة</label>
             <input type="text" id="pName" placeholder="مثال: عسل سدر طبيعي 1 كيلو" required />
+          </div>
+          <div class="form-group">
+            <label>القسم</label>
+            <select id="pCategory" required>
+              <option value="بقالة">بقالة</option>
+              <option value="صيدلية">صيدلية</option>
+              <option value="مطاعم">مطاعم</option>
+              <option value="أجهزة وموبايلات">أجهزة وموبايلات</option>
+              <option value="منزل ومطبخ">منزل ومطبخ</option>
+              <option value="عروض موسمية">عروض موسمية</option>
+            </select>
           </div>
           <div class="form-group">
             <label>السعر في السوق (جنيه)</label>
@@ -388,7 +677,7 @@
           <div class="img-upload-box">
             <input type="file" id="pImageFiles" accept="image/*" multiple onchange="handleProductImagesChange(event)" />
             <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
-              اختر صورة واحدة أو عدة صور؛ يستطيع المشتري التقليب والتكبير والتصغير بينها.
+              اختر صورة واحدة أو عدة صور؛ يستطيع المشتري سحبها يميناً ويساراً وتكبيرها وتصغيرها.
             </div>
             <div class="preview-gallery" id="previewGallery"></div>
             <div style="margin-top:8px;">
@@ -409,7 +698,7 @@
           <thead>
             <tr>
               <th>الصور</th>
-              <th>السلعة</th>
+              <th>السلعة والقسم</th>
               <th>السعر / المقدم</th>
               <th>العدد</th>
               <th>إجراء</th>
@@ -422,7 +711,7 @@
 
     <!-- جدول المسجلين -->
     <div class="panel-box">
-      <h3 style="margin-top:0;">قائمة المسجلين وإرسال التنبيهات (واتساب / SMS / إشعار)</h3>
+      <h3 style="margin-top:0;">قائمة المسجلين وإدارة العملاء والتنبيهات</h3>
       <div class="form-group" style="max-width:350px;">
         <label>تصفية حسب السلعة:</label>
         <select id="filterProductSelect" onchange="renderSubscribersTable()"></select>
@@ -435,7 +724,7 @@
               <th>رقم الموبايل</th>
               <th>السلعة المطلوبة</th>
               <th>حالة المقدم</th>
-              <th>إرسال تنبيه مباشر</th>
+              <th>تنبيه وحذف</th>
             </tr>
           </thead>
           <tbody id="subscribersTableBody"></tbody>
@@ -445,7 +734,7 @@
   </div>
 </div>
 
-<!-- عارض الصور المتعددة مع تكبير وتصغير وتقليب -->
+<!-- عارض الصور المتعددة مع سحب يمين/يسار + تكبير + تصغير -->
 <div class="lightbox-backdrop" id="imageLightbox">
   <div class="lightbox-top">
     <div>
@@ -460,13 +749,13 @@
     </div>
   </div>
 
-  <div class="lightbox-stage" id="lightboxStage">
+  <div class="lightbox-stage" id="lightboxStage" title="اسحب يميناً أو يساراً للتقليب بين الصور">
     <img id="lightboxImg" class="lightbox-img" alt="صورة السلعة" />
   </div>
 
   <div class="lightbox-bottom">
     <button type="button" class="btn-primary btn-sm" id="prevImgBtn" onclick="stepLightbox(-1)">الصورة السابقة</button>
-    <span id="zoomLabel" style="font-size:0.85rem; opacity:0.9;">التكبير: 100%</span>
+    <span id="zoomLabel" style="font-size:0.85rem; opacity:0.9;">التكبير: 100% • اسحب يمين/يسار</span>
     <button type="button" class="btn-primary btn-sm" id="nextImgBtn" onclick="stepLightbox(1)">الصورة التالية</button>
   </div>
 </div>
@@ -527,7 +816,7 @@
 <div class="modal-backdrop" id="adminGateModal">
   <div class="modal">
     <h3>دخول المصرح لهم (الإدارة)</h3>
-    <p style="font-size:0.88rem; color:var(--muted);">أدخل كود الصلاحية لإضافة سلع أو إدارة إشعارات العملاء</p>
+    <p style="font-size:0.88rem; color:var(--muted);">أدخل كود الصلاحية لإضافة سلع أو إدارة العملاء والإشعارات</p>
     <div class="form-group">
       <input type="password" id="adminCodeInput" placeholder="أدخل الكود..." />
     </div>
@@ -587,22 +876,28 @@
   let products = [];
   let subscribers = [];
   let uploadedImagesList = [];
+  let selectedCategory = "الكل";
   let savedUser = JSON.parse(localStorage.getItem("hb_saved_user")) || null;
 
   // حالة عارض الصور
   let lightboxImages = [];
   let lightboxIndex = 0;
   let lightboxZoom = 1;
+  let dragStartX = null;
+
+  // حالة الكاروسيل (تدوير تلقائي كل 5 ثوانٍ)
+  let currentSlide = 0;
+  let carouselPaused = false;
 
   onValue(connectedRef, (snap) => {
     const dot = document.getElementById("connDot");
     const text = document.getElementById("connText");
     if (snap.val() === true) {
       dot.classList.add("online");
-      text.textContent = "متصل لحظياً بالسيرفر";
+      text.textContent = "متصل لحظياً";
     } else {
       dot.classList.remove("online");
-      text.textContent = "جاري الاتصال بالسيرفر...";
+      text.textContent = "جاري الاتصال...";
     }
   });
 
@@ -631,6 +926,56 @@
     t.classList.add("show");
     setTimeout(() => t.classList.remove("show"), 3500);
   }
+
+  // التحكم في الكاروسيل كل 5 ثوانٍ
+  function renderCarousel() {
+    const slides = document.querySelectorAll(".carousel-slide");
+    const dots = document.querySelectorAll(".carousel-dot");
+    slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+    dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+  }
+
+  window.goToSlide = function (idx) {
+    const slides = document.querySelectorAll(".carousel-slide");
+    if (!slides.length) return;
+    currentSlide = (idx + slides.length) % slides.length;
+    renderCarousel();
+  };
+
+  window.stepCarousel = function (dir) {
+    goToSlide(currentSlide + dir);
+  };
+
+  window.pauseCarousel = function () {
+    carouselPaused = true;
+  };
+
+  window.resumeCarousel = function () {
+    carouselPaused = false;
+  };
+
+  setInterval(() => {
+    const storeVisible = document.getElementById("storeView").style.display !== "none";
+    if (!carouselPaused && storeVisible) {
+      stepCarousel(1);
+    }
+  }, 5000);
+
+  // البحث والأقسام
+  window.selectCategory = function (cat) {
+    selectedCategory = cat;
+    document.querySelectorAll(".cat-pill").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.cat === cat);
+    });
+    document.getElementById("storeHeading").textContent =
+      cat === "الكل" ? "السلع المتاحة للتجميع حالياً" : `قسم ${cat}`;
+    renderProducts();
+  };
+
+  window.clearSearch = function () {
+    document.getElementById("searchInput").value = "";
+    renderProducts();
+  };
 
   function getProductImages(p) {
     if (Array.isArray(p.images) && p.images.length > 0) return p.images;
@@ -714,7 +1059,7 @@
     renderUploadPreviews();
   };
 
-  // دوال عارض الصور (تقليب + تكبير + تصغير)
+  // عارض الصور: تقليب بالضغط أو السحب يمين/يسار + تكبير وتصغير
   window.openProductLightbox = function (productKey, startIndex = 0) {
     const p = products.find((x) => x.key === productKey);
     if (!p) return;
@@ -733,7 +1078,7 @@
     document.getElementById("lightboxCounter").textContent =
       `صورة ${lightboxIndex + 1} من ${lightboxImages.length}`;
     document.getElementById("zoomLabel").textContent =
-      `التكبير: ${Math.round(lightboxZoom * 100)}%`;
+      `التكبير: ${Math.round(lightboxZoom * 100)}% • اسحب يمين/يسار`;
 
     const hasMultiple = lightboxImages.length > 1;
     document.getElementById("prevImgBtn").style.display = hasMultiple ? "inline-block" : "none";
@@ -763,11 +1108,41 @@
     document.getElementById("imageLightbox").classList.remove("active");
   };
 
-  document.getElementById("lightboxStage").addEventListener("wheel", (e) => {
+  const stageEl = document.getElementById("lightboxStage");
+
+  stageEl.addEventListener("wheel", (e) => {
     if (!document.getElementById("imageLightbox").classList.contains("active")) return;
     e.preventDefault();
     zoomImage(e.deltaY < 0 ? 0.2 : -0.2);
   }, { passive: false });
+
+  function handleSwipeEnd(endX) {
+    if (dragStartX === null || lightboxImages.length <= 1) {
+      dragStartX = null;
+      return;
+    }
+    const diffX = endX - dragStartX;
+    dragStartX = null;
+    if (Math.abs(diffX) > 45) {
+      stepLightbox(diffX < 0 ? 1 : -1);
+    }
+  }
+
+  stageEl.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) dragStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  stageEl.addEventListener("touchend", (e) => {
+    if (e.changedTouches.length > 0) handleSwipeEnd(e.changedTouches[0].clientX);
+  });
+
+  stageEl.addEventListener("mousedown", (e) => {
+    dragStartX = e.clientX;
+  });
+
+  stageEl.addEventListener("mouseup", (e) => {
+    handleSwipeEnd(e.clientX);
+  });
 
   function updateSavedUserBar() {
     const bar = document.getElementById("savedUserBar");
@@ -790,19 +1165,31 @@
 
   function renderProducts() {
     const grid = document.getElementById("productsGrid");
+    const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
     grid.innerHTML = "";
 
-    if (products.length === 0) {
+    const filtered = products.filter((p) => {
+      const catMatch = selectedCategory === "الكل" || (p.category || "عروض موسمية") === selectedCategory;
+      const textMatch =
+        !query ||
+        String(p.name || "").toLowerCase().includes(query) ||
+        String(p.desc || "").toLowerCase().includes(query) ||
+        String(p.pickup || "").toLowerCase().includes(query) ||
+        String(p.category || "").toLowerCase().includes(query);
+      return catMatch && textMatch;
+    });
+
+    if (filtered.length === 0) {
       grid.innerHTML = `
         <div class="empty-state" style="grid-column:1/-1;">
-          <h3>لا توجد عروض مضافة حالياً</h3>
-          <p>ادخل إلى <strong>بوابة الإدارة / إضافة سلعة</strong> لإضافة أول عرض في هاتها بجملتها.</p>
+          <h3>لا توجد سلع مطابقة حالياً</h3>
+          <p>جرّب قسماً آخر أو كلمة بحث مختلفة، أو أضف سلعة جديدة من <strong>بوابة الإدارة</strong>.</p>
         </div>
       `;
       return;
     }
 
-    products.forEach((p) => {
+    filtered.forEach((p) => {
       const current = Number(p.current || 0);
       const target = Number(p.target || 1);
       const pct = Math.min(100, Math.round((current / target) * 100));
@@ -810,6 +1197,7 @@
       const saving = Number(p.marketPrice) - Number(p.groupPrice);
       const imgs = getProductImages(p);
       const coverSrc = imgs[0];
+      const catLabel = p.category || "عروض موسمية";
 
       const card = document.createElement("div");
       card.className = "card";
@@ -818,9 +1206,10 @@
           <span>وفّر ${saving} جنيه</span>
           <span>${remaining === 0 ? "اكتمل العدد!" : `باقي ${remaining} أفراد`}</span>
         </div>
-        <div class="card-img-wrap" onclick="openProductLightbox('${p.key}', 0)" title="اضغط للتكبير والتقليب">
+        <div class="card-img-wrap" onclick="openProductLightbox('${p.key}', 0)" title="اضغط لفتح الصورة وسحبها يمين/يسار">
           <img src="${coverSrc}" alt="${p.name}" class="card-img" />
-          <span class="img-count-pill">${imgs.length > 1 ? `${imgs.length} صور • اضغط للتقليب والتكبير` : "اضغط للتكبير"}</span>
+          <span class="cat-mini-tag">${catLabel}</span>
+          <span class="img-count-pill">${imgs.length > 1 ? `${imgs.length} صور • اسحب للتقليب والتكبير` : "اضغط للتكبير"}</span>
         </div>
         <div class="card-body">
           <h3 class="card-title">${p.name}</h3>
@@ -954,6 +1343,7 @@
       populateAdminFilters();
       renderAdminProductsTable();
       renderSubscribersTable();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       showToast("كود الوصول غير صحيح!");
     }
@@ -962,6 +1352,7 @@
     document.getElementById("adminView").classList.remove("active");
     document.getElementById("storeView").style.display = "block";
     renderProducts();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   window.addNewProduct = async function (e) {
@@ -973,6 +1364,7 @@
     try {
       const newProd = {
         name: document.getElementById("pName").value.trim(),
+        category: document.getElementById("pCategory").value,
         marketPrice: Number(document.getElementById("pMarketPrice").value),
         groupPrice: Number(document.getElementById("pGroupPrice").value),
         deposit: Number(document.getElementById("pDeposit").value),
@@ -1008,6 +1400,25 @@
     if (!confirm(msg)) return;
     await remove(ref(db, `products/${productKey}`));
     showToast("تم حذف السلعة مع الحفاظ على سجلات العملاء.");
+  };
+
+  window.deleteSubscriber = async function (subKey) {
+    const sub = subscribers.find((s) => s.key === subKey);
+    if (!sub) return;
+    const ok = confirm(`هل أنت متأكد من مسح العميل (${sub.name}) من قائمة المسجلين؟`);
+    if (!ok) return;
+
+    try {
+      await remove(ref(db, `subscribers/${subKey}`));
+      if (sub.productKey) {
+        const currentCountRef = ref(db, `products/${sub.productKey}/current`);
+        await runTransaction(currentCountRef, (val) => Math.max(0, (val || 0) - 1));
+      }
+      showToast(`تم مسح العميل ${sub.name} بنجاح.`);
+    } catch (err) {
+      console.error(err);
+      showToast("تعذر مسح العميل، حاول مرة أخرى.");
+    }
   };
 
   window.exportSubscribersCSV = function () {
@@ -1046,7 +1457,7 @@
           <img src="${imgs[0]}" alt="${p.name}" class="thumb-table" onclick="openProductLightbox('${p.key}', 0)" style="cursor:pointer;" />
           <div style="font-size:0.75rem; color:#64748b;">${imgs.length} صورة</div>
         </td>
-        <td><strong>${p.name}</strong><br><small style="color:#64748b;">${p.pickup}</small></td>
+        <td><strong>${p.name}</strong><br><small style="color:#0f766e; font-weight:600;">${p.category || "عروض موسمية"}</small> • <small style="color:#64748b;">${p.pickup}</small></td>
         <td>${p.groupPrice} ج (المقدم ${p.deposit} ج)</td>
         <td>${p.current || 0} / ${p.target}</td>
         <td><button class="btn-danger btn-sm" onclick="deleteProduct('${p.key}')">حذف السلعة</button></td>
@@ -1118,6 +1529,7 @@
             <a href="${waLink}" target="_blank"><button type="button" class="btn-wa btn-sm">واتساب</button></a>
             <a href="${smsLink}"><button type="button" class="btn-sms btn-sm">رسالة SMS</button></a>
             <button type="button" class="btn-push btn-sm" onclick="sendMockPush('${sub.name}', '${prod.name}')">إشعار موبايل</button>
+            <button type="button" class="btn-danger btn-sm" onclick="deleteSubscriber('${sub.key}')">حذف</button>
           </div>
         </td>
       `;
