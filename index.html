@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <link rel="manifest" href="./manifest.json" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هاتها بجملتها | سوق الشراء الجماعي وتكسير الأسعار</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --whatsapp: #25d366;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    header {
+      background: linear-gradient(135deg, #0d5c55 0%, #0f766e 55%, #115e59 100%);
+      color: #fff;
+      padding: 1rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(13, 92, 85, 0.22);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.5);
+      flex-shrink: 0;
+    }
+    .logo-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .logo-title {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .logo-title span { color: #fde68a; }
+    .logo-tagline {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: #e6fffa;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .header-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 260px;
+      max-width: 520px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+    .dot.online { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+
+    .header-search-wrap {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 9px;
+      padding: 2px 4px 2px 8px;
+      flex: 1;
+      min-width: 190px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .header-search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 0.42rem 0.45rem;
+      font-size: 0.86rem;
+      color: var(--text);
+      background: transparent;
+      min-width: 0;
+    }
+    .header-search-clear {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 0.22rem 0.5rem;
+      font-size: 0.75rem;
+      border-radius: 6px;
+    }
+
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; flex-shrink: 0; }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    button:disabled { cursor: not-allowed; opacity: 0.65; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-back-store {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.72rem 1.4rem;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
+    }
+    .btn-back-store:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #111; }
+    .btn-accent:hover:not(:disabled) { filter: brightness(0.95); }
+    .btn-outline { background: transparent; border: 1px solid #fff; color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+    .btn-sm { padding: 0.38rem 0.75rem; font-size: 0.82rem; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-sms { background: #2563eb; color: #fff; }
+    .btn-push { background: #7c3aed; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-soldout { background: #475569; color: #f8fafc; cursor: not-allowed; }
+
+    .container { max-width: 1120px; margin: 1.15rem auto 2rem; padding: 0 1rem; }
+
+    /* بانر إشعارات الموقع المباشرة للعميل */
+    .live-notif-banner {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.14);
+    }
+    .live-notif-banner.show { display: flex; }
+
+    .saved-user-bar {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .category-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 1rem;
+      scrollbar-width: thin;
+    }
+    .cat-pill {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* كاروسيل فيديو دعائي مدته 5 ثوانٍ لكل منتج */
+    .hero-carousel {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #0f172a 0%, #0f766e 60%, #115e59 100%);
+      color: #fff;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      min-height: 220px;
+    }
+    .carousel-slide {
+      display: none;
+      width: 100%;
+      min-height: 220px;
+      padding: 1.2rem 3rem 1.8rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .carousel-slide.active { display: flex; }
+
+    .video-promo-frame {
+      position: relative;
+      width: 250px;
+      height: 155px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(253, 230, 138, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+      background: #020617;
+    }
+    .video-promo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: promoKenBurns 5s ease-in-out infinite alternate;
+    }
+    @keyframes promoKenBurns {
+      0% { transform: scale(1) translateX(0); }
+      100% { transform: scale(1.14) translateX(-8px); }
+    }
+    .video-badge-live {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .video-duration-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .carousel-content {
+      flex: 1;
+      min-width: 230px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .carousel-tag {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .carousel-slide h3 { margin: 0; font-size: 1.25rem; }
+    .carousel-slide p { margin: 0; font-size: 0.9rem; opacity: 0.92; max-width: 640px; }
+    .carousel-meta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .carousel-price-chip {
+      background: #f59e0b;
+      color: #0f172a;
+      padding: 2px 10px;
+      border-radius: 8px;
+    }
+
+    .carousel-progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .carousel-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #fbbf24;
+      transition: width 0.1s linear;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.5);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      padding: 0;
+      font-size: 1rem;
+      line-height: 34px;
+      text-align: center;
+      z-index: 5;
+    }
+    .carousel-arrow.prev { right: 10px; }
+    .carousel-arrow.next { left: 10px; }
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+      padding: 0;
+    }
+    .carousel-dot.active { background: #f59e0b; width: 20px; border-radius: 999px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      position: relative;
+    }
+    .card.soldout {
+      border-color: #fca5a5;
+      background: #fffafa;
+    }
+    .card-badge {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .card.soldout .card-badge {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .card-img-wrap {
+      position: relative;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+    .card-img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+    }
+    .soldout-stamp {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .soldout-stamp span {
+      background: #dc2626;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 0.4rem 1.1rem;
+      border-radius: 10px;
+      border: 2px solid #fecaca;
+      transform: rotate(-6deg);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    }
+    .img-count-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .cat-mini-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(15, 118, 110, 0.9);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; }
+    .card-title { margin: 0 0 0.4rem; font-size: 1.15rem; }
+    .card-desc { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
+
+    .price-box {
+      background: #f1f5f9;
+      padding: 0.75rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .old-price { text-decoration: line-through; color: var(--muted); font-size: 0.85rem; display: block; }
+    .new-price { color: var(--primary); font-weight: 800; font-size: 1.25rem; }
+    .deposit-tag { background: #e0f2fe; color: #0369a1; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.82rem; font-weight: 700; }
+
+    .progress-wrap { margin-bottom: 1rem; }
+    .progress-labels { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; font-weight: 600; }
+    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--success); transition: width 0.3s ease; }
+    .progress-fill.full { background: var(--danger); }
+
+    .pickup-info { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 60;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal {
+      background: #fff; border-radius: 14px; max-width: 460px; width: 100%;
+      padding: 1.4rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .modal h3 { margin-top: 0; }
+    .form-group { margin-bottom: 0.9rem; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.95rem; background: #fff;
+    }
+
+    .preset-choice-btn {
+      width: 100%;
+      text-align: right;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .preset-choice-btn.selected {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .img-upload-box {
+      border: 1.5px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .preview-gallery {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .preview-item {
+      position: relative;
+      width: 82px;
+      height: 70px;
+    }
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .remove-img-btn {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #fff;
+      font-size: 12px;
+      line-height: 20px;
+      text-align: center;
+    }
+    .thumb-table {
+      width: 56px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.94);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 120;
+      color: #fff;
+      padding: 1rem;
+    }
+    .lightbox-backdrop.active { display: flex; }
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lightbox-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .lightbox-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      margin: 0.75rem 0;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+    .lightbox-stage:active { cursor: grabbing; }
+    .lightbox-img {
+      max-width: 92%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 10px;
+      transition: transform 0.2s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .lightbox-bottom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+    .admin-sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .panel-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.25rem; margin-bottom: 1.5rem;
+    }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
+    th, td { padding: 0.7rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; }
+    .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; background: #1e293b; color: #fff;
+      padding: 0.75rem 1.2rem; border-radius: 10px; font-size: 0.9rem;
+      display: none; z-index: 150; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .toast.show { display: block; }
+    .empty-state {
+      text-align: center; padding: 2.5rem 1rem; background: #fff;
+      border-radius: 14px; border: 1px dashed var(--border); color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="#storeView" onclick="switchToStore(); return false;" class="brand-logo" aria-label="هاتها بجملتها">
+    <div class="logo-mark" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+        <path d="M3 6h18"></path>
+        <path d="M12 11v6"></path>
+        <path d="M9 14h6"></path>
+      </svg>
+    </div>
+    <div class="logo-text-group">
+      <h1 class="logo-title">هاتها <span>بجملتها</span></h1>
+      <span class="logo-tagline">نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد</span>
+    </div>
+  </a>
+
+  <div class="header-center">
+    <span class="conn-pill" id="connPill">
+      <span class="dot" id="connDot"></span>
+      <span id="connText">جاري الاتصال...</span>
+    </span>
+    <div class="header-search-wrap">
+      <input
+        type="text"
+        id="searchInput"
+        class="header-search-input"
+        placeholder="ابحث عن سلعة أو منطقة..."
+        oninput="renderProducts()"
+      />
+      <button type="button" class="header-search-clear" onclick="clearSearch()">مسح</button>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <button class="btn-outline btn-sm" onclick="requestPushPermission()">تفعيل إشعارات العروض</button>
+    <button class="btn-accent btn-sm" onclick="openAdminGate()">بوابة الإدارة / إضافة سلعة</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- تنبيه فوري يصل للعميل عند وجود إشعار أو اكتمال عرض حجز فيه -->
+  <div class="live-notif-banner" id="liveNotifBanner">
+    <div id="liveNotifMessage"></div>
+    <button type="button" class="btn-sm" style="background:#78350f; color:#fff;" onclick="dismissLiveNotif()">إخفاء</button>
+  </div>
+
+  <div class="saved-user-bar" id="savedUserBar" style="display:none;">
+    <span id="savedUserText"></span>
+    <button class="btn-sm" style="background:#d1fae5; color:#065f46;" onclick="clearSavedUser()">تغيير البيانات</button>
+  </div>
+
+  <!-- واجهة مكتبة السلع -->
+  <div id="storeView">
+    <nav class="category-nav" aria-label="أقسام المنتجات" id="categoryNav">
+      <button type="button" class="cat-pill active" data-cat="الكل" onclick="selectCategory('الكل')">الكل</button>
+      <button type="button" class="cat-pill" data-cat="بقالة" onclick="selectCategory('بقالة')">بقالة</button>
+      <button type="button" class="cat-pill" data-cat="صيدلية" onclick="selectCategory('صيدلية')">صيدلية</button>
+      <button type="button" class="cat-pill" data-cat="مطاعم" onclick="selectCategory('مطاعم')">مطاعم</button>
+      <button type="button" class="cat-pill" data-cat="أجهزة وموبايلات" onclick="selectCategory('أجهزة وموبايلات')">أجهزة وموبايلات</button>
+      <button type="button" class="cat-pill" data-cat="منزل ومطبخ" onclick="selectCategory('منزل ومطبخ')">منزل ومطبخ</button>
+      <button type="button" class="cat-pill" data-cat="عروض موسمية" onclick="selectCategory('عروض موسمية')">عروض موسمية</button>
+    </nav>
+
+    <!-- كاروسيل فيديو دعائي مدته 5 ثوانٍ لكل منتج -->
+    <section class="hero-carousel" id="heroCarousel" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()">
+      <div id="carouselSlidesContainer"></div>
+      <button type="button" class="carousel-arrow prev" onclick="stepCarousel(-1)" aria-label="السابق">›</button>
+      <button type="button" class="carousel-arrow next" onclick="stepCarousel(1)" aria-label="التالي">‹</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <div class="carousel-progress-track">
+        <div class="carousel-progress-bar" id="carouselProgressBar"></div>
+      </div>
+    </section>
+
+    <h2 style="margin-top:0;" id="storeHeading">السلع المتاحة للتجميع حالياً</h2>
+    <div class="grid" id="productsGrid"></div>
+  </div>
+
+  <!-- لوحة الإدارة -->
+  <div id="adminView" class="admin-section">
+    <div class="admin-sticky-bar">
+      <h2 style="margin:0; font-size:1.15rem;">لوحة إدارة هاتها بجملتها</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b; padding:0.55rem 0.9rem;" onclick="exportSubscribersCSV()">تصدير العملاء (CSV)</button>
+        <button type="button" class="btn-back-store" onclick="switchToStore()">← العودة لمكتبة السلع</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h3 style="margin-top:0;">إضافة سلعة جديدة للتجميع (تظهر وتُحفظ للجميع فوراً)</h3>
+      <form id="addProductForm" onsubmit="addNewProduct(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>اسم السلعة</label>
+            <input type="text" id="pName" placeholder="مثال: عسل سدر طبيعي 1 كيلو" required />
+          </div>
+          <div class="form-group">
+            <label>القسم</label>
+            <select id="pCategory" required>
+              <option value="بقالة">بقالة</option>
+              <option value="صيدلية">صيدلية</option>
+              <option value="مطاعم">مطاعم</option>
+              <option value="أجهزة وموبايلات">أجهزة وموبايلات</option>
+              <option value="منزل ومطبخ">منزل ومطبخ</option>
+              <option value="عروض موسمية">عروض موسمية</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>السعر في السوق (جنيه)</label>
+            <input type="number" id="pMarketPrice" placeholder="280" required />
+          </div>
+          <div class="form-group">
+            <label>سعر الجملة في العرض (جنيه)</label>
+            <input type="number" id="pGroupPrice" placeholder="200" required />
+          </div>
+          <div class="form-group">
+            <label>قيمة المقدم المطلوب (جنيه)</label>
+            <input type="number" id="pDeposit" placeholder="50" required />
+          </div>
+          <div class="form-group">
+            <label>العدد المطلوب لاكتمال الصفقة</label>
+            <input type="number" id="pTarget" placeholder="30" required />
+          </div>
+          <div class="form-group">
+            <label>نقطة وميعاد التسليم</label>
+            <input type="text" id="pPickup" placeholder="ميدان المديرية - الجمعة 5 م" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>وصف مختصر ومواصفات الضمان</label>
+          <input type="text" id="pDesc" placeholder="فرز أول إنتاج حديث - معاينة كاملة قبل الاستلام" required />
+        </div>
+
+        <div class="form-group">
+          <label>صور المنتج (يمكن اختيار أكثر من صورة - يتم ضغطها تلقائياً)</label>
+          <div class="img-upload-box">
+            <input type="file" id="pImageFiles" accept="image/*" multiple onchange="handleProductImagesChange(event)" />
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+              اختر صورة واحدة أو عدة صور؛ تُستخدم في الكروت وفي الفيديو الدعائي بالـ Carousel.
+            </div>
+            <div class="preview-gallery" id="previewGallery"></div>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn-danger btn-sm" id="clearAllImgsBtn" style="display:none;" onclick="clearAllProductImages()">إزالة كل الصور</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="publishProductBtn">نشر السلعة وحفظها</button>
+      </form>
+    </div>
+
+    <div class="panel-box">
+      <h3 style="margin-top:0;">السلع المنشورة حالياً</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>الصور</th>
+              <th>السلعة والقسم</th>
+              <th>السعر / المقدم</th>
+              <th>العدد والحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h3 style="margin-top:0;">قائمة المسجلين وإدارة العملاء والتنبيهات</h3>
+      <div class="form-group" style="max-width:350px;">
+        <label>تصفية حسب السلعة:</label>
+        <select id="filterProductSelect" onchange="renderSubscribersTable()"></select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>العميل</th>
+              <th>رقم الموبايل</th>
+              <th>السلعة المطلوبة</th>
+              <th>حالة المقدم</th>
+              <th>تنبيه وحذف</th>
+            </tr>
+          </thead>
+          <tbody id="subscribersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة اختيار نوع إشعار الموبايل (رسالة تشجيعية أو تأكيد دفع المقدم) -->
+<div class="modal-backdrop" id="mobileNotifModal">
+  <div class="modal">
+    <h3>إرسال إشعار موبايل للعميل</h3>
+    <p style="font-size:0.86rem; color:var(--muted); margin-top:-6px;" id="notifModalSubInfo"></p>
+
+    <div class="form-group">
+      <label>اختر نوع الرسالة:</label>
+      <button type="button" class="preset-choice-btn selected" id="choicePromoBtn" onclick="selectNotifPreset('promo')">
+        <strong>رسالة تشجيعية على الموقع</strong>
+        <small style="color:var(--muted);">تحفيز العميل لإتمام حجزه ومشاركة العرض مع أصدقائه لاكتمال العدد</small>
+      </button>
+      <button type="button" class="preset-choice-btn" id="choiceDepositBtn" onclick="selectNotifPreset('deposit')">
+        <strong>رسالة تأكيد أن تم دفع المقدم</strong>
+        <small style="color:var(--muted);">تأكيد استلام المقدم وحجز مكان العميل رسمياً حتى موعد التسليم</small>
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label>نص الإشعار (يمكنك تعديله قبل الإرسال):</label>
+      <textarea id="customNotifText" rows="3"></textarea>
+    </div>
+
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" style="background:#e2e8f0;" onclick="closeMobileNotifModal()">إلغاء</button>
+      <button type="button" class="btn-push" onclick="confirmAndSendMobileNotif()">إرسال الإشعار الآن</button>
+    </div>
+  </div>
+</div>
+
+<!-- عارض الصور المتعددة مع سحب يمين/يسار + تكبير + تصغير -->
+<div class="lightbox-backdrop" id="imageLightbox">
+  <div class="lightbox-top">
+    <div>
+      <strong id="lightboxTitle">معاينة المنتج</strong>
+      <span id="lightboxCounter" style="margin-right:10px; opacity:0.85; font-size:0.88rem;"></span>
+    </div>
+    <div class="lightbox-controls">
+      <button type="button" class="btn-sm btn-accent" onclick="zoomImage(0.25)">تكبير +</button>
+      <button type="button" class="btn-sm btn-accent" onclick="zoomImage(-0.25)">تصغير -</button>
+      <button type="button" class="btn-sm btn-outline" onclick="resetZoom()">حجم طبيعي</button>
+      <button type="button" class="btn-sm btn-danger" onclick="closeLightbox()">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="lightbox-stage" id="lightboxStage" title="اسحب يميناً أو يساراً للتقليب بين الصور">
+    <img id="lightboxImg" class="lightbox-img" alt="صورة السلعة" />
+  </div>
+
+  <div class="lightbox-bottom">
+    <button type="button" class="btn-primary btn-sm" id="prevImgBtn" onclick="stepLightbox(-1)">الصورة السابقة</button>
+    <span id="zoomLabel" style="font-size:0.85rem; opacity:0.9;">التكبير: 100% • اسحب يمين/يسار</span>
+    <button type="button" class="btn-primary btn-sm" id="nextImgBtn" onclick="stepLightbox(1)">الصورة التالية</button>
+  </div>
+</div>
+
+<!-- نافذة الحجز السريع -->
+<div class="modal-backdrop" id="joinModal">
+  <div class="modal">
+    <h3 id="modalProductTitle">حجز مكان في العرض</h3>
+    <p style="font-size:0.88rem; color:var(--muted); margin-top:-6px;">
+      سجّل اسمك ورقم الواتساب عشان نبعتلك رسالة تأكيد الحجز وميعاد الاستلام فور اكتمال العدد.
+    </p>
+    <form onsubmit="submitJoin(event)">
+      <input type="hidden" id="modalProductKey" />
+      <div class="form-group">
+        <label>الاسم</label>
+        <input type="text" id="userNameInput" placeholder="اكتب اسمك" required />
+      </div>
+      <div class="form-group">
+        <label>رقم الموبايل (واتساب)</label>
+        <input type="tel" id="userPhoneInput" placeholder="010xxxxxxxx" required />
+      </div>
+      <div class="form-group">
+        <label>نقطة الاستلام المحددة (اختر من القائمة أو اكتب العنوان)</label>
+        <input
+          type="text"
+          id="userAreaInput"
+          list="pickupLocationsList"
+          placeholder="اختر منطقة أو اكتب عنوانك بالتفصيل..."
+          required
+        />
+        <datalist id="pickupLocationsList">
+          <option value="شرق النيل"></option>
+          <option value="عبد السلام عارف"></option>
+          <option value="صلاح سالم"></option>
+          <option value="البشري"></option>
+          <option value="الدويه"></option>
+          <option value="مقبل"></option>
+          <option value="الجزيره"></option>
+          <option value="الصالون الاخضر"></option>
+          <option value="طريق الفيوم"></option>
+          <option value="الازهري"></option>
+          <option value="الزهور"></option>
+          <option value="كورنيش النيل"></option>
+        </datalist>
+      </div>
+      <div style="background:#fffbeb; border:1px solid #fde68a; padding:0.65rem; border-radius:8px; font-size:0.82rem; margin-bottom:1rem;">
+        <strong>تنبيه المقدم:</strong> لضمان الجدية يتم تأكيد الحجز بدفع مقدم <span id="modalDepositText"></span> جنيه (يُخصم عند عدم الحضور في ميعاد التسليم).
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" style="background:#e2e8f0;" onclick="closeJoinModal()">إلغاء</button>
+        <button type="submit" class="btn-primary" id="submitJoinBtn">تأكيد الحجز الآن</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- نافذة كود الإدارة -->
+<div class="modal-backdrop" id="adminGateModal">
+  <div class="modal">
+    <h3>دخول المصرح لهم (الإدارة)</h3>
+    <p style="font-size:0.88rem; color:var(--muted);">أدخل كود الصلاحية لإضافة سلع أو إدارة العملاء والإشعارات</p>
+    <div class="form-group">
+      <input type="password" id="adminCodeInput" placeholder="أدخل الكود..." />
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" style="background:#e2e8f0;" onclick="closeAdminGate()">إلغاء</button>
+      <button type="button" class="btn-primary" onclick="verifyAdminCode()">دخول</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getDatabase,
+    ref,
+    onValue,
+    push,
+    update,
+    remove,
+    runTransaction
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDuX9QCBzXXfEg6EeS3EXQA0iS7Q93BheA",
+    authDomain: "hat-ha-bgomltha.firebaseapp.com",
+    databaseURL: "https://hat-ha-bgomltha-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "hat-ha-bgomltha",
+    storageBucket: "hat-ha-bgomltha.firebasestorage.app",
+    messagingSenderId: "846863566128",
+    appId: "1:846863566128:web:3715cbd8328429ecd3b4f5"
+  };
+
+  const ADMIN_PASSCODE = "HB@2026#";
+  const SLIDE_DURATION_MS = 5000;
+
+  const DEFAULT_PRODUCT_IMAGE =
+    "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+        <rect width="600" height="360" fill="#e2e8f0"/>
+        <rect x="210" y="100" width="180" height="110" rx="14" fill="#cbd5e1"/>
+        <circle cx="255" cy="135" r="14" fill="#94a3b8"/>
+        <polygon points="225,195 280,150 320,182 350,158 375,195" fill="#64748b"/>
+        <text x="300" y="248" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="22" fill="#475569">هاتها بجملتها</text>
+      </svg>
+    `);
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const productsRef = ref(db, "products");
+  const subscribersRef = ref(db, "subscribers");
+  const notificationsRef = ref(db, "notifications");
+  const connectedRef = ref(db, ".info/connected");
+
+  let products = [];
+  let subscribers = [];
+  let notificationsList = [];
+  let uploadedImagesList = [];
+  let selectedCategory = "الكل";
+  let savedUser = JSON.parse(localStorage.getItem("hb_saved_user")) || null;
+  let seenNotifIds = new Set(JSON.parse(localStorage.getItem("hb_seen_notifs") || "[]"));
+
+  // عارض الصور
+  let lightboxImages = [];
+  let lightboxIndex = 0;
+  let lightboxZoom = 1;
+  let dragStartX = null;
+
+  // الكاروسيل (5 ثوانٍ لكل شريحة)
+  let currentSlide = 0;
+  let carouselPaused = false;
+  let slideElapsedMs = 0;
+
+  // نافذة إشعار الموبايل
+  let activeNotifTarget = null;
+  let selectedNotifPreset = "promo";
+
+  onValue(connectedRef, (snap) => {
+    const dot = document.getElementById("connDot");
+    const text = document.getElementById("connText");
+    if (snap.val() === true) {
+      dot.classList.add("online");
+      text.textContent = "متصل لحظياً";
+    } else {
+      dot.classList.remove("online");
+      text.textContent = "جاري الاتصال...";
+    }
+  });
+
+  onValue(productsRef, (snapshot) => {
+    const data = snapshot.val() || {};
+    products = Object.entries(data)
+      .map(([key, val]) => ({ key, ...val }))
+      .reverse();
+    renderCarouselSlides();
+    renderProducts();
+    renderAdminProductsTable();
+    populateAdminFilters();
+  });
+
+  onValue(subscribersRef, (snapshot) => {
+    const data = snapshot.val() || {};
+    subscribers = Object.entries(data)
+      .map(([key, val]) => ({ key, ...val }))
+      .reverse();
+    populateAdminFilters();
+    renderSubscribersTable();
+  });
+
+  // استقبال الإشعارات الفعلية للمستخدمين عند اكتمال عرض أو إرسال تنبيه من الإدارة
+  onValue(notificationsRef, (snapshot) => {
+    const data = snapshot.val() || {};
+    notificationsList = Object.entries(data).map(([key, val]) => ({ key, ...val }));
+
+    const newOnes = notificationsList.filter((n) => {
+      if (seenNotifIds.has(n.key)) return false;
+      const isRecent = Date.now() - Number(n.createdAt || 0) < 1000 * 60 * 60 * 24;
+      const matchesUser =
+        !n.targetPhone ||
+        (savedUser && normalizePhone(savedUser.phone) === normalizePhone(n.targetPhone));
+      return isRecent && matchesUser;
+    });
+
+    if (newOnes.length > 0) {
+      const latest = newOnes[newOnes.length - 1];
+      newOnes.forEach((n) => seenNotifIds.add(n.key));
+      localStorage.setItem("hb_seen_notifs", JSON.stringify([...seenNotifIds]));
+
+      showLiveBanner(latest.title, latest.body);
+      triggerBrowserNotification(latest.title, latest.body);
+    }
+  });
+
+  function normalizePhone(ph) {
+    let clean = String(ph || "").replace(/\D/g, "");
+    if (clean.startsWith("01")) clean = "2" + clean;
+    return clean;
+  }
+
+  function showLiveBanner(title, body) {
+    const banner = document.getElementById("liveNotifBanner");
+    document.getElementById("liveNotifMessage").innerHTML =
+      `<strong>${title}:</strong> ${body}`;
+    banner.classList.add("show");
+  }
+
+  window.dismissLiveNotif = function () {
+    document.getElementById("liveNotifBanner").classList.remove("show");
+  };
+
+  function triggerBrowserNotification(title, body) {
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        new Notification(title, { body });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toastBox");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 3500);
+  }
+
+  function isSoldOut(p) {
+    const current = Number(p.current || 0);
+    const target = Number(p.target || 1);
+    return Boolean(p.soldOut) || current >= target;
+  }
+
+  // بناء شرائح الفيديو الدعائي (5 ثوانٍ لكل منتج)
+  function renderCarouselSlides() {
+    const container = document.getElementById("carouselSlidesContainer");
+    const dotsWrap = document.getElementById("carouselDots");
+    if (!container || !dotsWrap) return;
+
+    const items = products.length > 0 ? products : [];
+    if (items.length === 0) {
+      container.innerHTML = `
+        <div class="carousel-slide active">
+          <div class="video-promo-frame">
+            <img src="${DEFAULT_PRODUCT_IMAGE}" alt="هاتها بجملتها" class="video-promo-img" />
+            <span class="video-badge-live">● فيديو دعائي</span>
+            <span class="video-duration-tag">5 ثواني</span>
+          </div>
+          <div class="carousel-content">
+            <span class="carousel-tag">هاتها بجملتها</span>
+            <h3>نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد</h3>
+            <p>أضف أول منتج من بوابة الإدارة ليظهر كفيديو دعائي مدته 5 ثوانٍ في واجهة التجميع.</p>
+          </div>
+        </div>
+      `;
+      dotsWrap.innerHTML = "";
+      return;
+    }
+
+    if (currentSlide >= items.length) currentSlide = 0;
+
+    container.innerHTML = items
+      .map((p, idx) => {
+        const imgs = getProductImages(p);
+        const promoImg = imgs[idx % imgs.length] || DEFAULT_PRODUCT_IMAGE;
+        const soldOut = isSoldOut(p);
+        return `
+          <div class="carousel-slide ${idx === currentSlide ? "active" : ""}">
+            <div class="video-promo-frame">
+              <img src="${promoImg}" alt="${p.name}" class="video-promo-img" />
+              <span class="video-badge-live">● فيديو العرض</span>
+              <span class="video-duration-tag">5 ثواني</span>
+            </div>
+            <div class="carousel-content">
+              <span class="carousel-tag">${p.category || "عروض موسمية"} • دعاية المنتج</span>
+              <h3>${p.name}</h3>
+              <p>${p.desc || ""}</p>
+              <div class="carousel-meta">
+                <span class="carousel-price-chip">سعر الجملة: ${p.groupPrice} جنيه</span>
+                <span>بدلاً من ${p.marketPrice} جنيه</span>
+                <span>• ${soldOut ? "تم نفاذ المخزون" : `المسجلين: ${p.current || 0}/${p.target}`}</span>
+              </div>
+              <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-accent btn-sm" onclick="openProductLightbox('${p.key}', 0)">استعراض الصور</button>
+                ${
+                  soldOut
+                    ? `<button type="button" class="btn-soldout btn-sm" disabled>الحجز غير متاح</button>`
+                    : `<button type="button" class="btn-outline btn-sm" onclick="openJoinModal('${p.key}')">احجز الآن</button>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    dotsWrap.innerHTML = items
+      .map(
+        (_, i) =>
+          `<button type="button" class="carousel-dot ${i === currentSlide ? "active" : ""}" onclick="goToSlide(${i})" aria-label="عرض ${i + 1}"></button>`
+      )
+      .join("");
+  }
+
+  window.goToSlide = function (idx) {
+    if (!products.length) return;
+    currentSlide = (idx + products.length) % products.length;
+    slideElapsedMs = 0;
+    renderCarouselSlides();
+  };
+
+  window.stepCarousel = function (dir) {
+    goToSlide(currentSlide + dir);
+  };
+
+  window.pauseCarousel = function () {
+    carouselPaused = true;
+  };
+
+  window.resumeCarousel = function () {
+    carouselPaused = false;
+  };
+
+  setInterval(() => {
+    const storeVisible = document.getElementById("storeView").style.display !== "none";
+    const barEl = document.getElementById("carouselProgressBar");
+    if (!storeVisible || products.length <= 1) {
+      if (barEl) barEl.style.width = "0%";
+      return;
+    }
+    if (!carouselPaused) {
+      slideElapsedMs += 100;
+      if (slideElapsedMs >= SLIDE_DURATION_MS) {
+        slideElapsedMs = 0;
+        currentSlide = (currentSlide + 1) % products.length;
+        renderCarouselSlides();
+      }
+    }
+    if (barEl) {
+      const pct = Math.min(100, (slideElapsedMs / SLIDE_DURATION_MS) * 100);
+      barEl.style.width = `${pct}%`;
+    }
+  }, 100);
+
+  // البحث والأقسام
+  window.selectCategory = function (cat) {
+    selectedCategory = cat;
+    document.querySelectorAll(".cat-pill").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.cat === cat);
+    });
+    document.getElementById("storeHeading").textContent =
+      cat === "الكل" ? "السلع المتاحة للتجميع حالياً" : `قسم ${cat}`;
+    renderProducts();
+  };
+
+  window.clearSearch = function () {
+    document.getElementById("searchInput").value = "";
+    renderProducts();
+  };
+
+  function getProductImages(p) {
+    if (Array.isArray(p.images) && p.images.length > 0) return p.images;
+    if (p.image) return [p.image];
+    return [DEFAULT_PRODUCT_IMAGE];
+  }
+
+  function compressImageFile(file, maxWidth = 650, quality = 0.68) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderUploadPreviews() {
+    const gallery = document.getElementById("previewGallery");
+    const clearBtn = document.getElementById("clearAllImgsBtn");
+    gallery.innerHTML = "";
+
+    uploadedImagesList.forEach((src, idx) => {
+      const item = document.createElement("div");
+      item.className = "preview-item";
+      item.innerHTML = `
+        <img src="${src}" alt="صورة ${idx + 1}" />
+        <button type="button" class="remove-img-btn" onclick="removeUploadedImage(${idx})">×</button>
+      `;
+      gallery.appendChild(item);
+    });
+
+    clearBtn.style.display = uploadedImagesList.length > 0 ? "inline-block" : "none";
+  }
+
+  window.handleProductImagesChange = async function (event) {
+    const files = Array.from(event.target.files || []);
+    if (files.length === 0) return;
+
+    const remainingSlots = Math.max(0, 6 - uploadedImagesList.length);
+    const chosenFiles = files.slice(0, remainingSlots);
+    if (files.length > remainingSlots) {
+      showToast("الحد الأقصى 6 صور لكل منتج للحفاظ على السرعة.");
+    }
+
+    for (const file of chosenFiles) {
+      try {
+        const compressed = await compressImageFile(file);
+        uploadedImagesList.push(compressed);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    event.target.value = "";
+    renderUploadPreviews();
+    showToast(`تم تجهيز ${uploadedImagesList.length} صورة للمنتج.`);
+  };
+
+  window.removeUploadedImage = function (idx) {
+    uploadedImagesList.splice(idx, 1);
+    renderUploadPreviews();
+  };
+
+  window.clearAllProductImages = function () {
+    uploadedImagesList = [];
+    const input = document.getElementById("pImageFiles");
+    if (input) input.value = "";
+    renderUploadPreviews();
+  };
+
+  window.openProductLightbox = function (productKey, startIndex = 0) {
+    const p = products.find((x) => x.key === productKey);
+    if (!p) return;
+    lightboxImages = getProductImages(p);
+    lightboxIndex = Math.max(0, Math.min(startIndex, lightboxImages.length - 1));
+    lightboxZoom = 1;
+    document.getElementById("lightboxTitle").textContent = p.name;
+    updateLightboxView();
+    document.getElementById("imageLightbox").classList.add("active");
+  };
+
+  function updateLightboxView() {
+    const imgEl = document.getElementById("lightboxImg");
+    imgEl.src = lightboxImages[lightboxIndex] || DEFAULT_PRODUCT_IMAGE;
+    imgEl.style.transform = `scale(${lightboxZoom})`;
+    document.getElementById("lightboxCounter").textContent =
+      `صورة ${lightboxIndex + 1} من ${lightboxImages.length}`;
+    document.getElementById("zoomLabel").textContent =
+      `التكبير: ${Math.round(lightboxZoom * 100)}% • اسحب يمين/يسار`;
+
+    const hasMultiple = lightboxImages.length > 1;
+    document.getElementById("prevImgBtn").style.display = hasMultiple ? "inline-block" : "none";
+    document.getElementById("nextImgBtn").style.display = hasMultiple ? "inline-block" : "none";
+  }
+
+  window.stepLightbox = function (dir) {
+    if (lightboxImages.length <= 1) return;
+    lightboxZoom = 1;
+    lightboxIndex =
+      (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
+    updateLightboxView();
+  };
+
+  window.zoomImage = function (delta) {
+    lightboxZoom = Math.min(3, Math.max(0.5, Number((lightboxZoom + delta).toFixed(2))));
+    updateLightboxView();
+  };
+
+  window.resetZoom = function () {
+    lightboxZoom = 1;
+    updateLightboxView();
+  };
+
+  window.closeLightbox = function () {
+    lightboxZoom = 1;
+    document.getElementById("imageLightbox").classList.remove("active");
+  };
+
+  const stageEl = document.getElementById("lightboxStage");
+
+  stageEl.addEventListener("wheel", (e) => {
+    if (!document.getElementById("imageLightbox").classList.contains("active")) return;
+    e.preventDefault();
+    zoomImage(e.deltaY < 0 ? 0.2 : -0.2);
+  }, { passive: false });
+
+  function handleSwipeEnd(endX) {
+    if (dragStartX === null || lightboxImages.length <= 1) {
+      dragStartX = null;
+      return;
+    }
+    const diffX = endX - dragStartX;
+    dragStartX = null;
+    if (Math.abs(diffX) > 45) {
+      stepLightbox(diffX < 0 ? 1 : -1);
+    }
+  }
+
+  stageEl.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) dragStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  stageEl.addEventListener("touchend", (e) => {
+    if (e.changedTouches.length > 0) handleSwipeEnd(e.changedTouches[0].clientX);
+  });
+
+  stageEl.addEventListener("mousedown", (e) => {
+    dragStartX = e.clientX;
+  });
+
+  stageEl.addEventListener("mouseup", (e) => {
+    handleSwipeEnd(e.clientX);
+  });
+
+  function updateSavedUserBar() {
+    const bar = document.getElementById("savedUserBar");
+    if (savedUser) {
+      bar.style.display = "flex";
+      document.getElementById("savedUserText").innerHTML =
+        `أهلاً <strong>${savedUser.name}</strong> (${savedUser.phone}) — بياناتك محفوظة للحجز بضغطة واحدة.`;
+    } else {
+      bar.style.display = "none";
+    }
+  }
+
+  window.clearSavedUser = function () {
+    localStorage.removeItem("hb_saved_user");
+    savedUser = null;
+    updateSavedUserBar();
+    renderProducts();
+    showToast("تم مسح البيانات المحفوظة.");
+  };
+
+  function renderProducts() {
+    const grid = document.getElementById("productsGrid");
+    const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+    grid.innerHTML = "";
+
+    const filtered = products.filter((p) => {
+      const catMatch = selectedCategory === "الكل" || (p.category || "عروض موسمية") === selectedCategory;
+      const textMatch =
+        !query ||
+        String(p.name || "").toLowerCase().includes(query) ||
+        String(p.desc || "").toLowerCase().includes(query) ||
+        String(p.pickup || "").toLowerCase().includes(query) ||
+        String(p.category || "").toLowerCase().includes(query);
+      return catMatch && textMatch;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column:1/-1;">
+          <h3>لا توجد سلع مطابقة حالياً</h3>
+          <p>جرّب قسماً آخر أو كلمة بحث مختلفة، أو أضف سلعة جديدة من <strong>بوابة الإدارة</strong>.</p>
+        </div>
+      `;
+      return;
+    }
+
+    filtered.forEach((p) => {
+      const current = Number(p.current || 0);
+      const target = Number(p.target || 1);
+      const soldOut = isSoldOut(p);
+      const pct = Math.min(100, Math.round((current / target) * 100));
+      const remaining = Math.max(0, target - current);
+      const saving = Number(p.marketPrice) - Number(p.groupPrice);
+      const imgs = getProductImages(p);
+      const coverSrc = imgs[0];
+      const catLabel = p.category || "عروض موسمية";
+
+      const card = document.createElement("div");
+      card.className = `card ${soldOut ? "soldout" : ""}`;
+      card.innerHTML = `
+        <div class="card-badge">
+          <span>${soldOut ? "تم نفاذ المخزون" : `وفّر ${saving} جنيه`}</span>
+          <span>${soldOut ? "اكتمل العدد المطلوب" : `باقي ${remaining} أفراد`}</span>
+        </div>
+        <div class="card-img-wrap" onclick="openProductLightbox('${p.key}', 0)" title="اضغط لفتح الصورة وسحبها يمين/يسار">
+          <img src="${coverSrc}" alt="${p.name}" class="card-img" />
+          ${soldOut ? `<div class="soldout-stamp"><span>تم نفاذ المخزون</span></div>` : ""}
+          <span class="cat-mini-tag">${catLabel}</span>
+          <span class="img-count-pill">${imgs.length > 1 ? `${imgs.length} صور • اسحب للتقليب والتكبير` : "اضغط للتكبير"}</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${p.name}</h3>
+          <p class="card-desc">${p.desc}</p>
+          <div class="price-box">
+            <div>
+              <span class="old-price">السوق: ${p.marketPrice} ج</span>
+              <span class="new-price">${p.groupPrice} جنيه</span>
+            </div>
+            <span class="deposit-tag">المقدم: ${p.deposit} ج</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span>المسجلين: ${current} من ${target}</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill ${soldOut ? "full" : ""}" style="width:${pct}%"></div>
+            </div>
+          </div>
+          <div class="pickup-info">التسليم: ${p.pickup}</div>
+          ${
+            soldOut
+              ? `<button type="button" class="btn-soldout" style="margin-top:auto;" disabled>الحجز غير متاح • تم نفاذ المخزون</button>`
+              : `<button type="button" class="btn-primary" style="margin-top:auto;" onclick="openJoinModal('${p.key}')">
+                   ${savedUser ? "حجز فوري بضغطة واحدة" : "أنا محتاج السلعة دي (انضم للطلب)"}
+                 </button>`
+          }
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  window.openJoinModal = function (productKey) {
+    const p = products.find((x) => x.key === productKey);
+    if (!p || isSoldOut(p)) {
+      showToast("عذراً، تم نفاذ المخزون والحجز غير متاح لهذه السلعة.");
+      return;
+    }
+    document.getElementById("modalProductKey").value = p.key;
+    document.getElementById("modalProductTitle").textContent = `حجز: ${p.name}`;
+    document.getElementById("modalDepositText").textContent = p.deposit;
+
+    if (savedUser) {
+      document.getElementById("userNameInput").value = savedUser.name;
+      document.getElementById("userPhoneInput").value = savedUser.phone;
+      if (savedUser.area) {
+        document.getElementById("userAreaInput").value = savedUser.area;
+      }
+    }
+    document.getElementById("joinModal").classList.add("active");
+  };
+
+  window.closeJoinModal = function () {
+    document.getElementById("joinModal").classList.remove("active");
+  };
+
+  window.submitJoin = async function (e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitJoinBtn");
+    btn.disabled = true;
+    btn.textContent = "جاري التسجيل...";
+
+    try {
+      const productKey = document.getElementById("modalProductKey").value;
+      const name = document.getElementById("userNameInput").value.trim();
+      let phone = document.getElementById("userPhoneInput").value.trim();
+      const area = document.getElementById("userAreaInput").value.trim();
+
+      if (phone.startsWith("01")) phone = "2" + phone;
+
+      savedUser = { name, phone, area };
+      localStorage.setItem("hb_saved_user", JSON.stringify(savedUser));
+      updateSavedUserBar();
+
+      const prod = products.find((p) => p.key === productKey);
+      if (!prod || isSoldOut(prod)) {
+        showToast("عذراً، تم نفاذ المخزون والحجز غير متاح.");
+        closeJoinModal();
+        return;
+      }
+
+      await push(subscribersRef, {
+        productKey,
+        productName: prod.name,
+        name,
+        phone,
+        area,
+        paid: false,
+        createdAt: Date.now()
+      });
+
+      const currentCountRef = ref(db, `products/${productKey}/current`);
+      const txResult = await runTransaction(currentCountRef, (val) => (val || 0) + 1);
+      const updatedCount = Number(txResult.snapshot.val() || 0);
+      const targetCount = Number(prod.target || 1);
+
+      // إذا كان هذا آخر عميل واكتمل العدد المطلوب -> إشعار تلقائي لجميع الحاجزين + علامة نفاذ المخزون
+      if (updatedCount >= targetCount) {
+        await update(ref(db, `products/${productKey}`), { soldOut: true });
+
+        const prodSubscribers = subscribers.filter((s) => s.productKey === productKey);
+        const allParticipants = [
+          ...prodSubscribers.map((s) => s.phone),
+          phone
+        ];
+        const uniquePhones = [...new Set(allParticipants.map(normalizePhone).filter(Boolean))];
+
+        const completionTitle = `اكتمل العدد في (${prod.name})`;
+        const completionBody = `مبروك! اكتمل العدد المطلوب لصفقة (${prod.name}) بسعر الجملة ${prod.groupPrice} ج، وموعد الاستلام: ${prod.pickup}. تم نفاذ المخزون.`;
+
+        for (const targetPhone of uniquePhones) {
+          await push(notificationsRef, {
+            type: "completion",
+            productKey,
+            targetPhone,
+            title: completionTitle,
+            body: completionBody,
+            createdAt: Date.now()
+          });
+        }
+
+        triggerBrowserNotification(completionTitle, completionBody);
+      }
+
+      closeJoinModal();
+      showToast(
+        updatedCount >= targetCount
+          ? "اكتمل العدد وتم إرسال الإشعارات وتفعيل علامة نفاذ المخزون!"
+          : "تم تسجيل طلبك وحفظه على السيرفر بنجاح!"
+      );
+
+      if ("Notification" in window && Notification.permission === "default") {
+        setTimeout(() => requestPushPermission(), 800);
+      }
+    } catch (err) {
+      console.error(err);
+      showToast("حدث خطأ أثناء الحجز، تأكد من الاتصال بالإنترنت.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "تأكيد الحجز الآن";
+    }
+  };
+
+  window.requestPushPermission = function () {
+    if (!("Notification" in window)) {
+      showToast("متصفحك لا يدعم إشعارات الويب المباشرة.");
+      return;
+    }
+    Notification.requestPermission().then((perm) => {
+      if (perm === "granted") {
+        showToast("تم تفعيل إشعارات العروض بنجاح!");
+        new Notification("هاتها بجملتها", {
+          body: "أهلاً بيك! هيوصلك تنبيه أول ما العرض يكتمل أو يوصلك إشعار من الإدارة."
+        });
+      } else {
+        showToast("تم رفض الإشعارات من المتصفح.");
+      }
+    });
+  };
+
+  window.openAdminGate = function () {
+    document.getElementById("adminCodeInput").value = "";
+    document.getElementById("adminGateModal").classList.add("active");
+  };
+  window.closeAdminGate = function () {
+    document.getElementById("adminGateModal").classList.remove("active");
+  };
+  window.verifyAdminCode = function () {
+    const code = document.getElementById("adminCodeInput").value;
+    if (code === ADMIN_PASSCODE) {
+      closeAdminGate();
+      document.getElementById("storeView").style.display = "none";
+      document.getElementById("adminView").classList.add("active");
+      populateAdminFilters();
+      renderAdminProductsTable();
+      renderSubscribersTable();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      showToast("كود الوصول غير صحيح!");
+    }
+  };
+  window.switchToStore = function () {
+    document.getElementById("adminView").classList.remove("active");
+    document.getElementById("storeView").style.display = "block";
+    renderCarouselSlides();
+    renderProducts();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.addNewProduct = async function (e) {
+    e.preventDefault();
+    const btn = document.getElementById("publishProductBtn");
+    btn.disabled = true;
+    btn.textContent = "جاري الحفظ والنشر...";
+
+    try {
+      const targetVal = Number(document.getElementById("pTarget").value);
+      const newProd = {
+        name: document.getElementById("pName").value.trim(),
+        category: document.getElementById("pCategory").value,
+        marketPrice: Number(document.getElementById("pMarketPrice").value),
+        groupPrice: Number(document.getElementById("pGroupPrice").value),
+        deposit: Number(document.getElementById("pDeposit").value),
+        target: targetVal,
+        current: 0,
+        soldOut: false,
+        pickup: document.getElementById("pPickup").value.trim(),
+        desc: document.getElementById("pDesc").value.trim(),
+        images: [...uploadedImagesList],
+        image: uploadedImagesList[0] || "",
+        createdAt: Date.now()
+      };
+      await push(productsRef, newProd);
+      e.target.reset();
+      clearAllProductImages();
+      showToast("تم حفظ السلعة وصورها ونشرها في المتجر والكاروسيل الدعائي!");
+    } catch (err) {
+      console.error(err);
+      showToast("تعذر حفظ السلعة، قلل عدد الصور أو حجمها وحاول مرة أخرى.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "نشر السلعة وحفظها";
+    }
+  };
+
+  window.toggleSoldOutManual = async function (productKey, currentSoldOut) {
+    await update(ref(db, `products/${productKey}`), { soldOut: !currentSoldOut });
+    showToast(!currentSoldOut ? "تم تفعيل علامة تم نفاذ المخزون." : "تم إتاحة الحجز للسلعة مرة أخرى.");
+  };
+
+  window.deleteProduct = async function (productKey) {
+    const prod = products.find((p) => p.key === productKey);
+    const prodSubsCount = subscribers.filter((s) => s.productKey === productKey).length;
+    const msg =
+      prodSubsCount > 0
+        ? `تنبيه: يوجد (${prodSubsCount}) عميل مسجل على هذه السلعة. سيتم إزالة السلعة من العرض فقط مع الاحتفاظ ببيانات العملاء المسجلين في جدول العملاء. هل تود المتابعة؟`
+        : `هل تريد حذف السلعة (${prod?.name || ""}) من المكتبة؟`;
+
+    if (!confirm(msg)) return;
+    await remove(ref(db, `products/${productKey}`));
+    showToast("تم حذف السلعة مع الحفاظ على سجلات العملاء.");
+  };
+
+  window.deleteSubscriber = async function (subKey) {
+    const sub = subscribers.find((s) => s.key === subKey);
+    if (!sub) return;
+    const ok = confirm(`هل أنت متأكد من مسح العميل (${sub.name}) من قائمة المسجلين؟`);
+    if (!ok) return;
+
+    try {
+      await remove(ref(db, `subscribers/${subKey}`));
+      if (sub.productKey) {
+        const currentCountRef = ref(db, `products/${sub.productKey}/current`);
+        const tx = await runTransaction(currentCountRef, (val) => Math.max(0, (val || 0) - 1));
+        const newCount = Number(tx.snapshot.val() || 0);
+        const prod = products.find((p) => p.key === sub.productKey);
+        if (prod && newCount < Number(prod.target || 1)) {
+          await update(ref(db, `products/${sub.productKey}`), { soldOut: false });
+        }
+      }
+      showToast(`تم مسح العميل ${sub.name} بنجاح.`);
+    } catch (err) {
+      console.error(err);
+      showToast("تعذر مسح العميل، حاول مرة أخرى.");
+    }
+  };
+
+  // فتح قائمة خيارات إشعار الموبايل عند الضغط على زر (إشعار موبايل)
+  window.openMobileNotifModal = function (subKey) {
+    const sub = subscribers.find((s) => s.key === subKey);
+    if (!sub) return;
+    const prod = products.find((p) => p.key === sub.productKey) || {
+      name: sub.productName || "السلعة",
+      groupPrice: 0,
+      deposit: 0,
+      pickup: ""
+    };
+
+    activeNotifTarget = { sub, prod };
+    document.getElementById("notifModalSubInfo").textContent =
+      `العميل: ${sub.name} (${sub.phone}) • السلعة: ${prod.name}`;
+    selectNotifPreset("promo");
+    document.getElementById("mobileNotifModal").classList.add("active");
+  };
+
+  window.closeMobileNotifModal = function () {
+    activeNotifTarget = null;
+    document.getElementById("mobileNotifModal").classList.remove("active");
+  };
+
+  window.selectNotifPreset = function (presetType) {
+    selectedNotifPreset = presetType;
+    document.getElementById("choicePromoBtn").classList.toggle("selected", presetType === "promo");
+    document.getElementById("choiceDepositBtn").classList.toggle("selected", presetType === "deposit");
+
+    if (!activeNotifTarget) return;
+    const { sub, prod } = activeNotifTarget;
+    if (presetType === "promo") {
+      document.getElementById("customNotifText").value =
+        `أهلاً ${sub.name}! عرض (${prod.name}) بسعر الجملة ${prod.groupPrice} ج قرب يكتمل على موقع هاتها بجملتها — شارك الرابط مع أصحابك واكسب السعر قبل نفاذ الكمية!`;
+    } else {
+      document.getElementById("customNotifText").value =
+        `تم تأكيد دفع المقدم بنجاح يا ${sub.name} لطلب (${prod.name}) في هاتها بجملتها. مكانك محجوز وموعد التسليم: ${prod.pickup}.`;
+    }
+  };
+
+  window.confirmAndSendMobileNotif = async function () {
+    if (!activeNotifTarget) return;
+    const { sub, prod } = activeNotifTarget;
+    const msgBody = document.getElementById("customNotifText").value.trim();
+    if (!msgBody) {
+      showToast("اكتب نص الإشعار أولاً.");
+      return;
+    }
+
+    const title =
+      selectedNotifPreset === "deposit"
+        ? `تأكيد دفع المقدم • ${prod.name}`
+        : `رسالة تشجيعية • هاتها بجملتها`;
+
+    try {
+      await push(notificationsRef, {
+        type: selectedNotifPreset,
+        productKey: sub.productKey || "",
+        targetPhone: normalizePhone(sub.phone),
+        title,
+        body: msgBody,
+        createdAt: Date.now()
+      });
+
+      if (selectedNotifPreset === "deposit" && !sub.paid) {
+        await update(ref(db, `subscribers/${sub.key}`), { paid: true });
+      }
+
+      triggerBrowserNotification(title, msgBody);
+      closeMobileNotifModal();
+      showToast(`تم إرسال الإشعار للعميل ${sub.name} بنجاح!`);
+    } catch (err) {
+      console.error(err);
+      showToast("تعذر إرسال الإشعار، تحقق من الاتصال.");
+    }
+  };
+
+  window.exportSubscribersCSV = function () {
+    if (subscribers.length === 0) {
+      showToast("لا توجد بيانات عملاء لتصديرها حالياً.");
+      return;
+    }
+    const header = ["الاسم", "رقم الموبايل", "السلعة", "نقطة الاستلام / العنوان", "حالة المقدم"];
+    const rows = subscribers.map((s) => [
+      `"${(s.name || "").replace(/"/g, '""')}"`,
+      `"${(s.phone || "").replace(/"/g, '""')}"`,
+      `"${(s.productName || "").replace(/"/g, '""')}"`,
+      `"${(s.area || "").replace(/"/g, '""')}"`,
+      `"${s.paid ? "تم دفع المقدم" : "في انتظار المقدم"}"`
+    ]);
+    const csvContent = "\uFEFF" + [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "hatha-begomltha-customers.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("تم تحميل نسخة احتياطية من بيانات العملاء.");
+  };
+
+  function renderAdminProductsTable() {
+    const tbody = document.getElementById("adminProductsTableBody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    products.forEach((p) => {
+      const imgs = getProductImages(p);
+      const soldOut = isSoldOut(p);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>
+          <img src="${imgs[0]}" alt="${p.name}" class="thumb-table" onclick="openProductLightbox('${p.key}', 0)" style="cursor:pointer;" />
+          <div style="font-size:0.75rem; color:#64748b;">${imgs.length} صورة</div>
+        </td>
+        <td><strong>${p.name}</strong><br><small style="color:#0f766e; font-weight:600;">${p.category || "عروض موسمية"}</small> • <small style="color:#64748b;">${p.pickup}</small></td>
+        <td>${p.groupPrice} ج (المقدم ${p.deposit} ج)</td>
+        <td>
+          ${p.current || 0} / ${p.target}<br>
+          <span style="font-size:0.76rem; font-weight:700; color:${soldOut ? "#dc2626" : "#16a34a"};">
+            ${soldOut ? "تم نفاذ المخزون" : "متاح للحجز"}
+          </span>
+        </td>
+        <td>
+          <div class="action-btns">
+            <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="toggleSoldOutManual('${p.key}', ${soldOut})">
+              ${soldOut ? "إتاحة الحجز" : "نفاد المخزون"}
+            </button>
+            <button type="button" class="btn-danger btn-sm" onclick="deleteProduct('${p.key}')">حذف السلعة</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function populateAdminFilters() {
+    const sel = document.getElementById("filterProductSelect");
+    if (!sel) return;
+    const prev = sel.value || "all";
+    sel.innerHTML = `<option value="all">كل السلع (${subscribers.length})</option>`;
+    products.forEach((p) => {
+      const count = subscribers.filter((s) => s.productKey === p.key).length;
+      sel.innerHTML += `<option value="${p.key}">${p.name} (${count})</option>`;
+    });
+    sel.value = prev;
+  }
+
+  window.togglePaid = async function (subKey, currentPaid) {
+    await update(ref(db, `subscribers/${subKey}`), { paid: !currentPaid });
+    showToast("تم تحديث حالة المقدم وحفظها.");
+  };
+
+  window.renderSubscribersTable = function () {
+    const filterVal = document.getElementById("filterProductSelect").value;
+    const tbody = document.getElementById("subscribersTableBody");
+    tbody.innerHTML = "";
+
+    const filtered =
+      filterVal === "all"
+        ? subscribers
+        : subscribers.filter((s) => s.productKey === filterVal);
+
+    filtered.forEach((sub) => {
+      const prod = products.find((p) => p.key === sub.productKey) || {
+        name: sub.productName || "سلعة",
+        groupPrice: 0,
+        deposit: 0,
+        pickup: ""
+      };
+      const msgText = encodeURIComponent(
+        `أهلاً يا ${sub.name}، بخصوص طلبك في *هاتها بجملتها* على (${prod.name}) بسعر الجملة ${prod.groupPrice} ج` +
+          (sub.area ? ` (نقطة الاستلام/العنوان: ${sub.area}). ` : ". ") +
+          (sub.paid
+            ? `تم تأكيد المقدم، وميعاد الاستلام: ${prod.pickup}.`
+            : `برجاء تأكيد الحجز بدفع المقدم (${prod.deposit} ج) قبل اكتمال العدد.`)
+      );
+
+      const cleanLocalPhone = sub.phone.startsWith("20")
+        ? "0" + sub.phone.slice(2)
+        : sub.phone;
+      const waLink = `https://wa.me/${sub.phone}?text=${msgText}`;
+      const smsLink = `sms:${cleanLocalPhone}?body=${msgText}`;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${sub.name}</strong><br><small style="color:#64748b;">${sub.area || ""}</small></td>
+        <td dir="ltr" style="text-align:right;">${cleanLocalPhone}</td>
+        <td>${prod.name}</td>
+        <td>
+          <button class="btn-sm" style="background:${sub.paid ? "#dcfce7" : "#fee2e2"}; color:${sub.paid ? "#166534" : "#991b1b"};" onclick="togglePaid('${sub.key}', ${Boolean(sub.paid)})">
+            ${sub.paid ? "تم دفع المقدم ✓" : "في انتظار المقدم"}
+          </button>
+        </td>
+        <td>
+          <div class="action-btns">
+            <a href="${waLink}" target="_blank"><button type="button" class="btn-wa btn-sm">واتساب</button></a>
+            <a href="${smsLink}"><button type="button" class="btn-sms btn-sm">رسالة SMS</button></a>
+            <button type="button" class="btn-push btn-sm" onclick="openMobileNotifModal('${sub.key}')">إشعار موبايل</button>
+            <button type="button" class="btn-danger btn-sm" onclick="deleteSubscriber('${sub.key}')">حذف</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  };
+
+  updateSavedUserBar();
+  renderCarouselSlides();
+  renderProducts();
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
+</body>
+</html>
