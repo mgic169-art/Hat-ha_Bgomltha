@@ -1,0 +1,19 @@
+{
+  "name": "هاتها بجملتها",
+  "short_name": "هاتها بجملتها",
+  "description": "نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f766e",
+  "theme_color": "#0f766e",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
