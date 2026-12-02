@@ -535,7 +535,6 @@
     </div>
   </div>
 
-  <!-- واجهة تسجيل الدخول والتعريف بالعميل قبل دخول العروض -->
   <section class="auth-gateway-card" id="authGatewayScreen">
     <span class="auth-gateway-badge">بوابة تعريف الحساب والإشعارات</span>
     <h2>سجّل بياناتك لتعريف حسابك واستقبال الإشعارات</h2>
@@ -1676,18 +1675,19 @@
     renderProducts();
   };
 
-  window.openUserNotifByPhone = function (phone, name) {
+  window.openUserNotifByPhone = function (phone, encodedName) {
     const normPhone = normalizePhone(phone);
+    const decodedName = encodedName ? decodeURIComponent(encodedName) : normPhone;
     activeNotifTarget = {
-      sub: { key: "", name: name || normPhone, phone: normPhone, productKey: "", paid: false },
+      sub: { key: "", name: decodedName, phone: normPhone, productKey: "", paid: false },
       prod: { name: "هاتها بجملتها", groupPrice: "", pickup: "" }
     };
-    document.getElementById("notifModalSubInfo").textContent = `المستخدم المسجل: ${name || normPhone} (${normPhone})`;
+    document.getElementById("notifModalSubInfo").textContent = `المستخدم المسجل: ${decodedName} (${normPhone})`;
     document.getElementById("choicePromoBtn").classList.add("selected");
     document.getElementById("choiceDepositBtn").classList.remove("selected");
     selectedNotifPreset = "promo";
     document.getElementById("customNotifTitle").value = "تنبيه من هاتها بجملتها";
-    document.getElementById("customNotifText").value = `أهلاً ${name || "بك"}! يوجد عرض جديد ومهم متاح الآن على هاتها بجملتها.`;
+    document.getElementById("customNotifText").value = `أهلاً ${decodedName}! يوجد عرض جديد ومهم متاح الآن على هاتها بجملتها.`;
     document.getElementById("mobileNotifModal").classList.add("active");
   };
 
@@ -1701,6 +1701,7 @@
     tbody.innerHTML = registeredUsers
       .map((u) => {
         const dt = u.updatedAt ? new Date(u.updatedAt).toLocaleString("ar-EG") : "-";
+        const safeNameParam = encodeURIComponent(u.name || "");
         return `
           <tr>
             <td><strong>${u.name || "-"}</strong></td>
@@ -1708,7 +1709,7 @@
             <td>${u.area || "-"}</td>
             <td>${dt}</td>
             <td>
-              <button type="button" class="btn-push btn-sm" onclick="openUserNotifByPhone('${u.phone}', '${(u.name || "").replace(/'/g, "\'")}')">إرسال إشعار</button>
+              <button type="button" class="btn-push btn-sm" onclick="openUserNotifByPhone('${u.phone}', '${safeNameParam}')">إرسال إشعار</button>
             </td>
           </tr>
         `;
@@ -1816,12 +1817,23 @@
     showToast(`تم إرسال الإشعار لموبايل وحساب ${sub.name}!`);
   };
 
+  function escapeCsvCell(val) {
+    const str = String(val ?? "").replace(/"/g, '""');
+    return `"${str}"`;
+  }
+
   window.exportSubscribersCSV = function () {
     if (!subscribers.length) return;
     const header = ["الاسم", "الموبايل", "السلعة", "الكمية", "العنوان", "حالة المقدم"];
-    const rows = subscribers.map((s) => [s.name, s.phone, s.productName, s.qty || 1, s.area, s.paid ? "مدفوع" : "معلق"]);
-    const csv = "﻿" + [header.join(","), ...rows.map((r) => r.join(","))].join("
-");
+    const rows = subscribers.map((s) => [
+      escapeCsvCell(s.name),
+      escapeCsvCell(s.phone),
+      escapeCsvCell(s.productName),
+      escapeCsvCell(s.qty || 1),
+      escapeCsvCell(s.area),
+      escapeCsvCell(s.paid ? "مدفوع" : "معلق")
+    ]);
+    const csv = "\uFEFF" + [header.map(escapeCsvCell).join(","), ...rows.map((r) => r.join(","))].join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
     a.download = "customers.csv";
@@ -1893,6 +1905,12 @@
       })
       .join("");
   };
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./service-worker.js").catch((err) => {
+      console.warn("Service Worker registration note:", err);
+    });
+  }
 
   applyAuthLayout();
   updateInboxBadge();
