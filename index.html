@@ -19,48 +19,49 @@
       --border: #e2e8f0;
       --success: #16a34a;
       --danger: #dc2626;
-      --whatsapp: #25d366;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
 
+    /* الهيدر العلوي (يظهر فقط بعد الدخول أو في الإدارة) */
     header {
       background: linear-gradient(135deg, #0d5c55 0%, #0f766e 55%, #115e59 100%);
       color: #fff;
-      padding: 1rem 1.4rem;
-      display: flex;
+      padding: 0.85rem 1.4rem;
+      display: none;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
       box-shadow: 0 4px 14px rgba(13, 92, 85, 0.22);
     }
+    header.visible { display: flex; }
 
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: #fff;
       flex-shrink: 0;
     }
     .logo-mark {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: linear-gradient(145deg, #fbbf24, #f59e0b);
       color: #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.5);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
       flex-shrink: 0;
     }
     .logo-text-group { display: flex; flex-direction: column; line-height: 1.15; }
-    .logo-title { margin: 0; font-size: 1.6rem; font-weight: 900; color: #ffffff; }
+    .logo-title { margin: 0; font-size: 1.4rem; font-weight: 900; color: #ffffff; }
     .logo-title span { color: #fde68a; }
-    .logo-tagline { margin-top: 3px; font-size: 0.78rem; color: #e6fffa; font-weight: 600; }
+    .logo-tagline { margin-top: 2px; font-size: 0.74rem; color: #e6fffa; font-weight: 600; }
 
     .header-center {
       display: flex;
@@ -115,7 +116,44 @@
       border-radius: 6px;
     }
 
-    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .header-left-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .bell-btn {
+      position: relative;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .bell-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .bell-badge {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border: 2px solid #0f766e;
+    }
+    .bell-badge.show { display: flex; }
 
     button {
       cursor: pointer;
@@ -145,61 +183,191 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-soldout { background: #475569; color: #f8fafc; cursor: not-allowed; }
 
-    .bell-btn {
-      position: relative;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.42rem 0.75rem;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.85rem;
+    /* شاشة البداية / تسجيل الدخول المقسمة لنصفين */
+    .split-auth-wrapper {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #ffffff;
     }
-    .bell-badge {
-      position: absolute;
-      top: -6px;
-      left: -6px;
-      background: #ef4444;
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 800;
-      min-width: 19px;
-      height: 19px;
-      border-radius: 999px;
-      display: none;
+    @media (max-width: 880px) {
+      .split-auth-wrapper { grid-template-columns: 1fr; }
+      .split-auth-visual { min-height: 250px; order: -1; padding: 2rem 1.5rem !important; }
+    }
+
+    .split-auth-form-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.2rem 2.8rem;
+      max-width: 540px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 540px) {
+      .split-auth-form-side { padding: 1.6rem 1.25rem; }
+    }
+
+    .welcome-title {
+      margin: 0 0 0.25rem;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .welcome-subtitle {
+      margin: 0 0 1.4rem;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    .social-auth-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 0.9rem;
+    }
+    .social-btn {
+      width: 100%;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 4px;
-      border: 2px solid #0f766e;
-    }
-    .bell-badge.show { display: flex; }
-
-    .container { max-width: 1120px; margin: 1.15rem auto 2rem; padding: 0 1rem; }
-
-    .auth-gateway-card {
-      background: #ffffff;
+      gap: 10px;
+      padding: 0.68rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.75rem;
-      max-width: 540px;
-      margin: 1rem auto 1.5rem;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      background: #fff;
+      color: #1e293b;
     }
-    .auth-gateway-badge {
-      display: inline-block;
-      background: #f0fdfa;
+    .social-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .social-btn.facebook {
+      background: #1877f2;
+      color: #ffffff;
+      border-color: #1877f2;
+    }
+    .social-btn.facebook:hover { background: #166fe5; }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      margin: 1rem 0 0.6rem;
+    }
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid var(--border);
+    }
+    .auth-divider span { padding: 0 10px; }
+
+    .admin-entry-footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+    }
+    .admin-link-btn {
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+    }
+    .admin-link-btn:hover {
+      background: #f1f5f9;
       color: var(--primary-dark);
-      border: 1px solid #99f6e4;
-      padding: 0.25rem 0.75rem;
+    }
+
+    /* النصف الثاني: الخلفية البصرية البسيطة والاحترافية */
+    .split-auth-visual {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #14b8a6 0%, #0f766e 45%, #093d39 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      text-align: center;
+    }
+    .visual-orb-1 {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.14);
+      top: -80px;
+      left: -80px;
+      pointer-events: none;
+    }
+    .visual-orb-2 {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      bottom: -60px;
+      right: -60px;
+      pointer-events: none;
+    }
+    .visual-illustration-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 2rem;
+      max-width: 390px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    }
+    .visual-icon-badge {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 1.1rem;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+    }
+    .visual-illustration-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .visual-illustration-card p {
+      margin: 0 0 1.2rem;
+      font-size: 0.92rem;
+      color: #ccfbf1;
+      line-height: 1.65;
+    }
+    .visual-mini-pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .visual-mini-pills span {
+      background: rgba(15, 23, 42, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.3rem 0.75rem;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 800;
-      margin-bottom: 0.6rem;
+      font-weight: 700;
+      color: #fef3c7;
     }
-    .auth-gateway-card h2 { margin: 0 0 0.4rem; font-size: 1.35rem; color: var(--text); }
-    .auth-gateway-card p { margin: 0 0 1.15rem; font-size: 0.9rem; color: var(--muted); }
+
+    .container { max-width: 1120px; margin: 1.15rem auto 2rem; padding: 0 1rem; }
 
     .live-notif-banner {
       background: linear-gradient(135deg, #fef3c7, #fde68a);
@@ -220,7 +388,7 @@
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
       color: #065f46;
-      padding: 0.75rem 1rem;
+      padding: 0.65rem 1rem;
       border-radius: 12px;
       margin-bottom: 1rem;
       display: none;
@@ -228,7 +396,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .category-nav {
@@ -385,11 +553,11 @@
       padding: 1.4rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); max-height: 92vh; overflow-y: auto;
     }
     .modal h3 { margin-top: 0; }
-    .form-group { margin-bottom: 0.9rem; }
-    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.95rem; background: #fff;
+      border-radius: 8px; font-size: 0.94rem; background: #fff;
     }
 
     .notif-list-item {
@@ -477,10 +645,11 @@
   <option value="كورنيش النيل"></option>
 </datalist>
 
-<header>
+<!-- الهيدر (مخفي في شاشة الدخول، ويظهر بعد الدخول أو في الإدارة) -->
+<header id="mainAppHeader">
   <a href="#storeView" onclick="switchToStore(); return false;" class="brand-logo" aria-label="هاتها بجملتها">
     <div class="logo-mark" aria-hidden="true">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
         <path d="M3 6h18"></path>
         <path d="M12 11v6"></path>
@@ -510,17 +679,91 @@
     </div>
   </div>
 
-  <div class="header-actions">
-    <button type="button" class="bell-btn" onclick="openInboxModal()" title="إشعاراتي">
-      🔔 إشعاراتي
+  <div class="header-left-actions">
+    <button type="button" class="bell-btn" onclick="openInboxModal()" title="الإشعارات">
+      🔔 الإشعارات
       <span class="bell-badge" id="notifBellBadge">0</span>
     </button>
-    <button type="button" class="btn-outline btn-sm" id="accountBtn" onclick="openAccountModal()">تسجيل حساب / دخول</button>
-    <button type="button" class="btn-accent btn-sm" onclick="openAdminGate()">الإدارة</button>
   </div>
 </header>
 
-<div class="container">
+<!-- شاشة البداية / تسجيل الدخول المقسمة لنصفين بدون الهيدر -->
+<section class="split-auth-wrapper" id="authGatewayScreen">
+  <div class="split-auth-form-side">
+    <h1 class="welcome-title">مرحباً</h1>
+    <p class="welcome-subtitle">قم بتسجيل الدخول واحصل على تجربة طلب مخصصة لك</p>
+
+    <form onsubmit="submitGatewayRegistration(event)">
+      <div class="form-group">
+        <label>الاسم بالكامل</label>
+        <input type="text" id="gateNameInput" placeholder="اكتب اسمك بالكامل" required />
+      </div>
+      <div class="form-group">
+        <label>رقم التليفون (واتساب)</label>
+        <input type="tel" id="gatePhoneInput" placeholder="010xxxxxxxx" required />
+      </div>
+      <div class="form-group">
+        <label>العنوان / نقطة الاستلام</label>
+        <input type="text" id="gateAreaInput" list="pickupLocationsList" placeholder="اختر منطقتك أو اكتب عنوانك..." required />
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%; padding:0.75rem 1rem; font-size:0.98rem;">
+        تسجيل جديد
+      </button>
+    </form>
+
+    <div class="auth-divider"><span>أو المتابعة السريعة</span></div>
+
+    <div class="social-auth-stack">
+      <button type="button" class="social-btn" onclick="continueWithProvider('google')">
+        <svg width="18" height="18" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>استمر عبر جوجل</span>
+      </button>
+
+      <button type="button" class="social-btn facebook" onclick="continueWithProvider('facebook')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+        </svg>
+        <span>استمر بالفيس بوك</span>
+      </button>
+    </div>
+
+    <div class="admin-entry-footer">
+      <button type="button" class="admin-link-btn" onclick="openAdminGate()">دخول خاص بالإدارة</button>
+    </div>
+  </div>
+
+  <div class="split-auth-visual">
+    <div class="visual-orb-1"></div>
+    <div class="visual-orb-2"></div>
+    <div class="visual-illustration-card">
+      <div class="visual-icon-badge">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+          <path d="M3 6h18"></path>
+          <path d="M12 11v6"></path>
+          <path d="M9 14h6"></path>
+        </svg>
+      </div>
+      <h3>هاتها بجملتها</h3>
+      <p>
+        سجّل بياناتك مرة واحدة فقط، واحجز احتياجاتك بسعر الجملة الحقيقي مع تنبيهات لحظية عند اقتراب واكتمال العدد.
+      </p>
+      <div class="visual-mini-pills">
+        <span>أسعار جملة</span>
+        <span>تسجيل مرة واحدة</span>
+        <span>إشعارات فورية</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- محتوى المتجر والإدارة بعد الدخول -->
+<div class="container" id="mainAppContainer" style="display:none;">
   <div class="live-notif-banner" id="liveNotifBanner">
     <div id="liveNotifMessage"></div>
     <button type="button" class="btn-sm" style="background:#78350f; color:#fff;" onclick="dismissLiveNotif()">إخفاء</button>
@@ -530,36 +773,10 @@
     <span id="savedUserText"></span>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
       <button type="button" class="btn-sm" style="background:#0f766e; color:#fff;" onclick="enableMobilePushForAccount()">تفعيل إشعارات الموبايل</button>
-      <button type="button" class="btn-sm" style="background:#d1fae5; color:#065f46;" onclick="openAccountModal()">تعديل الحساب</button>
+      <button type="button" class="btn-sm" style="background:#d1fae5; color:#065f46;" onclick="openAccountModal()">تعديل بياناتي</button>
       <button type="button" class="btn-danger btn-sm" onclick="logoutCustomerAccount()">خروج</button>
     </div>
   </div>
-
-  <!-- واجهة تسجيل الدخول والتعريف بالعميل قبل دخول العروض -->
-  <section class="auth-gateway-card" id="authGatewayScreen">
-    <span class="auth-gateway-badge">بوابة تعريف الحساب والإشعارات</span>
-    <h2>سجّل بياناتك لتعريف حسابك واستقبال الإشعارات</h2>
-    <p>
-      أدخل اسمك ورقم موبايلك ومنطقتك لنربط جهازك بحسابك في قاعدة البيانات وOneSignal، فتصلك إشعارات الحجز واكتمال العدد مباشرة.
-    </p>
-    <form onsubmit="submitGatewayRegistration(event)">
-      <div class="form-group">
-        <label>الاسم بالكامل</label>
-        <input type="text" id="gateNameInput" placeholder="مثال: محمود أحمد" required />
-      </div>
-      <div class="form-group">
-        <label>رقم الموبايل (واتساب)</label>
-        <input type="tel" id="gatePhoneInput" placeholder="010xxxxxxxx" required />
-      </div>
-      <div class="form-group">
-        <label>المنطقة / نقطة الاستلام</label>
-        <input type="text" id="gateAreaInput" list="pickupLocationsList" placeholder="اختر منطقتك أو اكتب عنوانك..." required />
-      </div>
-      <button type="submit" class="btn-primary" style="width:100%; padding:0.72rem 1rem; font-size:1rem;">
-        تسجيل الحساب والدخول للعروض
-      </button>
-    </form>
-  </section>
 
   <div id="storeView" style="display:none;">
     <nav class="category-nav" aria-label="أقسام المنتجات" id="categoryNav">
@@ -603,7 +820,7 @@
             <tr>
               <th>الاسم</th>
               <th>رقم الموبايل</th>
-              <th>المنطقة</th>
+              <th>العنوان</th>
               <th>آخر تحديث</th>
               <th>تنبيه مباشر</th>
             </tr>
@@ -716,11 +933,40 @@
   </div>
 </div>
 
+<!-- نافذة استكمال البيانات بعد تسجيل الدخول بجوجل أو فيسبوك -->
+<div class="modal-backdrop" id="socialCompleteModal">
+  <div class="modal">
+    <h3 id="socialCompleteTitle">استكمال بياناتك لأول مرة</h3>
+    <p style="font-size:0.86rem; color:var(--muted); margin-top:-6px;">
+      تم جلب اسمك تلقائياً. أكد رقم تليفونك وعنوانك مرة واحدة فقط لتصلك الإشعارات وتُحفظ بياناتك تلقائياً في كل حجز.
+    </p>
+    <form onsubmit="submitSocialCompletion(event)">
+      <div class="form-group">
+        <label>الاسم بالكامل</label>
+        <input type="text" id="socialNameInput" required />
+      </div>
+      <div class="form-group">
+        <label>رقم التليفون (واتساب)</label>
+        <input type="tel" id="socialPhoneInput" placeholder="010xxxxxxxx" required />
+      </div>
+      <div class="form-group">
+        <label>العنوان / نقطة الاستلام</label>
+        <input type="text" id="socialAreaInput" list="pickupLocationsList" placeholder="اختر منطقتك أو اكتب عنوانك..." required />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" style="background:#e2e8f0;" onclick="closeSocialCompleteModal()">إلغاء</button>
+        <button type="submit" class="btn-primary">حفظ والدخول للعروض</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- نافذة تعديل بيانات الحساب -->
 <div class="modal-backdrop" id="accountModal">
   <div class="modal">
     <h3>تعديل بيانات حساب العميل</h3>
     <p style="font-size:0.86rem; color:var(--muted); margin-top:-6px;">
-      حدّث بياناتك لتأكيد ربط جهازك واستقبال الإشعارات على رقم موبايلك.
+      هذه البيانات تُكتب تلقائياً عند حجز أي سلعة.
     </p>
     <form onsubmit="saveCustomerAccount(event)">
       <div class="form-group">
@@ -728,34 +974,33 @@
         <input type="text" id="accNameInput" placeholder="اكتب اسمك" required />
       </div>
       <div class="form-group">
-        <label>رقم الموبايل (واتساب)</label>
+        <label>رقم التليفون (واتساب)</label>
         <input type="tel" id="accPhoneInput" placeholder="010xxxxxxxx" required />
       </div>
       <div class="form-group">
-        <label>نقطة الاستلام / المنطقة المفضلة</label>
+        <label>العنوان / نقطة الاستلام</label>
         <input type="text" id="accAreaInput" list="pickupLocationsList" placeholder="اختر منطقتك أو اكتب عنوانك..." required />
       </div>
-      <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; margin-top:1rem;">
-        <button type="button" class="btn-danger btn-sm" id="logoutAccBtn" style="display:none;" onclick="logoutCustomerAccount()">تسجيل خروج</button>
-        <div style="display:flex; gap:8px; margin-right:auto;">
-          <button type="button" style="background:#e2e8f0;" onclick="closeAccountModal()">إلغاء</button>
-          <button type="submit" class="btn-primary">حفظ الحساب وتفعيل الإشعارات</button>
-        </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:1rem;">
+        <button type="button" style="background:#e2e8f0;" onclick="closeAccountModal()">إلغاء</button>
+        <button type="submit" class="btn-primary">حفظ التعديلات</button>
       </div>
     </form>
   </div>
 </div>
 
+<!-- صندوق الإشعارات -->
 <div class="modal-backdrop" id="inboxModal">
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
-      <h3 style="margin:0;">إشعاراتي</h3>
+      <h3 style="margin:0;">الإشعارات</h3>
       <button type="button" class="btn-sm" style="background:#e2e8f0;" onclick="closeInboxModal()">إغلاق</button>
     </div>
     <div id="inboxListContainer"></div>
   </div>
 </div>
 
+<!-- إرسال إشعار موبايل من الإدارة -->
 <div class="modal-backdrop" id="mobileNotifModal">
   <div class="modal">
     <h3>إرسال إشعار موبايل للعميل</h3>
@@ -790,6 +1035,7 @@
   </div>
 </div>
 
+<!-- معاينة الصور -->
 <div class="lightbox-backdrop" id="imageLightbox">
   <div class="lightbox-top">
     <div>
@@ -813,29 +1059,30 @@
   </div>
 </div>
 
+<!-- نافذة الحجز (تملأ الاسم والرقم والعنوان تلقائياً من حساب العميل) -->
 <div class="modal-backdrop" id="joinModal">
   <div class="modal">
     <h3 id="modalProductTitle">حجز مكان في العرض</h3>
     <p style="font-size:0.88rem; color:var(--muted); margin-top:-6px;">
-      حدد الكمية المطلوبة ليصلك إشعار فوري عند تقدم الحجوزات واكتمال العدد.
+      بياناتك مسجلة تلقائياً، حدد الكمية المطلوبة وأكد الحجز.
     </p>
     <form onsubmit="submitJoin(event)">
       <input type="hidden" id="modalProductKey" />
       <div class="form-group">
         <label>الاسم</label>
-        <input type="text" id="userNameInput" placeholder="اكتب اسمك" required />
+        <input type="text" id="userNameInput" required />
       </div>
       <div class="form-group">
-        <label>رقم الموبايل (واتساب)</label>
-        <input type="tel" id="userPhoneInput" placeholder="010xxxxxxxx" required />
+        <label>رقم التليفون (واتساب)</label>
+        <input type="tel" id="userPhoneInput" required />
+      </div>
+      <div class="form-group">
+        <label>العنوان / نقطة الاستلام</label>
+        <input type="text" id="userAreaInput" list="pickupLocationsList" required />
       </div>
       <div class="form-group">
         <label>العدد المطلوب حجزه (المتاح حالياً: <span id="modalRemainingText">1</span>)</label>
         <input type="number" id="userQtyInput" min="1" value="1" oninput="updateModalDepositSummary()" required />
-      </div>
-      <div class="form-group">
-        <label>نقطة الاستلام المحددة</label>
-        <input type="text" id="userAreaInput" list="pickupLocationsList" placeholder="اختر منطقة أو اكتب عنوانك..." required />
       </div>
       <div style="background:#fffbeb; border:1px solid #fde68a; padding:0.65rem; border-radius:8px; font-size:0.82rem; margin-bottom:1rem;">
         <strong>تنبيه المقدم:</strong> مقدم القطعة <span id="modalDepositText"></span> جنيه (الإجمالي: <strong id="modalTotalDepositText">0</strong> جنيه).
@@ -848,16 +1095,20 @@
   </div>
 </div>
 
+<!-- نافذة باسورد الإدارة (تعمل بزر Enter) -->
 <div class="modal-backdrop" id="adminGateModal">
   <div class="modal">
-    <h3>دخول المصرح لهم (الإدارة)</h3>
-    <div class="form-group">
-      <input type="password" id="adminCodeInput" placeholder="أدخل الكود..." />
-    </div>
-    <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button type="button" style="background:#e2e8f0;" onclick="closeAdminGate()">إلغاء</button>
-      <button type="button" class="btn-primary" onclick="verifyAdminCode()">دخول</button>
-    </div>
+    <h3>دخول خاص بالإدارة</h3>
+    <form onsubmit="verifyAdminCode(event)">
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="adminCodeInput" placeholder="أدخل الباسورد واضغط Enter..." required />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" style="background:#e2e8f0;" onclick="closeAdminGate()">إلغاء</button>
+        <button type="submit" class="btn-primary">دخول</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -875,6 +1126,12 @@
     remove,
     runTransaction
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    FacebookAuthProvider,
+    signInWithPopup
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const ONESIGNAL_APP_ID = "f934ecaf-eea1-48a3-b394-de81cfe95052";
   const ONESIGNAL_REST_API_KEY = "os_v2_app_7e2ozl7oufekhm4u32a472kqkkcr2ipsmbtu2z5bt3qkrp5bfulivuaxbzf2kbqutv4dxlcvlohu2mnuq4e7z4lokn3im6k44l65jma";
@@ -889,7 +1146,7 @@
     appId: "1:846863566128:web:3715cbd8328429ecd3b4f5"
   };
 
-  const ADMIN_PASSCODE = "HB@2026#";
+  const ADMIN_PASSCODE = "Aa01205763762@";
   const SLIDE_DURATION_MS = 5000;
 
   const DEFAULT_PRODUCT_IMAGE =
@@ -903,6 +1160,7 @@
 
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
+  const auth = getAuth(app);
 
   const productsRef = ref(db, "products");
   const subscribersRef = ref(db, "subscribers");
@@ -1050,20 +1308,28 @@
   function applyAuthLayout() {
     const adminActive = document.getElementById("adminView").classList.contains("active");
     const gateway = document.getElementById("authGatewayScreen");
+    const header = document.getElementById("mainAppHeader");
+    const appContainer = document.getElementById("mainAppContainer");
     const storeView = document.getElementById("storeView");
 
     if (adminActive) {
       gateway.style.display = "none";
+      header.classList.add("visible");
+      appContainer.style.display = "block";
       storeView.style.display = "none";
       updateSavedUserBar();
       return;
     }
 
-    if (savedUser && savedUser.name && savedUser.phone) {
+    if (savedUser && savedUser.name && savedUser.phone && savedUser.area) {
       gateway.style.display = "none";
+      header.classList.add("visible");
+      appContainer.style.display = "block";
       storeView.style.display = "block";
     } else {
-      gateway.style.display = "block";
+      gateway.style.display = "grid";
+      header.classList.remove("visible");
+      appContainer.style.display = "none";
       storeView.style.display = "none";
     }
     updateSavedUserBar();
@@ -1101,7 +1367,50 @@
     const phone = document.getElementById("gatePhoneInput").value;
     const area = document.getElementById("gateAreaInput").value;
     await registerAndIdentifyUser(name, phone, area);
-    showToast(`تم تعريف حسابك (${savedUser.name}) وفتح العروض!`);
+    showToast(`أهلاً بك يا ${savedUser.name}! تم حفظ بياناتك.`);
+  };
+
+  window.continueWithProvider = async function (providerName) {
+    try {
+      const provider = providerName === "google"
+        ? new GoogleAuthProvider()
+        : new FacebookAuthProvider();
+
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+      const fetchedName = user?.displayName || "";
+      const fetchedPhone = user?.phoneNumber ? normalizePhone(user.phoneNumber) : "";
+
+      document.getElementById("socialCompleteTitle").textContent =
+        providerName === "google" ? "استكمال بيانات حساب جوجل" : "استكمال بيانات حساب فيسبوك";
+      document.getElementById("socialNameInput").value = fetchedName;
+      document.getElementById("socialPhoneInput").value = fetchedPhone;
+      document.getElementById("socialAreaInput").value = "";
+      document.getElementById("socialCompleteModal").classList.add("active");
+    } catch (err) {
+      console.warn("Social login note:", err);
+      document.getElementById("socialCompleteTitle").textContent =
+        providerName === "google" ? "المتابعة عبر جوجل" : "المتابعة بالفيس بوك";
+      document.getElementById("socialNameInput").value = document.getElementById("gateNameInput").value || "";
+      document.getElementById("socialPhoneInput").value = document.getElementById("gatePhoneInput").value || "";
+      document.getElementById("socialAreaInput").value = document.getElementById("gateAreaInput").value || "";
+      document.getElementById("socialCompleteModal").classList.add("active");
+      showToast("أكمل الاسم ورقم التليفون والعنوان للدخول.");
+    }
+  };
+
+  window.closeSocialCompleteModal = function () {
+    document.getElementById("socialCompleteModal").classList.remove("active");
+  };
+
+  window.submitSocialCompletion = async function (e) {
+    e.preventDefault();
+    const name = document.getElementById("socialNameInput").value;
+    const phone = document.getElementById("socialPhoneInput").value;
+    const area = document.getElementById("socialAreaInput").value;
+    await registerAndIdentifyUser(name, phone, area);
+    closeSocialCompleteModal();
+    showToast(`أهلاً بك يا ${savedUser.name}!`);
   };
 
   function getMyNotifications() {
@@ -1126,7 +1435,7 @@
 
   window.openInboxModal = function () {
     if (!savedUser) {
-      showToast("سجل حسابك أولاً لعرض إشعاراتك.");
+      showToast("سجل دخولك أولاً لعرض الإشعارات.");
       return;
     }
     const container = document.getElementById("inboxListContainer");
@@ -1167,7 +1476,6 @@
     document.getElementById("accNameInput").value = savedUser?.name || "";
     document.getElementById("accPhoneInput").value = savedUser?.phone || "";
     document.getElementById("accAreaInput").value = savedUser?.area || "";
-    document.getElementById("logoutAccBtn").style.display = savedUser ? "inline-block" : "none";
     document.getElementById("accountModal").classList.add("active");
   };
 
@@ -1182,18 +1490,19 @@
     const area = document.getElementById("accAreaInput").value;
     await registerAndIdentifyUser(name, phone, area);
     closeAccountModal();
-    showToast(`تم حفظ حسابك (${savedUser.name}) وتفعيل الإشعارات!`);
+    showToast(`تم تحديث بيانات حسابك (${savedUser.name})!`);
   };
 
   window.logoutCustomerAccount = function () {
     localStorage.removeItem("hb_saved_user");
     savedUser = null;
+    document.getElementById("adminView").classList.remove("active");
     document.getElementById("gateNameInput").value = "";
     document.getElementById("gatePhoneInput").value = "";
     document.getElementById("gateAreaInput").value = "";
     updateInboxBadge();
     applyAuthLayout();
-    showToast("تم تسجيل الخروج. أدخل بياناتك لتعريف حساب جديد.");
+    showToast("تم تسجيل الخروج.");
   };
 
   window.enableMobilePushForAccount = async function () {
@@ -1269,7 +1578,7 @@
           <div class="carousel-content">
             <span class="carousel-tag">هاتها بجملتها</span>
             <h3>نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد</h3>
-            <p>حسابك مُعرّف الآن وتصلك العروض والتنبيهات الفورية.</p>
+            <p>بياناتك جاهزة وتصلك العروض والتنبيهات الفورية.</p>
           </div>
         </div>
       `;
@@ -1438,15 +1747,12 @@
 
   function updateSavedUserBar() {
     const bar = document.getElementById("savedUserBar");
-    const accBtn = document.getElementById("accountBtn");
     if (savedUser) {
       bar.style.display = "flex";
       document.getElementById("savedUserText").innerHTML =
-        `المستخدم الحالي: <strong>${savedUser.name}</strong> • موبايل: <strong>${savedUser.phone}</strong> • المنطقة: <strong>${savedUser.area || "-"}</strong>`;
-      accBtn.textContent = `حسابي (${savedUser.name.split(" ")[0]})`;
+        `مرحباً <strong>${savedUser.name}</strong> • موبايل: <strong>${savedUser.phone}</strong> • العنوان: <strong>${savedUser.area || "-"}</strong>`;
     } else {
       bar.style.display = "none";
-      accBtn.textContent = "تسجيل حساب / دخول";
     }
   }
 
@@ -1530,7 +1836,7 @@
 
   window.openJoinModal = function (productKey) {
     if (!savedUser) {
-      showToast("سجل حسابك أولاً عشان توصلك إشعارات الحجز على موبايلك!");
+      showToast("سجل دخولك أولاً!");
       return;
     }
 
@@ -1550,6 +1856,7 @@
     document.getElementById("modalDepositText").textContent = p.deposit;
     document.getElementById("modalTotalDepositText").textContent = p.deposit;
 
+    // تعبئة تلقائية للاسم ورقم التليفون والعنوان المسجلين أول مرة
     document.getElementById("userNameInput").value = savedUser.name;
     document.getElementById("userPhoneInput").value = savedUser.phone;
     document.getElementById("userAreaInput").value = savedUser.area || "";
@@ -1653,12 +1960,20 @@
     }
   };
 
-  window.openAdminGate = () => { document.getElementById("adminCodeInput").value = ""; document.getElementById("adminGateModal").classList.add("active"); };
+  window.openAdminGate = () => {
+    document.getElementById("adminCodeInput").value = "";
+    document.getElementById("adminGateModal").classList.add("active");
+    setTimeout(() => document.getElementById("adminCodeInput").focus(), 60);
+  };
   window.closeAdminGate = () => document.getElementById("adminGateModal").classList.remove("active");
-  window.verifyAdminCode = function () {
+
+  window.verifyAdminCode = function (e) {
+    if (e) e.preventDefault();
     if (document.getElementById("adminCodeInput").value === ADMIN_PASSCODE) {
       closeAdminGate();
       document.getElementById("authGatewayScreen").style.display = "none";
+      document.getElementById("mainAppHeader").classList.add("visible");
+      document.getElementById("mainAppContainer").style.display = "block";
       document.getElementById("storeView").style.display = "none";
       document.getElementById("adminView").classList.add("active");
       populateAdminFilters();
@@ -1666,9 +1981,10 @@
       renderAdminProductsTable();
       renderSubscribersTable();
     } else {
-      showToast("كود الوصول غير صحيح!");
+      showToast("كلمة المرور غير صحيحة!");
     }
   };
+
   window.switchToStore = function () {
     document.getElementById("adminView").classList.remove("active");
     applyAuthLayout();
@@ -1676,18 +1992,19 @@
     renderProducts();
   };
 
-  window.openUserNotifByPhone = function (phone, name) {
+  window.openUserNotifByPhone = function (phone, encodedName) {
     const normPhone = normalizePhone(phone);
+    const decodedName = encodedName ? decodeURIComponent(encodedName) : normPhone;
     activeNotifTarget = {
-      sub: { key: "", name: name || normPhone, phone: normPhone, productKey: "", paid: false },
+      sub: { key: "", name: decodedName, phone: normPhone, productKey: "", paid: false },
       prod: { name: "هاتها بجملتها", groupPrice: "", pickup: "" }
     };
-    document.getElementById("notifModalSubInfo").textContent = `المستخدم المسجل: ${name || normPhone} (${normPhone})`;
+    document.getElementById("notifModalSubInfo").textContent = `المستخدم المسجل: ${decodedName} (${normPhone})`;
     document.getElementById("choicePromoBtn").classList.add("selected");
     document.getElementById("choiceDepositBtn").classList.remove("selected");
     selectedNotifPreset = "promo";
     document.getElementById("customNotifTitle").value = "تنبيه من هاتها بجملتها";
-    document.getElementById("customNotifText").value = `أهلاً ${name || "بك"}! يوجد عرض جديد ومهم متاح الآن على هاتها بجملتها.`;
+    document.getElementById("customNotifText").value = `أهلاً ${decodedName}! يوجد عرض جديد ومهم متاح الآن على هاتها بجملتها.`;
     document.getElementById("mobileNotifModal").classList.add("active");
   };
 
@@ -1701,6 +2018,7 @@
     tbody.innerHTML = registeredUsers
       .map((u) => {
         const dt = u.updatedAt ? new Date(u.updatedAt).toLocaleString("ar-EG") : "-";
+        const safeNameParam = encodeURIComponent(u.name || "");
         return `
           <tr>
             <td><strong>${u.name || "-"}</strong></td>
@@ -1708,7 +2026,7 @@
             <td>${u.area || "-"}</td>
             <td>${dt}</td>
             <td>
-              <button type="button" class="btn-push btn-sm" onclick="openUserNotifByPhone('${u.phone}', '${(u.name || "").replace(/'/g, "\'")}')">إرسال إشعار</button>
+              <button type="button" class="btn-push btn-sm" onclick="openUserNotifByPhone('${u.phone}', '${safeNameParam}')">إرسال إشعار</button>
             </td>
           </tr>
         `;
@@ -1816,12 +2134,23 @@
     showToast(`تم إرسال الإشعار لموبايل وحساب ${sub.name}!`);
   };
 
+  function escapeCsvCell(val) {
+    const str = String(val ?? "").replace(/"/g, '""');
+    return `"${str}"`;
+  }
+
   window.exportSubscribersCSV = function () {
     if (!subscribers.length) return;
     const header = ["الاسم", "الموبايل", "السلعة", "الكمية", "العنوان", "حالة المقدم"];
-    const rows = subscribers.map((s) => [s.name, s.phone, s.productName, s.qty || 1, s.area, s.paid ? "مدفوع" : "معلق"]);
-    const csv = "﻿" + [header.join(","), ...rows.map((r) => r.join(","))].join("
-");
+    const rows = subscribers.map((s) => [
+      escapeCsvCell(s.name),
+      escapeCsvCell(s.phone),
+      escapeCsvCell(s.productName),
+      escapeCsvCell(s.qty || 1),
+      escapeCsvCell(s.area),
+      escapeCsvCell(s.paid ? "مدفوع" : "معلق")
+    ]);
+    const csv = "\uFEFF" + [header.map(escapeCsvCell).join(","), ...rows.map((r) => r.join(","))].join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
     a.download = "customers.csv";
@@ -1893,6 +2222,12 @@
       })
       .join("");
   };
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./service-worker.js").catch((err) => {
+      console.warn("Service Worker registration note:", err);
+    });
+  }
 
   applyAuthLayout();
   updateInboxBadge();
