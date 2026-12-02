@@ -20,13 +20,57 @@
       --success: #16a34a;
       --danger: #dc2626;
       --whatsapp: #25d366;
+      --header-bg: linear-gradient(135deg, #0d5c55 0%, #0f766e 55%, #115e59 100%);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+      --nav-border: #e2e8f0;
+      --nav-text: #475569;
+    }
+
+    body.admin-dark-theme {
+      --primary: #e5e7eb;
+      --primary-dark: #d1d5db;
+      --accent: #f59e0b;
+      --bg: #070709;
+      --card: #121216;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #27272f;
+      --header-bg: linear-gradient(135deg, #050507 0%, #111116 60%, #18181f 100%);
+      --nav-bg: rgba(12, 12, 16, 0.96);
+      --nav-border: #27272f;
+      --nav-text: #a1a1aa;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.admin-dark-theme .price-box { background: #1c1c24; }
+    body.admin-dark-theme .img-upload-box { background: #16161c; border-color: #32323e; }
+    body.admin-dark-theme th { background: #181820; color: #f3f4f6; }
+    body.admin-dark-theme .modal { background: #121216; color: #f3f4f6; border: 1px solid #27272f; }
+    body.admin-dark-theme .modal input,
+    body.admin-dark-theme .modal select,
+    body.admin-dark-theme .modal textarea,
+    body.admin-dark-theme .form-group input,
+    body.admin-dark-theme .form-group select,
+    body.admin-dark-theme .form-group textarea {
+      background: #1a1a22;
+      color: #f3f4f6;
+      border-color: #2f2f3a;
+    }
+    body.admin-dark-theme .admin-sticky-bar { background: #121216; border-color: #27272f; }
+    body.admin-dark-theme .notif-list-item { background: #181820; border-color: #2a2a35; }
+    body.admin-dark-theme .notif-list-item.unread { background: #1f1d14; border-color: #f59e0b; }
 
     header {
-      background: linear-gradient(135deg, #0d5c55 0%, #0f766e 55%, #115e59 100%);
+      background: var(--header-bg);
       color: #fff;
       padding: 1rem 1.4rem;
       display: flex;
@@ -34,7 +78,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      box-shadow: 0 4px 14px rgba(13, 92, 85, 0.22);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
 
     .brand-logo {
@@ -54,7 +98,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.5);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255,255,255,0.5);
       flex-shrink: 0;
     }
     .logo-text-group { display: flex; flex-direction: column; line-height: 1.15; }
@@ -77,7 +121,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(15, 23, 42, 0.28);
+      background: rgba(15, 23, 42, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #f8fafc;
       padding: 0.28rem 0.68rem;
@@ -103,7 +147,7 @@
       outline: none;
       padding: 0.42rem 0.45rem;
       font-size: 0.86rem;
-      color: var(--text);
+      color: #1e293b;
       background: transparent;
       min-width: 0;
     }
@@ -128,10 +172,11 @@
     }
     button:disabled { cursor: not-allowed; opacity: 0.65; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    body.admin-dark-theme .btn-primary { background: #f59e0b; color: #09090b; font-weight: 800; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(0.94); }
     .btn-back-store {
-      background: var(--primary);
-      color: #fff;
+      background: #f59e0b;
+      color: #09090b;
       padding: 0.72rem 1.4rem;
       font-size: 1rem;
       font-weight: 800;
@@ -174,18 +219,19 @@
       padding: 0 4px;
       border: 2px solid #0f766e;
     }
+    body.admin-dark-theme .bell-badge { border-color: #121216; }
     .bell-badge.show { display: flex; }
 
     .container { max-width: 1120px; margin: 1.15rem auto 2rem; padding: 0 1rem; }
 
     .auth-gateway-card {
-      background: #ffffff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 1.75rem;
-      max-width: 540px;
+      max-width: 580px;
       margin: 1rem auto 1.5rem;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
     }
     .auth-gateway-badge {
       display: inline-block;
@@ -199,7 +245,50 @@
       margin-bottom: 0.6rem;
     }
     .auth-gateway-card h2 { margin: 0 0 0.4rem; font-size: 1.35rem; color: var(--text); }
-    .auth-gateway-card p { margin: 0 0 1.15rem; font-size: 0.9rem; color: var(--muted); }
+    .auth-gateway-card p { margin: 0 0 1rem; font-size: 0.9rem; color: var(--muted); }
+
+    .entry-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 1.2rem;
+    }
+    .entry-mode-btn {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #e2e8f0;
+      padding: 0.65rem 0.5rem;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .entry-mode-btn.active.new-user {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    .entry-mode-btn.active.existing-user {
+      background: #0369a1;
+      color: #ffffff;
+      border-color: #0369a1;
+    }
+    .entry-mode-btn.active.admin-mode {
+      background: #09090b;
+      color: #fbbf24;
+      border-color: #f59e0b;
+    }
+
+    .existing-account-preview {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
 
     .live-notif-banner {
       background: linear-gradient(135deg, #fef3c7, #fde68a);
@@ -230,6 +319,11 @@
       gap: 8px;
       font-size: 0.9rem;
     }
+    body.admin-dark-theme .saved-user-bar {
+      background: #14141a;
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
 
     .category-nav {
       display: flex;
@@ -239,7 +333,7 @@
       margin-bottom: 1rem;
     }
     .cat-pill {
-      background: #fff;
+      background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -249,6 +343,7 @@
       white-space: nowrap;
     }
     .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    body.admin-dark-theme .cat-pill.active { background: #f59e0b; color: #09090b; border-color: #f59e0b; }
 
     .hero-carousel {
       position: relative;
@@ -258,6 +353,10 @@
       color: #fff;
       margin-bottom: 1.4rem;
       min-height: 220px;
+    }
+    body.admin-dark-theme .hero-carousel {
+      background: linear-gradient(120deg, #070709 0%, #16161e 65%, #1f1f29 100%);
+      border: 1px solid #27272f;
     }
     .carousel-slide {
       display: none;
@@ -333,9 +432,9 @@
 
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.04); position: relative;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.06); position: relative;
     }
-    .card.soldout { border-color: #fca5a5; background: #fffafa; }
+    .card.soldout { border-color: #fca5a5; }
     .card-badge {
       background: #fef3c7; color: #92400e; font-size: 0.8rem; font-weight: 700;
       padding: 0.35rem 0.85rem; display: flex; justify-content: space-between;
@@ -355,6 +454,7 @@
       position: absolute; top: 8px; right: 8px;
       background: rgba(15, 118, 110, 0.9); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     }
+    body.admin-dark-theme .cat-mini-tag { background: rgba(245, 158, 11, 0.95); color: #09090b; }
     .card-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; }
     .card-title { margin: 0 0 0.4rem; font-size: 1.15rem; }
     .card-desc { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
@@ -365,6 +465,7 @@
     }
     .old-price { text-decoration: line-through; color: var(--muted); font-size: 0.85rem; display: block; }
     .new-price { color: var(--primary); font-weight: 800; font-size: 1.25rem; }
+    body.admin-dark-theme .new-price { color: #fbbf24; }
     .deposit-tag { background: #e0f2fe; color: #0369a1; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.82rem; font-weight: 700; }
 
     .progress-wrap { margin-bottom: 1rem; }
@@ -375,21 +476,43 @@
 
     .pickup-info { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
 
+    .orders-list { display: flex; flex-direction: column; gap: 0.9rem; }
+    .order-item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .status-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-block;
+    }
+    .status-paid { background: #dcfce7; color: #166534; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68);
       display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 60;
     }
     .modal-backdrop.active { display: flex; }
     .modal {
       background: #fff; border-radius: 14px; max-width: 470px; width: 100%;
-      padding: 1.4rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); max-height: 92vh; overflow-y: auto;
+      padding: 1.4rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2); max-height: 92vh; overflow-y: auto;
     }
     .modal h3 { margin-top: 0; }
     .form-group { margin-bottom: 0.9rem; }
     .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.95rem; background: #fff;
+      border-radius: 8px; font-size: 0.95rem; background: #fff; color: #1e293b;
     }
 
     .notif-list-item {
@@ -404,6 +527,7 @@
       border-color: #5eead4;
     }
     .notif-list-item h4 { margin: 0 0 4px; font-size: 0.95rem; color: var(--primary-dark); }
+    body.admin-dark-theme .notif-list-item h4 { color: #fbbf24; }
     .notif-list-item p { margin: 0 0 4px; font-size: 0.86rem; color: var(--text); }
     .notif-list-item small { color: var(--muted); font-size: 0.75rem; }
 
@@ -441,23 +565,80 @@
     .admin-section { display: none; }
     .admin-section.active { display: block; }
     .admin-sticky-bar {
-      position: sticky; top: 0; z-index: 30; background: #ffffff; border: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 30; background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 0.85rem 1.1rem; margin-bottom: 1.2rem;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .panel-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: 1.5rem; }
+    .panel-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: 1.5rem; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
     th, td { padding: 0.7rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
     th { background: #f8fafc; font-weight: 700; }
     .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 
+    .bottom-fixed-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 66px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--nav-border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 95;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14);
+    }
+    .bottom-nav-item {
+      background: transparent;
+      color: var(--nav-text);
+      border-radius: 0;
+      padding: 0.35rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      position: relative;
+    }
+    .bottom-nav-item .nav-icon { font-size: 1.15rem; line-height: 1.1; }
+    .bottom-nav-item.active {
+      color: var(--primary);
+      background: rgba(15, 118, 110, 0.08);
+      box-shadow: inset 0 3px 0 var(--primary);
+    }
+    body.admin-dark-theme .bottom-nav-item.active {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.12);
+      box-shadow: inset 0 3px 0 #fbbf24;
+    }
+    .nav-count-badge {
+      position: absolute;
+      top: 5px;
+      left: 22%;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.65rem;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+    .nav-count-badge.show { display: inline-flex; }
+
     .toast {
-      position: fixed; bottom: 20px; left: 20px; background: #1e293b; color: #fff;
+      position: fixed; bottom: 78px; left: 20px; background: #1e293b; color: #fff;
       padding: 0.75rem 1.2rem; border-radius: 10px; font-size: 0.9rem; display: none; z-index: 150;
     }
+    body.admin-dark-theme .toast { background: #fbbf24; color: #09090b; font-weight: 800; }
     .toast.show { display: block; }
-    .empty-state { text-align: center; padding: 2.5rem 1rem; background: #fff; border-radius: 14px; border: 1px dashed var(--border); color: var(--muted); }
+    .empty-state { text-align: center; padding: 2.5rem 1rem; background: var(--card); border-radius: 14px; border: 1px dashed var(--border); color: var(--muted); }
   </style>
 </head>
 <body>
@@ -478,7 +659,7 @@
 </datalist>
 
 <header>
-  <a href="#storeView" onclick="switchToStore(); return false;" class="brand-logo" aria-label="هاتها بجملتها">
+  <a href="#home" onclick="navigateTab('home'); return false;" class="brand-logo" aria-label="هاتها بجملتها">
     <div class="logo-mark" aria-hidden="true">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
@@ -489,7 +670,7 @@
     </div>
     <div class="logo-text-group">
       <h1 class="logo-title">هاتها <span>بجملتها</span></h1>
-      <span class="logo-tagline">نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد</span>
+      <span class="logo-tagline" id="headerSubtitle">نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد</span>
     </div>
   </a>
 
@@ -515,8 +696,8 @@
       🔔 إشعاراتي
       <span class="bell-badge" id="notifBellBadge">0</span>
     </button>
-    <button type="button" class="btn-outline btn-sm" id="accountBtn" onclick="openAccountModal()">تسجيل حساب / دخول</button>
-    <button type="button" class="btn-accent btn-sm" onclick="openAdminGate()">الإدارة</button>
+    <button type="button" class="btn-outline btn-sm" id="accountBtn" onclick="navigateTab('account')">حسابك</button>
+    <button type="button" class="btn-accent btn-sm" id="headerAdminBtn" onclick="openAdminGate()">الإدارة</button>
   </div>
 </header>
 
@@ -535,14 +716,26 @@
     </div>
   </div>
 
-  <!-- واجهة تسجيل الدخول والتعريف بالعميل قبل دخول العروض -->
+  <!-- شاشة البداية لأول مرة: تسجيل دخول جديد / تسجيل دخول حالي / تسجيل دخول الإدارة -->
   <section class="auth-gateway-card" id="authGatewayScreen">
-    <span class="auth-gateway-badge">بوابة تعريف الحساب والإشعارات</span>
-    <h2>سجّل بياناتك لتعريف حسابك واستقبال الإشعارات</h2>
-    <p>
-      أدخل اسمك ورقم موبايلك ومنطقتك لنربط جهازك بحسابك في قاعدة البيانات وOneSignal، فتصلك إشعارات الحجز واكتمال العدد مباشرة.
-    </p>
-    <form onsubmit="submitGatewayRegistration(event)">
+    <span class="auth-gateway-badge">بوابة الدخول • هاتها بجملتها</span>
+    <h2>اختر طريقة الدخول إلى المنصة</h2>
+    <p>يمكنك إنشاء حساب جديد، أو الدخول بحسابك الحالي، أو الدخول إلى لوحة الإدارة (بثيم أسود مميز).</p>
+
+    <div class="entry-mode-tabs" role="tablist">
+      <button type="button" class="entry-mode-btn new-user active" id="modeNewBtn" onclick="switchGatewayMode('new')">
+        تسجيل دخول جديد
+      </button>
+      <button type="button" class="entry-mode-btn existing-user" id="modeExistingBtn" onclick="switchGatewayMode('existing')">
+        تسجيل دخول حالي
+      </button>
+      <button type="button" class="entry-mode-btn admin-mode" id="modeAdminBtn" onclick="switchGatewayMode('admin')">
+        تسجيل دخول الإدارة
+      </button>
+    </div>
+
+    <!-- 1. تسجيل دخول جديد -->
+    <form id="newAccountForm" onsubmit="submitGatewayRegistration(event)">
       <div class="form-group">
         <label>الاسم بالكامل</label>
         <input type="text" id="gateNameInput" placeholder="مثال: محمود أحمد" required />
@@ -555,12 +748,45 @@
         <label>المنطقة / نقطة الاستلام</label>
         <input type="text" id="gateAreaInput" list="pickupLocationsList" placeholder="اختر منطقتك أو اكتب عنوانك..." required />
       </div>
-      <button type="submit" class="btn-primary" style="width:100%; padding:0.72rem 1rem; font-size:1rem;">
-        تسجيل الحساب والدخول للعروض
+      <button type="submit" id="gateSubmitBtn" class="btn-primary" style="width:100%; padding:0.72rem 1rem; font-size:1rem;">
+        إنشاء حساب جديد والدخول للعروض
+      </button>
+    </form>
+
+    <!-- 2. تسجيل دخول حالي -->
+    <form id="existingAccountForm" style="display:none;" onsubmit="submitExistingAccountLogin(event)">
+      <div class="existing-account-preview" id="existingAccountHint">
+        أدخل رقم موبايلك المسجل مسبقاً لاسترجاع حسابك وطلباتك وإشعاراتك فوراً.
+      </div>
+      <div class="form-group">
+        <label>رقم الموبايل المسجل</label>
+        <input type="tel" id="existingPhoneInput" placeholder="010xxxxxxxx" required />
+      </div>
+      <div class="form-group">
+        <label>الاسم (اختياري للتحديث)</label>
+        <input type="text" id="existingNameInput" placeholder="يتم جلبه تلقائياً إن وجد" />
+      </div>
+      <button type="submit" id="existingLoginBtn" class="btn-primary" style="width:100%; padding:0.72rem 1rem; font-size:1rem; background:#0369a1;">
+        دخول بالحساب الحالي
+      </button>
+    </form>
+
+    <!-- 3. تسجيل دخول الإدارة -->
+    <form id="gatewayAdminForm" style="display:none;" onsubmit="submitGatewayAdminLogin(event)">
+      <div class="existing-account-preview" style="background:#18181b; color:#fde68a; border-color:#f59e0b;">
+        دخول الإدارة يفعّل <strong>الثيم الأسود الداكن</strong> بالكامل لتمييز لوحة الإدارة عن واجهة العميل.
+      </div>
+      <div class="form-group">
+        <label>كود مرور الإدارة</label>
+        <input type="password" id="gatewayAdminCodeInput" placeholder="أدخل كود الإدارة..." required />
+      </div>
+      <button type="submit" class="btn-accent" style="width:100%; padding:0.72rem 1rem; font-size:1rem; font-weight:800;">
+        دخول الإدارة (الثيم الأسود)
       </button>
     </form>
   </section>
 
+  <!-- واجهة العميل الرئيسية -->
   <div id="storeView" style="display:none;">
     <nav class="category-nav" aria-label="أقسام المنتجات" id="categoryNav">
       <button type="button" class="cat-pill active" data-cat="الكل" onclick="selectCategory('الكل')">الكل</button>
@@ -586,12 +812,55 @@
     <div class="grid" id="productsGrid"></div>
   </div>
 
+  <!-- قسم طلباتك -->
+  <div id="ordersView" style="display:none;">
+    <div class="panel-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+        <div>
+          <h2 style="margin:0;">طلباتك وحجوزاتك</h2>
+          <p style="margin:4px 0 0; color:var(--muted); font-size:0.9rem;">متابعة حالة الحجز، قيمة المقدم، ونقاط ومواعيد التسليم.</p>
+        </div>
+        <button type="button" class="btn-primary btn-sm" onclick="navigateTab('home')">تصفح العروض</button>
+      </div>
+      <div class="orders-list" id="myOrdersContainer"></div>
+    </div>
+  </div>
+
+  <!-- قسم هاتها باي (تجميع الدفع والمقدمات والحسابات) -->
+  <div id="hatHaPayView" style="display:none;">
+    <div class="panel-box">
+      <h2 style="margin-top:0;">هاتها باي • محفظة التجميع وتأكيد المقدمات</h2>
+      <p style="color:var(--muted); margin-top:-6px;">
+        احسب إجمالي مقدمات حجوزاتك الحالية والمبلغ المتبقي عند الاستلام، وأكّد بيانات الدفع والاستلام بسهولة.
+      </p>
+      <div id="hatHaPaySummaryBox" class="form-grid" style="margin:1rem 0;"></div>
+      <div id="hatHaPayItemsList" class="orders-list"></div>
+    </div>
+  </div>
+
+  <!-- قسم حسابك -->
+  <div id="accountTabView" style="display:none;">
+    <div class="panel-box" style="max-width:620px; margin:0 auto;">
+      <h2 style="margin-top:0;">حسابك وبيانات الاستلام</h2>
+      <p style="color:var(--muted); margin-top:-6px;">إدارة بيانات حسابك، الإشعارات، أو التبديل بين الحسابات والدخول.</p>
+      <div id="accountProfileCard" style="margin-bottom:1.2rem;"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-primary" onclick="openAccountModal()">تعديل بيانات الحساب</button>
+        <button type="button" class="btn-accent" onclick="openInboxModal()">عرض إشعاراتي</button>
+        <button type="button" class="btn-outline" style="color:var(--text); border-color:var(--border);" onclick="showGatewayScreen()">تبديل الحساب / تسجيل خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- لوحة الإدارة بالثيم الأسود -->
   <div id="adminView" class="admin-section">
     <div class="admin-sticky-bar">
-      <h2 style="margin:0; font-size:1.15rem;">لوحة إدارة هاتها بجملتها</h2>
+      <div>
+        <h2 style="margin:0; font-size:1.15rem;">لوحة إدارة هاتها بجملتها <span style="color:#fbbf24; font-size:0.85rem;">(وضع الإدارة الأسود)</span></h2>
+      </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b; padding:0.55rem 0.9rem;" onclick="exportSubscribersCSV()">تصدير العملاء (CSV)</button>
-        <button type="button" class="btn-back-store" onclick="switchToStore()">← العودة لمكتبة السلع</button>
+        <button type="button" class="btn-sm" style="background:#27272f; color:#f3f4f6; padding:0.55rem 0.9rem;" onclick="exportSubscribersCSV()">تصدير العملاء (CSV)</button>
+        <button type="button" class="btn-back-store" onclick="exitAdminToCustomerStore()">← خروج من الإدارة للرئيسية</button>
       </div>
     </div>
 
@@ -716,6 +985,27 @@
   </div>
 </div>
 
+<!-- شريط سفلي ثابت عند الاسكرول -->
+<nav class="bottom-fixed-bar" aria-label="التنقل السفلي الثابت">
+  <button type="button" class="bottom-nav-item active" id="nav-home" onclick="navigateTab('home')">
+    <span class="nav-icon">🏠</span>
+    <span>الرئيسية</span>
+  </button>
+  <button type="button" class="bottom-nav-item" id="nav-orders" onclick="navigateTab('orders')">
+    <span class="nav-icon">📦</span>
+    <span>طلباتك</span>
+    <span class="nav-count-badge" id="ordersCountBadge">0</span>
+  </button>
+  <button type="button" class="bottom-nav-item" id="nav-hat-ha-pay" onclick="navigateTab('hat-ha-pay')">
+    <span class="nav-icon">💳</span>
+    <span>هاتها باي</span>
+  </button>
+  <button type="button" class="bottom-nav-item" id="nav-account" onclick="navigateTab('account')">
+    <span class="nav-icon">👤</span>
+    <span>حسابك</span>
+  </button>
+</nav>
+
 <div class="modal-backdrop" id="accountModal">
   <div class="modal">
     <h3>تعديل بيانات حساب العميل</h3>
@@ -738,8 +1028,8 @@
       <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; margin-top:1rem;">
         <button type="button" class="btn-danger btn-sm" id="logoutAccBtn" style="display:none;" onclick="logoutCustomerAccount()">تسجيل خروج</button>
         <div style="display:flex; gap:8px; margin-right:auto;">
-          <button type="button" style="background:#e2e8f0;" onclick="closeAccountModal()">إلغاء</button>
-          <button type="submit" class="btn-primary">حفظ الحساب وتفعيل الإشعارات</button>
+          <button type="button" style="background:#e2e8f0; color:#1e293b;" onclick="closeAccountModal()">إلغاء</button>
+          <button type="submit" id="accSaveBtn" class="btn-primary">حفظ الحساب وتفعيل الإشعارات</button>
         </div>
       </div>
     </form>
@@ -750,7 +1040,7 @@
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
       <h3 style="margin:0;">إشعاراتي</h3>
-      <button type="button" class="btn-sm" style="background:#e2e8f0;" onclick="closeInboxModal()">إغلاق</button>
+      <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="closeInboxModal()">إغلاق</button>
     </div>
     <div id="inboxListContainer"></div>
   </div>
@@ -784,7 +1074,7 @@
     </div>
 
     <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button type="button" style="background:#e2e8f0;" onclick="closeMobileNotifModal()">إلغاء</button>
+      <button type="button" style="background:#e2e8f0; color:#1e293b;" onclick="closeMobileNotifModal()">إلغاء</button>
       <button type="button" class="btn-push" onclick="confirmAndSendMobileNotif()">إرسال الإشعار الآن</button>
     </div>
   </div>
@@ -837,11 +1127,11 @@
         <label>نقطة الاستلام المحددة</label>
         <input type="text" id="userAreaInput" list="pickupLocationsList" placeholder="اختر منطقة أو اكتب عنوانك..." required />
       </div>
-      <div style="background:#fffbeb; border:1px solid #fde68a; padding:0.65rem; border-radius:8px; font-size:0.82rem; margin-bottom:1rem;">
+      <div style="background:#fffbeb; border:1px solid #fde68a; padding:0.65rem; border-radius:8px; font-size:0.82rem; margin-bottom:1rem; color:#78350f;">
         <strong>تنبيه المقدم:</strong> مقدم القطعة <span id="modalDepositText"></span> جنيه (الإجمالي: <strong id="modalTotalDepositText">0</strong> جنيه).
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button type="button" style="background:#e2e8f0;" onclick="closeJoinModal()">إلغاء</button>
+        <button type="button" style="background:#e2e8f0; color:#1e293b;" onclick="closeJoinModal()">إلغاء</button>
         <button type="submit" class="btn-primary" id="submitJoinBtn">تأكيد الحجز الآن</button>
       </div>
     </form>
@@ -850,13 +1140,14 @@
 
 <div class="modal-backdrop" id="adminGateModal">
   <div class="modal">
-    <h3>دخول المصرح لهم (الإدارة)</h3>
+    <h3>دخول الإدارة (الثيم الأسود)</h3>
+    <p style="font-size:0.84rem; color:var(--muted); margin-top:-6px;">أدخل كود الإدارة لتفعيل لوحة التحكم باللون الأسود.</p>
     <div class="form-group">
       <input type="password" id="adminCodeInput" placeholder="أدخل الكود..." />
     </div>
     <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button type="button" style="background:#e2e8f0;" onclick="closeAdminGate()">إلغاء</button>
-      <button type="button" class="btn-primary" onclick="verifyAdminCode()">دخول</button>
+      <button type="button" style="background:#e2e8f0; color:#1e293b;" onclick="closeAdminGate()">إلغاء</button>
+      <button type="button" class="btn-accent" onclick="verifyAdminCode()">دخول</button>
     </div>
   </div>
 </div>
@@ -916,6 +1207,8 @@
   let registeredUsers = [];
   let uploadedImagesList = [];
   let selectedCategory = "الكل";
+  let currentTab = "home";
+  let isAdminSession = false;
   let savedUser = JSON.parse(localStorage.getItem("hb_saved_user")) || null;
   let seenNotifIds = new Set(JSON.parse(localStorage.getItem("hb_seen_notifs") || "[]"));
 
@@ -930,18 +1223,69 @@
   let activeNotifTarget = null;
   let selectedNotifPreset = "promo";
 
+  function withTimeout(promise, ms = 2500) {
+    return Promise.race([
+      promise,
+      new Promise((resolve) => setTimeout(resolve, ms))
+    ]);
+  }
+
+  function applyThemeMode() {
+    document.body.classList.toggle("admin-dark-theme", Boolean(isAdminSession));
+    const subEl = document.getElementById("headerSubtitle");
+    if (subEl) {
+      subEl.textContent = isAdminSession
+        ? "وضع الإدارة • الثيم الأسود الداكن مفعّل"
+        : "نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد";
+    }
+  }
+
+  function updateBottomNavActive() {
+    const map = {
+      "home": "nav-home",
+      "orders": "nav-orders",
+      "hat-ha-pay": "nav-hat-ha-pay",
+      "account": "nav-account"
+    };
+    Object.values(map).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("active", id === map[currentTab]);
+    });
+  }
+
+  function updateOrdersBadge() {
+    const badge = document.getElementById("ordersCountBadge");
+    if (!badge) return;
+    const mine = getMyOrders();
+    if (mine.length > 0) {
+      badge.textContent = mine.length;
+      badge.classList.add("show");
+    } else {
+      badge.classList.remove("show");
+    }
+  }
+
+  function getMyOrders() {
+    if (!savedUser || !savedUser.phone) return [];
+    const myPhone = normalizePhone(savedUser.phone);
+    return subscribers.filter((s) => normalizePhone(s.phone) === myPhone);
+  }
+
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   if (ONESIGNAL_APP_ID && ONESIGNAL_APP_ID !== "YOUR_ONESIGNAL_APP_ID") {
     OneSignalDeferred.push(async function (OneSignal) {
       try {
-        await OneSignal.init({
-          appId: ONESIGNAL_APP_ID,
-          serviceWorkerPath: "OneSignalSDKWorker.js",
-          serviceWorkerParam: { scope: "/Hat-ha_Bgomltha/" },
-          allowLocalhostAsSecureOrigin: true
-        });
+        await withTimeout(
+          OneSignal.init({
+            appId: ONESIGNAL_APP_ID,
+            serviceWorkerPath: "OneSignalSDKWorker.js",
+            serviceWorkerParam: { scope: "/Hat-ha_Bgomltha/" },
+            allowLocalhostAsSecureOrigin: true
+          }),
+          3000
+        );
         if (savedUser && savedUser.phone) {
-          await OneSignal.login(normalizePhone(savedUser.phone));
+          await withTimeout(OneSignal.login(normalizePhone(savedUser.phone)), 2000);
         }
       } catch (err) {
         console.warn("OneSignal init note:", err);
@@ -963,21 +1307,24 @@
     if (cleanIds.length === 0) return;
 
     try {
-      await fetch("https://api.onesignal.com/notifications", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Key ${ONESIGNAL_REST_API_KEY}`
-        },
-        body: JSON.stringify({
-          app_id: ONESIGNAL_APP_ID,
-          include_aliases: { external_id: cleanIds },
-          target_channel: "push",
-          headings: { ar: title, en: title },
-          contents: { ar: body, en: body },
-          url: "https://mgic169-art.github.io/Hat-ha_Bgomltha/"
-        })
-      });
+      await withTimeout(
+        fetch("https://api.onesignal.com/notifications", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Key ${ONESIGNAL_REST_API_KEY}`
+          },
+          body: JSON.stringify({
+            app_id: ONESIGNAL_APP_ID,
+            include_aliases: { external_id: cleanIds },
+            target_channel: "push",
+            headings: { ar: title, en: title },
+            contents: { ar: body, en: body },
+            url: "https://mgic169-art.github.io/Hat-ha_Bgomltha/"
+          })
+        }),
+        3000
+      );
     } catch (err) {
       console.error("OneSignal Push Error:", err);
     }
@@ -1004,6 +1351,8 @@
     renderProducts();
     renderAdminProductsTable();
     populateAdminFilters();
+    renderMyOrders();
+    renderHatHaPayView();
   });
 
   onValue(subscribersRef, (snapshot) => {
@@ -1013,6 +1362,9 @@
       .reverse();
     populateAdminFilters();
     renderSubscribersTable();
+    updateOrdersBadge();
+    renderMyOrders();
+    renderHatHaPayView();
   });
 
   onValue(usersRef, (snapshot) => {
@@ -1047,61 +1399,201 @@
     return clean;
   }
 
-  function applyAuthLayout() {
-    const adminActive = document.getElementById("adminView").classList.contains("active");
+  window.switchGatewayMode = function (mode) {
+    document.getElementById("modeNewBtn").classList.toggle("active", mode === "new");
+    document.getElementById("modeExistingBtn").classList.toggle("active", mode === "existing");
+    document.getElementById("modeAdminBtn").classList.toggle("active", mode === "admin");
+
+    document.getElementById("newAccountForm").style.display = mode === "new" ? "block" : "none";
+    document.getElementById("existingAccountForm").style.display = mode === "existing" ? "block" : "none";
+    document.getElementById("gatewayAdminForm").style.display = mode === "admin" ? "block" : "none";
+
+    const hint = document.getElementById("existingAccountHint");
+    if (mode === "existing") {
+      if (savedUser && savedUser.phone) {
+        document.getElementById("existingPhoneInput").value = savedUser.phone;
+        document.getElementById("existingNameInput").value = savedUser.name || "";
+        hint.innerHTML = `حساب محفوظ على هذا الجهاز: <strong>${savedUser.name}</strong> (${savedUser.phone}) — اضغط دخول أو أدخل رقماً آخر.`;
+      } else {
+        hint.textContent = "أدخل رقم موبايلك المسجل مسبقاً لاسترجاع حسابك وطلباتك وإشعاراتك فوراً.";
+      }
+    }
+  };
+
+  window.showGatewayScreen = function () {
+    isAdminSession = false;
+    applyThemeMode();
+    document.getElementById("adminView").classList.remove("active");
+    document.getElementById("storeView").style.display = "none";
+    document.getElementById("ordersView").style.display = "none";
+    document.getElementById("hatHaPayView").style.display = "none";
+    document.getElementById("accountTabView").style.display = "none";
+    document.getElementById("authGatewayScreen").style.display = "block";
+    updateSavedUserBar();
+  };
+
+  function applyLayoutForCurrentState() {
+    applyThemeMode();
+    updateSavedUserBar();
+    updateBottomNavActive();
+
     const gateway = document.getElementById("authGatewayScreen");
     const storeView = document.getElementById("storeView");
+    const ordersView = document.getElementById("ordersView");
+    const hatHaPayView = document.getElementById("hatHaPayView");
+    const accountTabView = document.getElementById("accountTabView");
+    const adminView = document.getElementById("adminView");
 
-    if (adminActive) {
+    if (isAdminSession) {
       gateway.style.display = "none";
       storeView.style.display = "none";
-      updateSavedUserBar();
+      ordersView.style.display = "none";
+      hatHaPayView.style.display = "none";
+      accountTabView.style.display = "none";
+      adminView.classList.add("active");
+      populateAdminFilters();
+      renderRegisteredUsersTable();
+      renderAdminProductsTable();
+      renderSubscribersTable();
       return;
     }
 
-    if (savedUser && savedUser.name && savedUser.phone) {
-      gateway.style.display = "none";
-      storeView.style.display = "block";
-    } else {
+    adminView.classList.remove("active");
+
+    if (!savedUser || !savedUser.name || !savedUser.phone) {
       gateway.style.display = "block";
       storeView.style.display = "none";
+      ordersView.style.display = "none";
+      hatHaPayView.style.display = "none";
+      accountTabView.style.display = "none";
+      return;
     }
-    updateSavedUserBar();
+
+    gateway.style.display = "none";
+    storeView.style.display = currentTab === "home" ? "block" : "none";
+    ordersView.style.display = currentTab === "orders" ? "block" : "none";
+    hatHaPayView.style.display = currentTab === "hat-ha-pay" ? "block" : "none";
+    accountTabView.style.display = currentTab === "account" ? "block" : "none";
+
+    if (currentTab === "orders") renderMyOrders();
+    if (currentTab === "hat-ha-pay") renderHatHaPayView();
+    if (currentTab === "account") renderAccountTabView();
   }
+
+  window.navigateTab = function (tabName) {
+    currentTab = tabName;
+    if (isAdminSession && tabName !== "account") {
+      isAdminSession = false;
+    }
+    if (!savedUser && tabName !== "home") {
+      showGatewayScreen();
+      switchGatewayMode("existing");
+      showToast("سجّل دخولك أولاً لعرض طلباتك وحسابك.");
+      return;
+    }
+    applyLayoutForCurrentState();
+    if (currentTab === "home" && savedUser) {
+      renderCarouselSlides();
+      renderProducts();
+    }
+  };
 
   async function registerAndIdentifyUser(name, phone, area) {
     const cleanName = String(name || "").trim();
-    const normPhone = normalizePhone(phone);
+    const normPhone = normalizePhone(phone) || ("user_" + Date.now());
     const cleanArea = String(area || "").trim();
 
+    isAdminSession = false;
+    currentTab = "home";
     savedUser = { name: cleanName, phone: normPhone, area: cleanArea };
     localStorage.setItem("hb_saved_user", JSON.stringify(savedUser));
 
-    try {
-      await set(ref(db, `users/${normPhone}`), {
+    updateInboxBadge();
+    updateOrdersBadge();
+    applyLayoutForCurrentState();
+    renderCarouselSlides();
+    renderProducts();
+
+    withTimeout(
+      set(ref(db, `users/${normPhone}`), {
         name: cleanName,
         phone: normPhone,
         area: cleanArea,
         updatedAt: Date.now()
-      });
-    } catch (err) {
-      console.error(err);
-    }
+      }),
+      2500
+    ).catch((err) => console.warn("User sync note:", err));
 
-    await enableMobilePushForAccount();
-    updateInboxBadge();
-    applyAuthLayout();
-    renderCarouselSlides();
-    renderProducts();
+    syncOneSignalLoginBackground(normPhone);
+  }
+
+  function syncOneSignalLoginBackground(normPhone) {
+    if (!window.OneSignalDeferred || !normPhone) return;
+    OneSignalDeferred.push(async function (OneSignal) {
+      try {
+        if (OneSignal?.Notifications && OneSignal.Notifications.permission !== "granted") {
+          await withTimeout(OneSignal.Notifications.requestPermission(), 2500);
+        }
+        if (OneSignal?.login) {
+          await withTimeout(OneSignal.login(normPhone), 2000);
+        }
+      } catch (err) {
+        console.warn("OneSignal background note:", err);
+      }
+    });
   }
 
   window.submitGatewayRegistration = async function (e) {
     e.preventDefault();
+    const btn = document.getElementById("gateSubmitBtn");
     const name = document.getElementById("gateNameInput").value;
     const phone = document.getElementById("gatePhoneInput").value;
     const area = document.getElementById("gateAreaInput").value;
-    await registerAndIdentifyUser(name, phone, area);
-    showToast(`تم تعريف حسابك (${savedUser.name}) وفتح العروض!`);
+
+    btn.disabled = true;
+    btn.textContent = "جاري إنشاء الحساب...";
+    try {
+      await registerAndIdentifyUser(name, phone, area);
+      showToast(`أهلاً بك ${savedUser.name}! تم إنشاء حسابك وفتح العروض.`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "إنشاء حساب جديد والدخول للعروض";
+    }
+  };
+
+  window.submitExistingAccountLogin = async function (e) {
+    e.preventDefault();
+    const btn = document.getElementById("existingLoginBtn");
+    const rawPhone = document.getElementById("existingPhoneInput").value;
+    const normPhone = normalizePhone(rawPhone);
+    const typedName = document.getElementById("existingNameInput").value.trim();
+
+    btn.disabled = true;
+    btn.textContent = "جاري تسجيل الدخول...";
+    try {
+      const matchedUser = registeredUsers.find((u) => normalizePhone(u.phone) === normPhone);
+      const finalName = typedName || matchedUser?.name || (savedUser?.phone === normPhone ? savedUser.name : "") || `عميل ${rawPhone}`;
+      const finalArea = matchedUser?.area || (savedUser?.phone === normPhone ? savedUser.area : "") || "بني سويف";
+
+      await registerAndIdentifyUser(finalName, normPhone, finalArea);
+      showToast(`تم تسجيل الدخول بحساب (${finalName})!`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "دخول بالحساب الحالي";
+    }
+  };
+
+  window.submitGatewayAdminLogin = function (e) {
+    e.preventDefault();
+    const code = document.getElementById("gatewayAdminCodeInput").value;
+    if (code === ADMIN_PASSCODE) {
+      document.getElementById("gatewayAdminCodeInput").value = "";
+      isAdminSession = true;
+      applyLayoutForCurrentState();
+      showToast("تم دخول الإدارة وتفعيل الثيم الأسود!");
+    } else {
+      showToast("كود الإدارة غير صحيح!");
+    }
   };
 
   function getMyNotifications() {
@@ -1177,39 +1669,45 @@
 
   window.saveCustomerAccount = async function (e) {
     e.preventDefault();
+    const btn = document.getElementById("accSaveBtn");
     const name = document.getElementById("accNameInput").value;
     const phone = document.getElementById("accPhoneInput").value;
     const area = document.getElementById("accAreaInput").value;
-    await registerAndIdentifyUser(name, phone, area);
-    closeAccountModal();
-    showToast(`تم حفظ حسابك (${savedUser.name}) وتفعيل الإشعارات!`);
+
+    btn.disabled = true;
+    btn.textContent = "جاري الحفظ...";
+    try {
+      await registerAndIdentifyUser(name, phone, area);
+      closeAccountModal();
+      showToast(`تم حفظ حسابك (${savedUser.name}) وتفعيل الإشعارات!`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "حفظ الحساب وتفعيل الإشعارات";
+    }
   };
 
   window.logoutCustomerAccount = function () {
     localStorage.removeItem("hb_saved_user");
     savedUser = null;
+    isAdminSession = false;
+    currentTab = "home";
     document.getElementById("gateNameInput").value = "";
     document.getElementById("gatePhoneInput").value = "";
     document.getElementById("gateAreaInput").value = "";
     updateInboxBadge();
-    applyAuthLayout();
-    showToast("تم تسجيل الخروج. أدخل بياناتك لتعريف حساب جديد.");
+    updateOrdersBadge();
+    showGatewayScreen();
+    switchGatewayMode("new");
+    showToast("تم تسجيل الخروج. اختر طريقة الدخول مرة أخرى.");
   };
 
   window.enableMobilePushForAccount = async function () {
     if ("Notification" in window && Notification.permission !== "granted") {
-      try { await Notification.requestPermission(); } catch (e) {}
+      try { await withTimeout(Notification.requestPermission(), 2500); } catch (e) {}
     }
-    if (window.OneSignalDeferred && savedUser?.phone) {
-      OneSignalDeferred.push(async function (OneSignal) {
-        try {
-          await OneSignal.Notifications.requestPermission();
-          await OneSignal.login(normalizePhone(savedUser.phone));
-          showToast("تم ربط موبايلك بإشعارات التطبيق بنجاح!");
-        } catch (err) {
-          console.warn("Push permission note:", err);
-        }
-      });
+    if (savedUser?.phone) {
+      syncOneSignalLoginBackground(normalizePhone(savedUser.phone));
+      showToast("تم بدء ربط موبايلك بإشعارات التطبيق!");
     }
   };
 
@@ -1227,14 +1725,16 @@
     if (!("Notification" in window) || Notification.permission !== "granted") return;
     try {
       if ("serviceWorker" in navigator) {
-        const reg = await navigator.serviceWorker.ready;
-        await reg.showNotification(title, {
-          body,
-          icon: "./icon-192.png",
-          dir: "rtl",
-          lang: "ar"
-        });
-        return;
+        const reg = await withTimeout(navigator.serviceWorker.ready, 2000);
+        if (reg && reg.showNotification) {
+          await reg.showNotification(title, {
+            body,
+            icon: "./icon-192.png",
+            dir: "rtl",
+            lang: "ar"
+          });
+          return;
+        }
       }
       new Notification(title, { body });
     } catch (err) {
@@ -1251,6 +1751,138 @@
 
   function isSoldOut(p) {
     return Boolean(p.soldOut) || Number(p.current || 0) >= Number(p.target || 1);
+  }
+
+  function renderMyOrders() {
+    const container = document.getElementById("myOrdersContainer");
+    if (!container) return;
+    if (!savedUser) {
+      container.innerHTML = `<div class="empty-state">سجّل دخولك لعرض طلباتك.</div>`;
+      return;
+    }
+    const mine = getMyOrders();
+    if (mine.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <h3>لا توجد طلبات مسجلة لحسابك حتى الآن</h3>
+          <p>ابدأ بحجز أي سلعة من الصفحة الرئيسية وستظهر تفاصيلها هنا تلقائياً.</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = mine
+      .map((ord) => {
+        const prod = products.find((p) => p.key === ord.productKey) || {};
+        const qty = Math.max(1, Number(ord.qty || 1));
+        const unitPrice = Number(prod.groupPrice || 0);
+        const unitDeposit = Number(prod.deposit || 0);
+        const totalDeposit = unitDeposit * qty;
+        const totalPrice = unitPrice * qty;
+        return `
+          <div class="order-item-card">
+            <div>
+              <h3 style="margin:0 0 4px; font-size:1.05rem;">${ord.productName || prod.name || "سلعة"} × ${qty}</h3>
+              <div style="font-size:0.85rem; color:var(--muted);">
+                المنطقة: <strong>${ord.area || savedUser.area || "-"}</strong>
+                ${prod.pickup ? ` • التسليم: <strong>${prod.pickup}</strong>` : ""}
+              </div>
+              <div style="font-size:0.85rem; margin-top:4px;">
+                إجمالي السعر: <strong>${totalPrice} ج</strong> • المقدم المطلوب: <strong>${totalDeposit} ج</strong>
+              </div>
+            </div>
+            <div style="text-align:left;">
+              <span class="status-pill ${ord.paid ? "status-paid" : "status-pending"}">
+                ${ord.paid ? "تم تأكيد المقدم ✓" : "في انتظار المقدم"}
+              </span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderHatHaPayView() {
+    const summaryBox = document.getElementById("hatHaPaySummaryBox");
+    const listEl = document.getElementById("hatHaPayItemsList");
+    if (!summaryBox || !listEl) return;
+
+    if (!savedUser) {
+      summaryBox.innerHTML = "";
+      listEl.innerHTML = `<div class="empty-state">سجّل دخولك لاستخدام هاتها باي.</div>`;
+      return;
+    }
+
+    const mine = getMyOrders();
+    let totalOrderValue = 0;
+    let totalDepositValue = 0;
+    let paidDepositValue = 0;
+
+    mine.forEach((ord) => {
+      const prod = products.find((p) => p.key === ord.productKey) || {};
+      const qty = Math.max(1, Number(ord.qty || 1));
+      const orderVal = Number(prod.groupPrice || 0) * qty;
+      const depVal = Number(prod.deposit || 0) * qty;
+      totalOrderValue += orderVal;
+      totalDepositValue += depVal;
+      if (ord.paid) paidDepositValue += depVal;
+    });
+
+    const remainingPay = Math.max(0, totalOrderValue - paidDepositValue);
+
+    summaryBox.innerHTML = `
+      <div class="panel-box" style="margin:0;">
+        <div style="font-size:0.82rem; color:var(--muted);">إجمالي قيمة الحجوزات</div>
+        <div style="font-size:1.35rem; font-weight:900;">${totalOrderValue} جنيه</div>
+      </div>
+      <div class="panel-box" style="margin:0;">
+        <div style="font-size:0.82rem; color:var(--muted);">إجمالي المقدمات / المدفوع</div>
+        <div style="font-size:1.35rem; font-weight:900; color:#16a34a;">${paidDepositValue} / ${totalDepositValue} جنيه</div>
+      </div>
+      <div class="panel-box" style="margin:0;">
+        <div style="font-size:0.82rem; color:var(--muted);">المتبقي عند الاستلام</div>
+        <div style="font-size:1.35rem; font-weight:900; color:#f59e0b;">${remainingPay} جنيه</div>
+      </div>
+    `;
+
+    if (mine.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">لا توجد حجوزات حالية لحساب مقدماتها في هاتها باي.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = mine
+      .map((ord) => {
+        const prod = products.find((p) => p.key === ord.productKey) || {};
+        const qty = Math.max(1, Number(ord.qty || 1));
+        const dep = Number(prod.deposit || 0) * qty;
+        return `
+          <div class="order-item-card">
+            <div>
+              <strong>${ord.productName || prod.name || "سلعة"}</strong> × ${qty}
+              <div style="font-size:0.84rem; color:var(--muted);">مقدم الحجز: <strong>${dep} جنيه</strong></div>
+            </div>
+            <span class="status-pill ${ord.paid ? "status-paid" : "status-pending"}">
+              ${ord.paid ? "مقدم مؤكد ✓" : "مطلوب سداد المقدم"}
+            </span>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderAccountTabView() {
+    const card = document.getElementById("accountProfileCard");
+    if (!card || !savedUser) return;
+    card.innerHTML = `
+      <div class="order-item-card">
+        <div>
+          <h3 style="margin:0 0 6px;">${savedUser.name}</h3>
+          <div style="font-size:0.9rem; color:var(--muted);">رقم الموبايل: <strong dir="ltr">${savedUser.phone}</strong></div>
+          <div style="font-size:0.9rem; color:var(--muted);">المنطقة / نقطة الاستلام: <strong>${savedUser.area || "-"}</strong></div>
+        </div>
+        <span class="status-pill status-paid">حساب مفعّل</span>
+      </div>
+    `;
   }
 
   function renderCarouselSlides() {
@@ -1439,14 +2071,18 @@
   function updateSavedUserBar() {
     const bar = document.getElementById("savedUserBar");
     const accBtn = document.getElementById("accountBtn");
-    if (savedUser) {
+    if (isAdminSession) {
+      bar.style.display = "flex";
+      document.getElementById("savedUserText").innerHTML = `وضع الإدارة نشط • <strong>الثيم الأسود مفعّل</strong>`;
+      accBtn.textContent = "حساب الإدارة";
+    } else if (savedUser) {
       bar.style.display = "flex";
       document.getElementById("savedUserText").innerHTML =
         `المستخدم الحالي: <strong>${savedUser.name}</strong> • موبايل: <strong>${savedUser.phone}</strong> • المنطقة: <strong>${savedUser.area || "-"}</strong>`;
-      accBtn.textContent = `حسابي (${savedUser.name.split(" ")[0]})`;
+      accBtn.textContent = `حسابك (${savedUser.name.split(" ")[0]})`;
     } else {
       bar.style.display = "none";
-      accBtn.textContent = "تسجيل حساب / دخول";
+      accBtn.textContent = "حسابك";
     }
   }
 
@@ -1653,25 +2289,25 @@
     }
   };
 
-  window.openAdminGate = () => { document.getElementById("adminCodeInput").value = ""; document.getElementById("adminGateModal").classList.add("active"); };
+  window.openAdminGate = () => {
+    document.getElementById("adminCodeInput").value = "";
+    document.getElementById("adminGateModal").classList.add("active");
+  };
   window.closeAdminGate = () => document.getElementById("adminGateModal").classList.remove("active");
   window.verifyAdminCode = function () {
     if (document.getElementById("adminCodeInput").value === ADMIN_PASSCODE) {
       closeAdminGate();
-      document.getElementById("authGatewayScreen").style.display = "none";
-      document.getElementById("storeView").style.display = "none";
-      document.getElementById("adminView").classList.add("active");
-      populateAdminFilters();
-      renderRegisteredUsersTable();
-      renderAdminProductsTable();
-      renderSubscribersTable();
+      isAdminSession = true;
+      applyLayoutForCurrentState();
+      showToast("تم دخول الإدارة وتفعيل الثيم الأسود!");
     } else {
       showToast("كود الوصول غير صحيح!");
     }
   };
-  window.switchToStore = function () {
-    document.getElementById("adminView").classList.remove("active");
-    applyAuthLayout();
+  window.exitAdminToCustomerStore = function () {
+    isAdminSession = false;
+    currentTab = "home";
+    applyLayoutForCurrentState();
     renderCarouselSlides();
     renderProducts();
   };
@@ -1820,7 +2456,8 @@
     if (!subscribers.length) return;
     const header = ["الاسم", "الموبايل", "السلعة", "الكمية", "العنوان", "حالة المقدم"];
     const rows = subscribers.map((s) => [s.name, s.phone, s.productName, s.qty || 1, s.area, s.paid ? "مدفوع" : "معلق"]);
-    const csv = "﻿" + [header.join(","), ...rows.map((r) => r.join(","))].join("");
+    const csv = "﻿" + [header.join(","), ...rows.map((r) => r.join(","))].join("
+");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
     a.download = "customers.csv";
@@ -1877,7 +2514,7 @@
             <td dir="ltr" style="text-align:right;">${cleanLocalPhone}</td>
             <td>${prod.name} (الكمية: ${subQty})</td>
             <td>
-              <button class="btn-sm" style="background:${sub.paid ? "#dcfce7" : "#fee2e2"};" onclick="togglePaid('${sub.key}', ${Boolean(sub.paid)})">
+              <button class="btn-sm" style="background:${sub.paid ? "#dcfce7" : "#fee2e2"}; color:#1e293b;" onclick="togglePaid('${sub.key}', ${Boolean(sub.paid)})">
                 ${sub.paid ? "مدفوع ✓" : "في انتظار المقدم"}
               </button>
             </td>
@@ -1893,8 +2530,9 @@
       .join("");
   };
 
-  applyAuthLayout();
+  applyLayoutForCurrentState();
   updateInboxBadge();
+  updateOrdersBadge();
   renderCarouselSlides();
   renderProducts();
 </script>
