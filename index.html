@@ -562,6 +562,62 @@
     .lightbox-img { max-width: 92%; max-height: 74vh; object-fit: contain; border-radius: 10px; transition: transform 0.2s ease; }
     .lightbox-bottom { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
 
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .kpi-label { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.45rem; font-weight: 900; color: var(--text); }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .online-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .online-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 6px #16a34a;
+    }
+    .offline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    body.admin-dark-theme .offline-badge { background: #1e1e26; color: #9ca3af; }
+    .offline-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
     .admin-section { display: none; }
     .admin-section.active { display: block; }
     .admin-sticky-bar {
@@ -864,16 +920,39 @@
       </div>
     </div>
 
+    <div class="kpi-grid" id="adminKpiGrid">
+      <div class="kpi-card">
+        <div class="kpi-label">العملاء الفاتحون الآن (أونلاين)</div>
+        <div class="kpi-value" id="kpiOnlineUsersCount" style="color:#16a34a;">0</div>
+        <div class="kpi-sub" id="kpiOnlineUsersSub">من أصل 0 حساب مسجل</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">إجمالي قيمة الحجوزات</div>
+        <div class="kpi-value" id="kpiTotalOrdersValue">0 ج</div>
+        <div class="kpi-sub" id="kpiTotalOrdersCount">0 حجز مسجل</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">إجمالي المقدمات (المؤكد / الكلي)</div>
+        <div class="kpi-value" id="kpiDepositsSummary" style="color:#f59e0b;">0 / 0 ج</div>
+        <div class="kpi-sub">حسب حالة سداد العملاء</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">المتبقي عند الاستلام</div>
+        <div class="kpi-value" id="kpiRemainingTotal">0 ج</div>
+        <div class="kpi-sub">إجمالي المتبقي بعد المقدمات</div>
+      </div>
+    </div>
+
     <div class="panel-box">
-      <h3 style="margin-top:0;">الحسابات المسجلة في النظام (تعريف المستخدمين)</h3>
+      <h3 style="margin-top:0;">الحسابات المسجلة وحالة الاتصال وآخر ظهور</h3>
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
-              <th>الاسم</th>
-              <th>رقم الموبايل</th>
-              <th>المنطقة</th>
-              <th>آخر تحديث</th>
+              <th>العميل</th>
+              <th>حالة التواجد</th>
+              <th>آخر ظهور</th>
+              <th>إجمالي حجوزاته</th>
               <th>تنبيه مباشر</th>
             </tr>
           </thead>
@@ -1164,7 +1243,9 @@
     push,
     update,
     remove,
-    runTransaction
+    runTransaction,
+    onDisconnect,
+    serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
   const ONESIGNAL_APP_ID = "f934ecaf-eea1-48a3-b394-de81cfe95052";
@@ -1199,12 +1280,14 @@
   const subscribersRef = ref(db, "subscribers");
   const notificationsRef = ref(db, "notifications");
   const usersRef = ref(db, "users");
+  const presenceRef = ref(db, "presence");
   const connectedRef = ref(db, ".info/connected");
 
   let products = [];
   let subscribers = [];
   let notificationsList = [];
   let registeredUsers = [];
+  let presenceMap = {};
   let uploadedImagesList = [];
   let selectedCategory = "الكل";
   let currentTab = "home";
@@ -1330,15 +1413,80 @@
     }
   }
 
+  function syncUserPresence(isOnline = true) {
+    if (!savedUser || !savedUser.phone || isAdminSession) return;
+    const normPhone = normalizePhone(savedUser.phone);
+    if (!normPhone) return;
+    const userPresRef = ref(db, `presence/${normPhone}`);
+    const nowTs = Date.now();
+    const payload = {
+      phone: normPhone,
+      name: savedUser.name || normPhone,
+      area: savedUser.area || "",
+      online: Boolean(isOnline),
+      lastSeen: nowTs
+    };
+    withTimeout(set(userPresRef, payload), 2000).catch(() => {});
+    withTimeout(
+      update(ref(db, `users/${normPhone}`), {
+        name: savedUser.name || normPhone,
+        phone: normPhone,
+        area: savedUser.area || "",
+        lastSeen: nowTs,
+        updatedAt: nowTs
+      }),
+      2000
+    ).catch(() => {});
+    if (isOnline) {
+      try {
+        onDisconnect(userPresRef).set({
+          phone: normPhone,
+          name: savedUser.name || normPhone,
+          area: savedUser.area || "",
+          online: false,
+          lastSeen: serverTimestamp()
+        });
+      } catch (e) {}
+    }
+  }
+
   onValue(connectedRef, (snap) => {
     const dot = document.getElementById("connDot");
     const text = document.getElementById("connText");
     if (snap.val() === true) {
       dot.classList.add("online");
       text.textContent = "متصل لحظياً";
+      syncUserPresence(true);
     } else {
       dot.classList.remove("online");
       text.textContent = "جاري الاتصال...";
+    }
+  });
+
+  onValue(presenceRef, (snapshot) => {
+    presenceMap = snapshot.val() || {};
+    renderAdminSummaryMetrics();
+    renderAdminSummaryMetrics();
+    renderRegisteredUsersTable();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      syncUserPresence(true);
+    } else if (savedUser && savedUser.phone && !isAdminSession) {
+      const normPhone = normalizePhone(savedUser.phone);
+      const nowTs = Date.now();
+      withTimeout(
+        update(ref(db, `presence/${normPhone}`), { lastSeen: nowTs, online: true }),
+        1500
+      ).catch(() => {});
+    }
+  });
+
+  window.addEventListener("beforeunload", () => {
+    if (savedUser && savedUser.phone && !isAdminSession) {
+      const normPhone = normalizePhone(savedUser.phone);
+      update(ref(db, `presence/${normPhone}`), { online: false, lastSeen: Date.now() }).catch(() => {});
     }
   });
 
@@ -1350,6 +1498,9 @@
     renderCarouselSlides();
     renderProducts();
     renderAdminProductsTable();
+    renderAdminSummaryMetrics();
+    renderAdminSummaryMetrics();
+    renderRegisteredUsersTable();
     populateAdminFilters();
     renderMyOrders();
     renderHatHaPayView();
@@ -1362,6 +1513,9 @@
       .reverse();
     populateAdminFilters();
     renderSubscribersTable();
+    renderAdminSummaryMetrics();
+    renderAdminSummaryMetrics();
+    renderRegisteredUsersTable();
     updateOrdersBadge();
     renderMyOrders();
     renderHatHaPayView();
@@ -1372,6 +1526,7 @@
     registeredUsers = Object.entries(data)
       .map(([key, val]) => ({ key, ...val }))
       .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    renderAdminSummaryMetrics();
     renderRegisteredUsersTable();
   });
 
@@ -1452,7 +1607,8 @@
       accountTabView.style.display = "none";
       adminView.classList.add("active");
       populateAdminFilters();
-      renderRegisteredUsersTable();
+      renderAdminSummaryMetrics();
+    renderRegisteredUsersTable();
       renderAdminProductsTable();
       renderSubscribersTable();
       return;
@@ -1510,6 +1666,7 @@
 
     updateInboxBadge();
     updateOrdersBadge();
+    syncUserPresence(true);
     applyLayoutForCurrentState();
     renderCarouselSlides();
     renderProducts();
@@ -1696,6 +1853,7 @@
     document.getElementById("gateAreaInput").value = "";
     updateInboxBadge();
     updateOrdersBadge();
+    syncUserPresence(true);
     showGatewayScreen();
     switchGatewayMode("new");
     showToast("تم تسجيل الخروج. اختر طريقة الدخول مرة أخرى.");
@@ -2327,24 +2485,143 @@
     document.getElementById("mobileNotifModal").classList.add("active");
   };
 
+  function formatLastSeen(ts) {
+    if (!ts) return "غير معروف";
+    const numTs = typeof ts === "number" ? ts : Number(ts);
+    if (!Number.isFinite(numTs) || numTs <= 0) return "الآن";
+    const diffSec = Math.max(0, Math.floor((Date.now() - numTs) / 1000));
+    if (diffSec < 45) return "الآن";
+    if (diffSec < 3600) return `منذ ${Math.floor(diffSec / 60)} دقيقة`;
+    if (diffSec < 86400) return `منذ ${Math.floor(diffSec / 3600)} ساعة`;
+    return new Date(numTs).toLocaleString("ar-EG");
+  }
+
+  function isUserActiveNow(normPhone, presObj) {
+    if (!presObj || presObj.online !== true) return false;
+    const lastSeenNum = typeof presObj.lastSeen === "number" ? presObj.lastSeen : Number(presObj.lastSeen || 0);
+    if (!lastSeenNum) return true;
+    return (Date.now() - lastSeenNum) < 180000;
+  }
+
+  function renderAdminSummaryMetrics() {
+    const onlineEl = document.getElementById("kpiOnlineUsersCount");
+    const onlineSubEl = document.getElementById("kpiOnlineUsersSub");
+    const totalValEl = document.getElementById("kpiTotalOrdersValue");
+    const totalCntEl = document.getElementById("kpiTotalOrdersCount");
+    const depSumEl = document.getElementById("kpiDepositsSummary");
+    const remEl = document.getElementById("kpiRemainingTotal");
+    if (!onlineEl || !totalValEl) return;
+
+    const allPhones = new Set([
+      ...registeredUsers.map((u) => normalizePhone(u.phone)).filter(Boolean),
+      ...Object.keys(presenceMap || {}).map(normalizePhone).filter(Boolean)
+    ]);
+
+    let onlineCount = 0;
+    allPhones.forEach((ph) => {
+      if (isUserActiveNow(ph, presenceMap[ph])) {
+        onlineCount += 1;
+      }
+    });
+
+    let totalOrdersAmount = 0;
+    let totalDepositsAmount = 0;
+    let paidDepositsAmount = 0;
+
+    subscribers.forEach((ord) => {
+      const prod = products.find((p) => p.key === ord.productKey) || {};
+      const qty = Math.max(1, Number(ord.qty || 1));
+      const orderVal = Number(prod.groupPrice || 0) * qty;
+      const depVal = Number(prod.deposit || 0) * qty;
+      totalOrdersAmount += orderVal;
+      totalDepositsAmount += depVal;
+      if (ord.paid) paidDepositsAmount += depVal;
+    });
+
+    const remainingAmount = Math.max(0, totalOrdersAmount - paidDepositsAmount);
+
+    onlineEl.textContent = `${onlineCount}`;
+    if (onlineSubEl) {
+      onlineSubEl.textContent = `من أصل ${allPhones.size} حساب مسجل`;
+    }
+    totalValEl.textContent = `${totalOrdersAmount} ج`;
+    if (totalCntEl) {
+      totalCntEl.textContent = `${subscribers.length} حجز مسجل`;
+    }
+    if (depSumEl) {
+      depSumEl.textContent = `${paidDepositsAmount} / ${totalDepositsAmount} ج`;
+    }
+    if (remEl) {
+      remEl.textContent = `${remainingAmount} ج`;
+    }
+  }
+
   function renderRegisteredUsersTable() {
     const tbody = document.getElementById("registeredUsersTableBody");
     if (!tbody) return;
-    if (!registeredUsers.length) {
+
+    const mergedMap = new Map();
+    registeredUsers.forEach((u) => {
+      const ph = normalizePhone(u.phone || u.key);
+      if (!ph) return;
+      mergedMap.set(ph, {
+        phone: ph,
+        name: u.name || ph,
+        area: u.area || "-",
+        lastSeen: u.lastSeen || u.updatedAt || 0,
+        online: false
+      });
+    });
+
+    Object.entries(presenceMap || {}).forEach(([k, pVal]) => {
+      const ph = normalizePhone(pVal?.phone || k);
+      if (!ph) return;
+      const existing = mergedMap.get(ph) || { phone: ph, name: pVal?.name || ph, area: pVal?.area || "-", lastSeen: 0, online: false };
+      const pLastSeen = typeof pVal?.lastSeen === "number" ? pVal.lastSeen : Number(pVal?.lastSeen || 0);
+      mergedMap.set(ph, {
+        ...existing,
+        name: pVal?.name || existing.name,
+        area: pVal?.area || existing.area,
+        lastSeen: Math.max(Number(existing.lastSeen || 0), pLastSeen),
+        online: isUserActiveNow(ph, pVal)
+      });
+    });
+
+    const rowsArr = [...mergedMap.values()].sort((a, b) => {
+      if (a.online !== b.online) return a.online ? -1 : 1;
+      return Number(b.lastSeen || 0) - Number(a.lastSeen || 0);
+    });
+
+    if (!rowsArr.length) {
       tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد حسابات مسجلة بعد.</td></tr>`;
       return;
     }
-    tbody.innerHTML = registeredUsers
+
+    tbody.innerHTML = rowsArr
       .map((u) => {
-        const dt = u.updatedAt ? new Date(u.updatedAt).toLocaleString("ar-EG") : "-";
+        const userOrders = subscribers.filter((s) => normalizePhone(s.phone) === u.phone);
+        const userTotal = userOrders.reduce((acc, ord) => {
+          const prod = products.find((p) => p.key === ord.productKey) || {};
+          const qty = Math.max(1, Number(ord.qty || 1));
+          return acc + Number(prod.groupPrice || 0) * qty;
+        }, 0);
+        const localPhone = u.phone.startsWith("20") ? "0" + u.phone.slice(2) : u.phone;
+        const badgeHtml = u.online
+          ? `<span class="online-badge">فاتح الآن</span>`
+          : `<span class="offline-badge">غير متصل</span>`;
+
         return `
           <tr>
-            <td><strong>${u.name || "-"}</strong></td>
-            <td dir="ltr" style="text-align:right;">${u.phone || "-"}</td>
-            <td>${u.area || "-"}</td>
-            <td>${dt}</td>
             <td>
-              <button type="button" class="btn-push btn-sm" onclick="openUserNotifByPhone('${u.phone}', '${(u.name || "").replace(/'/g, "\'")}')">إرسال إشعار</button>
+              <strong>${u.name}</strong><br>
+              <small style="color:var(--muted);" dir="ltr">${localPhone}</small>
+              ${u.area && u.area !== "-" ? `<small style="color:var(--muted);"> • ${u.area}</small>` : ""}
+            </td>
+            <td>${badgeHtml}</td>
+            <td><strong>${formatLastSeen(u.lastSeen)}</strong></td>
+            <td><strong>${userTotal} ج</strong> <small style="color:var(--muted);">(${userOrders.length} طلب)</small></td>
+            <td>
+              <button type="button" class="btn-push btn-sm" onclick="openUserNotifByPhone('${u.phone}', '${(u.name || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'")}')">إرسال إشعار</button>
             </td>
           </tr>
         `;
@@ -2456,8 +2733,7 @@
     if (!subscribers.length) return;
     const header = ["الاسم", "الموبايل", "السلعة", "الكمية", "العنوان", "حالة المقدم"];
     const rows = subscribers.map((s) => [s.name, s.phone, s.productName, s.qty || 1, s.area, s.paid ? "مدفوع" : "معلق"]);
-    const csv = "﻿" + [header.join(","), ...rows.map((r) => r.join(","))].join("
-");
+    const csv = "\uFEFF" + [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
     a.download = "customers.csv";
