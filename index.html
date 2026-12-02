@@ -20,57 +20,13 @@
       --success: #16a34a;
       --danger: #dc2626;
       --whatsapp: #25d366;
-      --header-bg: linear-gradient(135deg, #0d5c55 0%, #0f766e 55%, #115e59 100%);
-      --nav-bg: rgba(255, 255, 255, 0.96);
-      --nav-border: #e2e8f0;
-      --nav-text: #475569;
-    }
-
-    body.admin-dark-theme {
-      --primary: #e5e7eb;
-      --primary-dark: #d1d5db;
-      --accent: #f59e0b;
-      --bg: #070709;
-      --card: #121216;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #27272f;
-      --header-bg: linear-gradient(135deg, #050507 0%, #111116 60%, #18181f 100%);
-      --nav-bg: rgba(12, 12, 16, 0.96);
-      --nav-border: #27272f;
-      --nav-text: #a1a1aa;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 84px;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    body.admin-dark-theme .price-box { background: #1c1c24; }
-    body.admin-dark-theme .img-upload-box { background: #16161c; border-color: #32323e; }
-    body.admin-dark-theme th { background: #181820; color: #f3f4f6; }
-    body.admin-dark-theme .modal { background: #121216; color: #f3f4f6; border: 1px solid #27272f; }
-    body.admin-dark-theme .modal input,
-    body.admin-dark-theme .modal select,
-    body.admin-dark-theme .modal textarea,
-    body.admin-dark-theme .form-group input,
-    body.admin-dark-theme .form-group select,
-    body.admin-dark-theme .form-group textarea {
-      background: #1a1a22;
-      color: #f3f4f6;
-      border-color: #2f2f3a;
-    }
-    body.admin-dark-theme .admin-sticky-bar { background: #121216; border-color: #27272f; }
-    body.admin-dark-theme .notif-list-item { background: #181820; border-color: #2a2a35; }
-    body.admin-dark-theme .notif-list-item.unread { background: #1f1d14; border-color: #f59e0b; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
 
     header {
-      background: var(--header-bg);
+      background: linear-gradient(135deg, #0d5c55 0%, #0f766e 55%, #115e59 100%);
       color: #fff;
       padding: 1rem 1.4rem;
       display: flex;
@@ -78,7 +34,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 14px rgba(13, 92, 85, 0.22);
     }
 
     .brand-logo {
@@ -98,7 +54,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255,255,255,0.5);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.5);
       flex-shrink: 0;
     }
     .logo-text-group { display: flex; flex-direction: column; line-height: 1.15; }
@@ -121,7 +77,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(15, 23, 42, 0.35);
+      background: rgba(15, 23, 42, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #f8fafc;
       padding: 0.28rem 0.68rem;
@@ -147,7 +103,7 @@
       outline: none;
       padding: 0.42rem 0.45rem;
       font-size: 0.86rem;
-      color: #1e293b;
+      color: var(--text);
       background: transparent;
       min-width: 0;
     }
@@ -172,11 +128,10 @@
     }
     button:disabled { cursor: not-allowed; opacity: 0.65; }
     .btn-primary { background: var(--primary); color: #fff; }
-    body.admin-dark-theme .btn-primary { background: #f59e0b; color: #09090b; font-weight: 800; }
-    .btn-primary:hover:not(:disabled) { filter: brightness(0.94); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
     .btn-back-store {
-      background: #f59e0b;
-      color: #09090b;
+      background: var(--primary);
+      color: #fff;
       padding: 0.72rem 1.4rem;
       font-size: 1rem;
       font-weight: 800;
@@ -219,19 +174,18 @@
       padding: 0 4px;
       border: 2px solid #0f766e;
     }
-    body.admin-dark-theme .bell-badge { border-color: #121216; }
     .bell-badge.show { display: flex; }
 
     .container { max-width: 1120px; margin: 1.15rem auto 2rem; padding: 0 1rem; }
 
     .auth-gateway-card {
-      background: var(--card);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 1.75rem;
-      max-width: 580px;
+      max-width: 540px;
       margin: 1rem auto 1.5rem;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
     }
     .auth-gateway-badge {
       display: inline-block;
@@ -245,50 +199,7 @@
       margin-bottom: 0.6rem;
     }
     .auth-gateway-card h2 { margin: 0 0 0.4rem; font-size: 1.35rem; color: var(--text); }
-    .auth-gateway-card p { margin: 0 0 1rem; font-size: 0.9rem; color: var(--muted); }
-
-    .entry-mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 1.2rem;
-    }
-    .entry-mode-btn {
-      background: #f1f5f9;
-      color: #334155;
-      border: 1.5px solid #e2e8f0;
-      padding: 0.65rem 0.5rem;
-      border-radius: 11px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.3;
-    }
-    .entry-mode-btn.active.new-user {
-      background: #0f766e;
-      color: #ffffff;
-      border-color: #0f766e;
-    }
-    .entry-mode-btn.active.existing-user {
-      background: #0369a1;
-      color: #ffffff;
-      border-color: #0369a1;
-    }
-    .entry-mode-btn.active.admin-mode {
-      background: #09090b;
-      color: #fbbf24;
-      border-color: #f59e0b;
-    }
-
-    .existing-account-preview {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      color: #0c4a6e;
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
-      margin-bottom: 1rem;
-      font-size: 0.88rem;
-    }
+    .auth-gateway-card p { margin: 0 0 1.15rem; font-size: 0.9rem; color: var(--muted); }
 
     .live-notif-banner {
       background: linear-gradient(135deg, #fef3c7, #fde68a);
@@ -319,11 +230,6 @@
       gap: 8px;
       font-size: 0.9rem;
     }
-    body.admin-dark-theme .saved-user-bar {
-      background: #14141a;
-      border-color: #f59e0b;
-      color: #fde68a;
-    }
 
     .category-nav {
       display: flex;
@@ -333,7 +239,7 @@
       margin-bottom: 1rem;
     }
     .cat-pill {
-      background: var(--card);
+      background: #fff;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -343,7 +249,6 @@
       white-space: nowrap;
     }
     .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    body.admin-dark-theme .cat-pill.active { background: #f59e0b; color: #09090b; border-color: #f59e0b; }
 
     .hero-carousel {
       position: relative;
@@ -353,10 +258,6 @@
       color: #fff;
       margin-bottom: 1.4rem;
       min-height: 220px;
-    }
-    body.admin-dark-theme .hero-carousel {
-      background: linear-gradient(120deg, #070709 0%, #16161e 65%, #1f1f29 100%);
-      border: 1px solid #27272f;
     }
     .carousel-slide {
       display: none;
@@ -432,9 +333,9 @@
 
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.06); position: relative;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.04); position: relative;
     }
-    .card.soldout { border-color: #fca5a5; }
+    .card.soldout { border-color: #fca5a5; background: #fffafa; }
     .card-badge {
       background: #fef3c7; color: #92400e; font-size: 0.8rem; font-weight: 700;
       padding: 0.35rem 0.85rem; display: flex; justify-content: space-between;
@@ -454,7 +355,6 @@
       position: absolute; top: 8px; right: 8px;
       background: rgba(15, 118, 110, 0.9); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     }
-    body.admin-dark-theme .cat-mini-tag { background: rgba(245, 158, 11, 0.95); color: #09090b; }
     .card-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; }
     .card-title { margin: 0 0 0.4rem; font-size: 1.15rem; }
     .card-desc { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
@@ -465,7 +365,6 @@
     }
     .old-price { text-decoration: line-through; color: var(--muted); font-size: 0.85rem; display: block; }
     .new-price { color: var(--primary); font-weight: 800; font-size: 1.25rem; }
-    body.admin-dark-theme .new-price { color: #fbbf24; }
     .deposit-tag { background: #e0f2fe; color: #0369a1; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.82rem; font-weight: 700; }
 
     .progress-wrap { margin-bottom: 1rem; }
@@ -476,43 +375,21 @@
 
     .pickup-info { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
 
-    .orders-list { display: flex; flex-direction: column; gap: 0.9rem; }
-    .order-item-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .status-pill {
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      display: inline-block;
-    }
-    .status-paid { background: #dcfce7; color: #166534; }
-    .status-pending { background: #fef3c7; color: #92400e; }
-
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
       display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 60;
     }
     .modal-backdrop.active { display: flex; }
     .modal {
       background: #fff; border-radius: 14px; max-width: 470px; width: 100%;
-      padding: 1.4rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2); max-height: 92vh; overflow-y: auto;
+      padding: 1.4rem; box-shadow: 0 10px 25px rgba(0,0,0,0.15); max-height: 92vh; overflow-y: auto;
     }
     .modal h3 { margin-top: 0; }
     .form-group { margin-bottom: 0.9rem; }
     .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.95rem; background: #fff; color: #1e293b;
+      border-radius: 8px; font-size: 0.95rem; background: #fff;
     }
 
     .notif-list-item {
@@ -527,7 +404,6 @@
       border-color: #5eead4;
     }
     .notif-list-item h4 { margin: 0 0 4px; font-size: 0.95rem; color: var(--primary-dark); }
-    body.admin-dark-theme .notif-list-item h4 { color: #fbbf24; }
     .notif-list-item p { margin: 0 0 4px; font-size: 0.86rem; color: var(--text); }
     .notif-list-item small { color: var(--muted); font-size: 0.75rem; }
 
@@ -562,139 +438,26 @@
     .lightbox-img { max-width: 92%; max-height: 74vh; object-fit: contain; border-radius: 10px; transition: transform 0.2s ease; }
     .lightbox-bottom { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 1.25rem;
-    }
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem 1.15rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-    .kpi-label { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
-    .kpi-value { font-size: 1.45rem; font-weight: 900; color: var(--text); }
-    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-    .online-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      background: #dcfce7;
-      color: #166534;
-    }
-    .online-badge::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #16a34a;
-      box-shadow: 0 0 6px #16a34a;
-    }
-    .offline-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      background: #f1f5f9;
-      color: #475569;
-    }
-    body.admin-dark-theme .offline-badge { background: #1e1e26; color: #9ca3af; }
-    .offline-badge::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #94a3b8;
-    }
-
     .admin-section { display: none; }
     .admin-section.active { display: block; }
     .admin-sticky-bar {
-      position: sticky; top: 0; z-index: 30; background: var(--card); border: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 30; background: #ffffff; border: 1px solid var(--border);
       border-radius: 12px; padding: 0.85rem 1.1rem; margin-bottom: 1.2rem;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .panel-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: 1.5rem; }
+    .panel-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: 1.5rem; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
     th, td { padding: 0.7rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
     th { background: #f8fafc; font-weight: 700; }
     .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    .bottom-fixed-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 66px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--nav-border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 95;
-      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14);
-    }
-    .bottom-nav-item {
-      background: transparent;
-      color: var(--nav-text);
-      border-radius: 0;
-      padding: 0.35rem 0.25rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      position: relative;
-    }
-    .bottom-nav-item .nav-icon { font-size: 1.15rem; line-height: 1.1; }
-    .bottom-nav-item.active {
-      color: var(--primary);
-      background: rgba(15, 118, 110, 0.08);
-      box-shadow: inset 0 3px 0 var(--primary);
-    }
-    body.admin-dark-theme .bottom-nav-item.active {
-      color: #fbbf24;
-      background: rgba(245, 158, 11, 0.12);
-      box-shadow: inset 0 3px 0 #fbbf24;
-    }
-    .nav-count-badge {
-      position: absolute;
-      top: 5px;
-      left: 22%;
-      background: #ef4444;
-      color: #fff;
-      font-size: 0.65rem;
-      min-width: 17px;
-      height: 17px;
-      border-radius: 999px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 0 3px;
-    }
-    .nav-count-badge.show { display: inline-flex; }
-
     .toast {
-      position: fixed; bottom: 78px; left: 20px; background: #1e293b; color: #fff;
+      position: fixed; bottom: 20px; left: 20px; background: #1e293b; color: #fff;
       padding: 0.75rem 1.2rem; border-radius: 10px; font-size: 0.9rem; display: none; z-index: 150;
     }
-    body.admin-dark-theme .toast { background: #fbbf24; color: #09090b; font-weight: 800; }
     .toast.show { display: block; }
-    .empty-state { text-align: center; padding: 2.5rem 1rem; background: var(--card); border-radius: 14px; border: 1px dashed var(--border); color: var(--muted); }
+    .empty-state { text-align: center; padding: 2.5rem 1rem; background: #fff; border-radius: 14px; border: 1px dashed var(--border); color: var(--muted); }
   </style>
 </head>
 <body>
@@ -715,7 +478,7 @@
 </datalist>
 
 <header>
-  <a href="#home" onclick="navigateTab('home'); return false;" class="brand-logo" aria-label="هاتها بجملتها">
+  <a href="#storeView" onclick="switchToStore(); return false;" class="brand-logo" aria-label="هاتها بجملتها">
     <div class="logo-mark" aria-hidden="true">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
@@ -726,7 +489,7 @@
     </div>
     <div class="logo-text-group">
       <h1 class="logo-title">هاتها <span>بجملتها</span></h1>
-      <span class="logo-tagline" id="headerSubtitle">نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد</span>
+      <span class="logo-tagline">نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد</span>
     </div>
   </a>
 
@@ -752,8 +515,8 @@
       🔔 إشعاراتي
       <span class="bell-badge" id="notifBellBadge">0</span>
     </button>
-    <button type="button" class="btn-outline btn-sm" id="accountBtn" onclick="navigateTab('account')">حسابك</button>
-    <button type="button" class="btn-accent btn-sm" id="headerAdminBtn" onclick="openAdminGate()">الإدارة</button>
+    <button type="button" class="btn-outline btn-sm" id="accountBtn" onclick="openAccountModal()">تسجيل حساب / دخول</button>
+    <button type="button" class="btn-accent btn-sm" onclick="openAdminGate()">الإدارة</button>
   </div>
 </header>
 
@@ -772,26 +535,14 @@
     </div>
   </div>
 
-  <!-- شاشة البداية لأول مرة: تسجيل دخول جديد / تسجيل دخول حالي / تسجيل دخول الإدارة -->
+  <!-- واجهة تسجيل الدخول والتعريف بالعميل قبل دخول العروض -->
   <section class="auth-gateway-card" id="authGatewayScreen">
-    <span class="auth-gateway-badge">بوابة الدخول • هاتها بجملتها</span>
-    <h2>اختر طريقة الدخول إلى المنصة</h2>
-    <p>يمكنك إنشاء حساب جديد، أو الدخول بحسابك الحالي، أو الدخول إلى لوحة الإدارة (بثيم أسود مميز).</p>
-
-    <div class="entry-mode-tabs" role="tablist">
-      <button type="button" class="entry-mode-btn new-user active" id="modeNewBtn" onclick="switchGatewayMode('new')">
-        تسجيل دخول جديد
-      </button>
-      <button type="button" class="entry-mode-btn existing-user" id="modeExistingBtn" onclick="switchGatewayMode('existing')">
-        تسجيل دخول حالي
-      </button>
-      <button type="button" class="entry-mode-btn admin-mode" id="modeAdminBtn" onclick="switchGatewayMode('admin')">
-        تسجيل دخول الإدارة
-      </button>
-    </div>
-
-    <!-- 1. تسجيل دخول جديد -->
-    <form id="newAccountForm" onsubmit="submitGatewayRegistration(event)">
+    <span class="auth-gateway-badge">بوابة تعريف الحساب والإشعارات</span>
+    <h2>سجّل بياناتك لتعريف حسابك واستقبال الإشعارات</h2>
+    <p>
+      أدخل اسمك ورقم موبايلك ومنطقتك لنربط جهازك بحسابك في قاعدة البيانات وOneSignal، فتصلك إشعارات الحجز واكتمال العدد مباشرة.
+    </p>
+    <form onsubmit="submitGatewayRegistration(event)">
       <div class="form-group">
         <label>الاسم بالكامل</label>
         <input type="text" id="gateNameInput" placeholder="مثال: محمود أحمد" required />
@@ -804,45 +555,12 @@
         <label>المنطقة / نقطة الاستلام</label>
         <input type="text" id="gateAreaInput" list="pickupLocationsList" placeholder="اختر منطقتك أو اكتب عنوانك..." required />
       </div>
-      <button type="submit" id="gateSubmitBtn" class="btn-primary" style="width:100%; padding:0.72rem 1rem; font-size:1rem;">
-        إنشاء حساب جديد والدخول للعروض
-      </button>
-    </form>
-
-    <!-- 2. تسجيل دخول حالي -->
-    <form id="existingAccountForm" style="display:none;" onsubmit="submitExistingAccountLogin(event)">
-      <div class="existing-account-preview" id="existingAccountHint">
-        أدخل رقم موبايلك المسجل مسبقاً لاسترجاع حسابك وطلباتك وإشعاراتك فوراً.
-      </div>
-      <div class="form-group">
-        <label>رقم الموبايل المسجل</label>
-        <input type="tel" id="existingPhoneInput" placeholder="010xxxxxxxx" required />
-      </div>
-      <div class="form-group">
-        <label>الاسم (اختياري للتحديث)</label>
-        <input type="text" id="existingNameInput" placeholder="يتم جلبه تلقائياً إن وجد" />
-      </div>
-      <button type="submit" id="existingLoginBtn" class="btn-primary" style="width:100%; padding:0.72rem 1rem; font-size:1rem; background:#0369a1;">
-        دخول بالحساب الحالي
-      </button>
-    </form>
-
-    <!-- 3. تسجيل دخول الإدارة -->
-    <form id="gatewayAdminForm" style="display:none;" onsubmit="submitGatewayAdminLogin(event)">
-      <div class="existing-account-preview" style="background:#18181b; color:#fde68a; border-color:#f59e0b;">
-        دخول الإدارة يفعّل <strong>الثيم الأسود الداكن</strong> بالكامل لتمييز لوحة الإدارة عن واجهة العميل.
-      </div>
-      <div class="form-group">
-        <label>كود مرور الإدارة</label>
-        <input type="password" id="gatewayAdminCodeInput" placeholder="أدخل كود الإدارة..." required />
-      </div>
-      <button type="submit" class="btn-accent" style="width:100%; padding:0.72rem 1rem; font-size:1rem; font-weight:800;">
-        دخول الإدارة (الثيم الأسود)
+      <button type="submit" class="btn-primary" style="width:100%; padding:0.72rem 1rem; font-size:1rem;">
+        تسجيل الحساب والدخول للعروض
       </button>
     </form>
   </section>
 
-  <!-- واجهة العميل الرئيسية -->
   <div id="storeView" style="display:none;">
     <nav class="category-nav" aria-label="أقسام المنتجات" id="categoryNav">
       <button type="button" class="cat-pill active" data-cat="الكل" onclick="selectCategory('الكل')">الكل</button>
@@ -868,91 +586,25 @@
     <div class="grid" id="productsGrid"></div>
   </div>
 
-  <!-- قسم طلباتك -->
-  <div id="ordersView" style="display:none;">
-    <div class="panel-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
-        <div>
-          <h2 style="margin:0;">طلباتك وحجوزاتك</h2>
-          <p style="margin:4px 0 0; color:var(--muted); font-size:0.9rem;">متابعة حالة الحجز، قيمة المقدم، ونقاط ومواعيد التسليم.</p>
-        </div>
-        <button type="button" class="btn-primary btn-sm" onclick="navigateTab('home')">تصفح العروض</button>
-      </div>
-      <div class="orders-list" id="myOrdersContainer"></div>
-    </div>
-  </div>
-
-  <!-- قسم هاتها باي (تجميع الدفع والمقدمات والحسابات) -->
-  <div id="hatHaPayView" style="display:none;">
-    <div class="panel-box">
-      <h2 style="margin-top:0;">هاتها باي • محفظة التجميع وتأكيد المقدمات</h2>
-      <p style="color:var(--muted); margin-top:-6px;">
-        احسب إجمالي مقدمات حجوزاتك الحالية والمبلغ المتبقي عند الاستلام، وأكّد بيانات الدفع والاستلام بسهولة.
-      </p>
-      <div id="hatHaPaySummaryBox" class="form-grid" style="margin:1rem 0;"></div>
-      <div id="hatHaPayItemsList" class="orders-list"></div>
-    </div>
-  </div>
-
-  <!-- قسم حسابك -->
-  <div id="accountTabView" style="display:none;">
-    <div class="panel-box" style="max-width:620px; margin:0 auto;">
-      <h2 style="margin-top:0;">حسابك وبيانات الاستلام</h2>
-      <p style="color:var(--muted); margin-top:-6px;">إدارة بيانات حسابك، الإشعارات، أو التبديل بين الحسابات والدخول.</p>
-      <div id="accountProfileCard" style="margin-bottom:1.2rem;"></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn-primary" onclick="openAccountModal()">تعديل بيانات الحساب</button>
-        <button type="button" class="btn-accent" onclick="openInboxModal()">عرض إشعاراتي</button>
-        <button type="button" class="btn-outline" style="color:var(--text); border-color:var(--border);" onclick="showGatewayScreen()">تبديل الحساب / تسجيل خروج</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- لوحة الإدارة بالثيم الأسود -->
   <div id="adminView" class="admin-section">
     <div class="admin-sticky-bar">
-      <div>
-        <h2 style="margin:0; font-size:1.15rem;">لوحة إدارة هاتها بجملتها <span style="color:#fbbf24; font-size:0.85rem;">(وضع الإدارة الأسود)</span></h2>
-      </div>
+      <h2 style="margin:0; font-size:1.15rem;">لوحة إدارة هاتها بجملتها</h2>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <button type="button" class="btn-sm" style="background:#27272f; color:#f3f4f6; padding:0.55rem 0.9rem;" onclick="exportSubscribersCSV()">تصدير العملاء (CSV)</button>
-        <button type="button" class="btn-back-store" onclick="exitAdminToCustomerStore()">← خروج من الإدارة للرئيسية</button>
-      </div>
-    </div>
-
-    <div class="kpi-grid" id="adminKpiGrid">
-      <div class="kpi-card">
-        <div class="kpi-label">العملاء الفاتحون الآن (أونلاين)</div>
-        <div class="kpi-value" id="kpiOnlineUsersCount" style="color:#16a34a;">0</div>
-        <div class="kpi-sub" id="kpiOnlineUsersSub">من أصل 0 حساب مسجل</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">إجمالي قيمة الحجوزات</div>
-        <div class="kpi-value" id="kpiTotalOrdersValue">0 ج</div>
-        <div class="kpi-sub" id="kpiTotalOrdersCount">0 حجز مسجل</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">إجمالي المقدمات (المؤكد / الكلي)</div>
-        <div class="kpi-value" id="kpiDepositsSummary" style="color:#f59e0b;">0 / 0 ج</div>
-        <div class="kpi-sub">حسب حالة سداد العملاء</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">المتبقي عند الاستلام</div>
-        <div class="kpi-value" id="kpiRemainingTotal">0 ج</div>
-        <div class="kpi-sub">إجمالي المتبقي بعد المقدمات</div>
+        <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b; padding:0.55rem 0.9rem;" onclick="exportSubscribersCSV()">تصدير العملاء (CSV)</button>
+        <button type="button" class="btn-back-store" onclick="switchToStore()">← العودة لمكتبة السلع</button>
       </div>
     </div>
 
     <div class="panel-box">
-      <h3 style="margin-top:0;">الحسابات المسجلة وحالة الاتصال وآخر ظهور</h3>
+      <h3 style="margin-top:0;">الحسابات المسجلة في النظام (تعريف المستخدمين)</h3>
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
-              <th>العميل</th>
-              <th>حالة التواجد</th>
-              <th>آخر ظهور</th>
-              <th>إجمالي حجوزاته</th>
+              <th>الاسم</th>
+              <th>رقم الموبايل</th>
+              <th>المنطقة</th>
+              <th>آخر تحديث</th>
               <th>تنبيه مباشر</th>
             </tr>
           </thead>
@@ -1064,27 +716,6 @@
   </div>
 </div>
 
-<!-- شريط سفلي ثابت عند الاسكرول -->
-<nav class="bottom-fixed-bar" aria-label="التنقل السفلي الثابت">
-  <button type="button" class="bottom-nav-item active" id="nav-home" onclick="navigateTab('home')">
-    <span class="nav-icon">🏠</span>
-    <span>الرئيسية</span>
-  </button>
-  <button type="button" class="bottom-nav-item" id="nav-orders" onclick="navigateTab('orders')">
-    <span class="nav-icon">📦</span>
-    <span>طلباتك</span>
-    <span class="nav-count-badge" id="ordersCountBadge">0</span>
-  </button>
-  <button type="button" class="bottom-nav-item" id="nav-hat-ha-pay" onclick="navigateTab('hat-ha-pay')">
-    <span class="nav-icon">💳</span>
-    <span>هاتها باي</span>
-  </button>
-  <button type="button" class="bottom-nav-item" id="nav-account" onclick="navigateTab('account')">
-    <span class="nav-icon">👤</span>
-    <span>حسابك</span>
-  </button>
-</nav>
-
 <div class="modal-backdrop" id="accountModal">
   <div class="modal">
     <h3>تعديل بيانات حساب العميل</h3>
@@ -1107,8 +738,8 @@
       <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; margin-top:1rem;">
         <button type="button" class="btn-danger btn-sm" id="logoutAccBtn" style="display:none;" onclick="logoutCustomerAccount()">تسجيل خروج</button>
         <div style="display:flex; gap:8px; margin-right:auto;">
-          <button type="button" style="background:#e2e8f0; color:#1e293b;" onclick="closeAccountModal()">إلغاء</button>
-          <button type="submit" id="accSaveBtn" class="btn-primary">حفظ الحساب وتفعيل الإشعارات</button>
+          <button type="button" style="background:#e2e8f0;" onclick="closeAccountModal()">إلغاء</button>
+          <button type="submit" class="btn-primary">حفظ الحساب وتفعيل الإشعارات</button>
         </div>
       </div>
     </form>
@@ -1119,7 +750,7 @@
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
       <h3 style="margin:0;">إشعاراتي</h3>
-      <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="closeInboxModal()">إغلاق</button>
+      <button type="button" class="btn-sm" style="background:#e2e8f0;" onclick="closeInboxModal()">إغلاق</button>
     </div>
     <div id="inboxListContainer"></div>
   </div>
@@ -1153,7 +784,7 @@
     </div>
 
     <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button type="button" style="background:#e2e8f0; color:#1e293b;" onclick="closeMobileNotifModal()">إلغاء</button>
+      <button type="button" style="background:#e2e8f0;" onclick="closeMobileNotifModal()">إلغاء</button>
       <button type="button" class="btn-push" onclick="confirmAndSendMobileNotif()">إرسال الإشعار الآن</button>
     </div>
   </div>
@@ -1206,11 +837,11 @@
         <label>نقطة الاستلام المحددة</label>
         <input type="text" id="userAreaInput" list="pickupLocationsList" placeholder="اختر منطقة أو اكتب عنوانك..." required />
       </div>
-      <div style="background:#fffbeb; border:1px solid #fde68a; padding:0.65rem; border-radius:8px; font-size:0.82rem; margin-bottom:1rem; color:#78350f;">
+      <div style="background:#fffbeb; border:1px solid #fde68a; padding:0.65rem; border-radius:8px; font-size:0.82rem; margin-bottom:1rem;">
         <strong>تنبيه المقدم:</strong> مقدم القطعة <span id="modalDepositText"></span> جنيه (الإجمالي: <strong id="modalTotalDepositText">0</strong> جنيه).
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button type="button" style="background:#e2e8f0; color:#1e293b;" onclick="closeJoinModal()">إلغاء</button>
+        <button type="button" style="background:#e2e8f0;" onclick="closeJoinModal()">إلغاء</button>
         <button type="submit" class="btn-primary" id="submitJoinBtn">تأكيد الحجز الآن</button>
       </div>
     </form>
@@ -1219,14 +850,13 @@
 
 <div class="modal-backdrop" id="adminGateModal">
   <div class="modal">
-    <h3>دخول الإدارة (الثيم الأسود)</h3>
-    <p style="font-size:0.84rem; color:var(--muted); margin-top:-6px;">أدخل كود الإدارة لتفعيل لوحة التحكم باللون الأسود.</p>
+    <h3>دخول المصرح لهم (الإدارة)</h3>
     <div class="form-group">
       <input type="password" id="adminCodeInput" placeholder="أدخل الكود..." />
     </div>
     <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button type="button" style="background:#e2e8f0; color:#1e293b;" onclick="closeAdminGate()">إلغاء</button>
-      <button type="button" class="btn-accent" onclick="verifyAdminCode()">دخول</button>
+      <button type="button" style="background:#e2e8f0;" onclick="closeAdminGate()">إلغاء</button>
+      <button type="button" class="btn-primary" onclick="verifyAdminCode()">دخول</button>
     </div>
   </div>
 </div>
@@ -1243,9 +873,7 @@
     push,
     update,
     remove,
-    runTransaction,
-    onDisconnect,
-    serverTimestamp
+    runTransaction
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
   const ONESIGNAL_APP_ID = "f934ecaf-eea1-48a3-b394-de81cfe95052";
@@ -1280,18 +908,14 @@
   const subscribersRef = ref(db, "subscribers");
   const notificationsRef = ref(db, "notifications");
   const usersRef = ref(db, "users");
-  const presenceRef = ref(db, "presence");
   const connectedRef = ref(db, ".info/connected");
 
   let products = [];
   let subscribers = [];
   let notificationsList = [];
   let registeredUsers = [];
-  let presenceMap = {};
   let uploadedImagesList = [];
   let selectedCategory = "الكل";
-  let currentTab = "home";
-  let isAdminSession = false;
   let savedUser = JSON.parse(localStorage.getItem("hb_saved_user")) || null;
   let seenNotifIds = new Set(JSON.parse(localStorage.getItem("hb_seen_notifs") || "[]"));
 
@@ -1306,70 +930,18 @@
   let activeNotifTarget = null;
   let selectedNotifPreset = "promo";
 
-  function withTimeout(promise, ms = 2500) {
-    return Promise.race([
-      promise,
-      new Promise((resolve) => setTimeout(resolve, ms))
-    ]);
-  }
-
-  function applyThemeMode() {
-    document.body.classList.toggle("admin-dark-theme", Boolean(isAdminSession));
-    const subEl = document.getElementById("headerSubtitle");
-    if (subEl) {
-      subEl.textContent = isAdminSession
-        ? "وضع الإدارة • الثيم الأسود الداكن مفعّل"
-        : "نجمع العدد.. ونكسر السعر.. ونستلم في مكان واحد";
-    }
-  }
-
-  function updateBottomNavActive() {
-    const map = {
-      "home": "nav-home",
-      "orders": "nav-orders",
-      "hat-ha-pay": "nav-hat-ha-pay",
-      "account": "nav-account"
-    };
-    Object.values(map).forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle("active", id === map[currentTab]);
-    });
-  }
-
-  function updateOrdersBadge() {
-    const badge = document.getElementById("ordersCountBadge");
-    if (!badge) return;
-    const mine = getMyOrders();
-    if (mine.length > 0) {
-      badge.textContent = mine.length;
-      badge.classList.add("show");
-    } else {
-      badge.classList.remove("show");
-    }
-  }
-
-  function getMyOrders() {
-    if (!savedUser || !savedUser.phone) return [];
-    const myPhone = normalizePhone(savedUser.phone);
-    return subscribers.filter((s) => normalizePhone(s.phone) === myPhone);
-  }
-
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   if (ONESIGNAL_APP_ID && ONESIGNAL_APP_ID !== "YOUR_ONESIGNAL_APP_ID") {
     OneSignalDeferred.push(async function (OneSignal) {
       try {
-        await withTimeout(
-          OneSignal.init({
-            appId: ONESIGNAL_APP_ID,
-            serviceWorkerPath: "OneSignalSDKWorker.js",
-            serviceWorkerParam: { scope: "/Hat-ha_Bgomltha/" },
-            allowLocalhostAsSecureOrigin: true,
-            notifyButton: { enable: false }
-          }),
-          3000
-        );
+        await OneSignal.init({
+          appId: ONESIGNAL_APP_ID,
+          serviceWorkerPath: "OneSignalSDKWorker.js",
+          serviceWorkerParam: { scope: "/Hat-ha_Bgomltha/" },
+          allowLocalhostAsSecureOrigin: true
+        });
         if (savedUser && savedUser.phone) {
-          await withTimeout(OneSignal.login(normalizePhone(savedUser.phone)), 2000);
+          await OneSignal.login(normalizePhone(savedUser.phone));
         }
       } catch (err) {
         console.warn("OneSignal init note:", err);
@@ -1391,67 +963,23 @@
     if (cleanIds.length === 0) return;
 
     try {
-      const res = await withTimeout(
-        fetch("https://api.onesignal.com/notifications", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Key ${ONESIGNAL_REST_API_KEY}`
-          },
-          body: JSON.stringify({
-            app_id: ONESIGNAL_APP_ID,
-            include_aliases: { external_id: cleanIds },
-            target_channel: "push",
-            ...(title ? { headings: { ar: title, en: title } } : {}),
-            contents: { ar: body, en: body },
-            url: "https://mgic169-art.github.io/Hat-ha_Bgomltha/"
-          })
-        }),
-        4000
-      );
-      if (res && !res.ok) {
-        const errText = await res.text().catch(() => "");
-        console.warn("OneSignal response status:", res.status, errText);
-      }
+      await fetch("https://api.onesignal.com/notifications", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Key ${ONESIGNAL_REST_API_KEY}`
+        },
+        body: JSON.stringify({
+          app_id: ONESIGNAL_APP_ID,
+          include_aliases: { external_id: cleanIds },
+          target_channel: "push",
+          headings: { ar: title, en: title },
+          contents: { ar: body, en: body },
+          url: "https://mgic169-art.github.io/Hat-ha_Bgomltha/"
+        })
+      });
     } catch (err) {
       console.error("OneSignal Push Error:", err);
-    }
-  }
-
-  function syncUserPresence(isOnline = true) {
-    if (!savedUser || !savedUser.phone || isAdminSession) return;
-    const normPhone = normalizePhone(savedUser.phone);
-    if (!normPhone) return;
-    const userPresRef = ref(db, `presence/${normPhone}`);
-    const nowTs = Date.now();
-    const payload = {
-      phone: normPhone,
-      name: savedUser.name || normPhone,
-      area: savedUser.area || "",
-      online: Boolean(isOnline),
-      lastSeen: nowTs
-    };
-    withTimeout(set(userPresRef, payload), 2000).catch(() => {});
-    withTimeout(
-      update(ref(db, `users/${normPhone}`), {
-        name: savedUser.name || normPhone,
-        phone: normPhone,
-        area: savedUser.area || "",
-        lastSeen: nowTs,
-        updatedAt: nowTs
-      }),
-      2000
-    ).catch(() => {});
-    if (isOnline) {
-      try {
-        onDisconnect(userPresRef).set({
-          phone: normPhone,
-          name: savedUser.name || normPhone,
-          area: savedUser.area || "",
-          online: false,
-          lastSeen: serverTimestamp()
-        });
-      } catch (e) {}
     }
   }
 
@@ -1461,37 +989,9 @@
     if (snap.val() === true) {
       dot.classList.add("online");
       text.textContent = "متصل لحظياً";
-      syncUserPresence(true);
     } else {
       dot.classList.remove("online");
       text.textContent = "جاري الاتصال...";
-    }
-  });
-
-  onValue(presenceRef, (snapshot) => {
-    presenceMap = snapshot.val() || {};
-    renderAdminSummaryMetrics();
-    renderAdminSummaryMetrics();
-    renderRegisteredUsersTable();
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-      syncUserPresence(true);
-    } else if (savedUser && savedUser.phone && !isAdminSession) {
-      const normPhone = normalizePhone(savedUser.phone);
-      const nowTs = Date.now();
-      withTimeout(
-        update(ref(db, `presence/${normPhone}`), { lastSeen: nowTs, online: true }),
-        1500
-      ).catch(() => {});
-    }
-  });
-
-  window.addEventListener("beforeunload", () => {
-    if (savedUser && savedUser.phone && !isAdminSession) {
-      const normPhone = normalizePhone(savedUser.phone);
-      update(ref(db, `presence/${normPhone}`), { online: false, lastSeen: Date.now() }).catch(() => {});
     }
   });
 
@@ -1503,12 +1003,7 @@
     renderCarouselSlides();
     renderProducts();
     renderAdminProductsTable();
-    renderAdminSummaryMetrics();
-    renderAdminSummaryMetrics();
-    renderRegisteredUsersTable();
     populateAdminFilters();
-    renderMyOrders();
-    renderHatHaPayView();
   });
 
   onValue(subscribersRef, (snapshot) => {
@@ -1518,12 +1013,6 @@
       .reverse();
     populateAdminFilters();
     renderSubscribersTable();
-    renderAdminSummaryMetrics();
-    renderAdminSummaryMetrics();
-    renderRegisteredUsersTable();
-    updateOrdersBadge();
-    renderMyOrders();
-    renderHatHaPayView();
   });
 
   onValue(usersRef, (snapshot) => {
@@ -1531,7 +1020,6 @@
     registeredUsers = Object.entries(data)
       .map(([key, val]) => ({ key, ...val }))
       .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-    renderAdminSummaryMetrics();
     renderRegisteredUsersTable();
   });
 
@@ -1559,203 +1047,61 @@
     return clean;
   }
 
-  window.switchGatewayMode = function (mode) {
-    document.getElementById("modeNewBtn").classList.toggle("active", mode === "new");
-    document.getElementById("modeExistingBtn").classList.toggle("active", mode === "existing");
-    document.getElementById("modeAdminBtn").classList.toggle("active", mode === "admin");
-
-    document.getElementById("newAccountForm").style.display = mode === "new" ? "block" : "none";
-    document.getElementById("existingAccountForm").style.display = mode === "existing" ? "block" : "none";
-    document.getElementById("gatewayAdminForm").style.display = mode === "admin" ? "block" : "none";
-
-    const hint = document.getElementById("existingAccountHint");
-    if (mode === "existing") {
-      if (savedUser && savedUser.phone) {
-        document.getElementById("existingPhoneInput").value = savedUser.phone;
-        document.getElementById("existingNameInput").value = savedUser.name || "";
-        hint.innerHTML = `حساب محفوظ على هذا الجهاز: <strong>${savedUser.name}</strong> (${savedUser.phone}) — اضغط دخول أو أدخل رقماً آخر.`;
-      } else {
-        hint.textContent = "أدخل رقم موبايلك المسجل مسبقاً لاسترجاع حسابك وطلباتك وإشعاراتك فوراً.";
-      }
-    }
-  };
-
-  window.showGatewayScreen = function () {
-    isAdminSession = false;
-    applyThemeMode();
-    document.getElementById("adminView").classList.remove("active");
-    document.getElementById("storeView").style.display = "none";
-    document.getElementById("ordersView").style.display = "none";
-    document.getElementById("hatHaPayView").style.display = "none";
-    document.getElementById("accountTabView").style.display = "none";
-    document.getElementById("authGatewayScreen").style.display = "block";
-    updateSavedUserBar();
-  };
-
-  function applyLayoutForCurrentState() {
-    applyThemeMode();
-    updateSavedUserBar();
-    updateBottomNavActive();
-
+  function applyAuthLayout() {
+    const adminActive = document.getElementById("adminView").classList.contains("active");
     const gateway = document.getElementById("authGatewayScreen");
     const storeView = document.getElementById("storeView");
-    const ordersView = document.getElementById("ordersView");
-    const hatHaPayView = document.getElementById("hatHaPayView");
-    const accountTabView = document.getElementById("accountTabView");
-    const adminView = document.getElementById("adminView");
 
-    if (isAdminSession) {
+    if (adminActive) {
       gateway.style.display = "none";
       storeView.style.display = "none";
-      ordersView.style.display = "none";
-      hatHaPayView.style.display = "none";
-      accountTabView.style.display = "none";
-      adminView.classList.add("active");
-      populateAdminFilters();
-      renderAdminSummaryMetrics();
-    renderRegisteredUsersTable();
-      renderAdminProductsTable();
-      renderSubscribersTable();
+      updateSavedUserBar();
       return;
     }
 
-    adminView.classList.remove("active");
-
-    if (!savedUser || !savedUser.name || !savedUser.phone) {
+    if (savedUser && savedUser.name && savedUser.phone) {
+      gateway.style.display = "none";
+      storeView.style.display = "block";
+    } else {
       gateway.style.display = "block";
       storeView.style.display = "none";
-      ordersView.style.display = "none";
-      hatHaPayView.style.display = "none";
-      accountTabView.style.display = "none";
-      return;
     }
-
-    gateway.style.display = "none";
-    storeView.style.display = currentTab === "home" ? "block" : "none";
-    ordersView.style.display = currentTab === "orders" ? "block" : "none";
-    hatHaPayView.style.display = currentTab === "hat-ha-pay" ? "block" : "none";
-    accountTabView.style.display = currentTab === "account" ? "block" : "none";
-
-    if (currentTab === "orders") renderMyOrders();
-    if (currentTab === "hat-ha-pay") renderHatHaPayView();
-    if (currentTab === "account") renderAccountTabView();
+    updateSavedUserBar();
   }
-
-  window.navigateTab = function (tabName) {
-    currentTab = tabName;
-    if (isAdminSession && tabName !== "account") {
-      isAdminSession = false;
-    }
-    if (!savedUser && tabName !== "home") {
-      showGatewayScreen();
-      switchGatewayMode("existing");
-      showToast("سجّل دخولك أولاً لعرض طلباتك وحسابك.");
-      return;
-    }
-    applyLayoutForCurrentState();
-    if (currentTab === "home" && savedUser) {
-      renderCarouselSlides();
-      renderProducts();
-    }
-  };
 
   async function registerAndIdentifyUser(name, phone, area) {
     const cleanName = String(name || "").trim();
-    const normPhone = normalizePhone(phone) || ("user_" + Date.now());
+    const normPhone = normalizePhone(phone);
     const cleanArea = String(area || "").trim();
 
-    isAdminSession = false;
-    currentTab = "home";
     savedUser = { name: cleanName, phone: normPhone, area: cleanArea };
     localStorage.setItem("hb_saved_user", JSON.stringify(savedUser));
 
-    updateInboxBadge();
-    updateOrdersBadge();
-    syncUserPresence(true);
-    applyLayoutForCurrentState();
-    renderCarouselSlides();
-    renderProducts();
-
-    withTimeout(
-      set(ref(db, `users/${normPhone}`), {
+    try {
+      await set(ref(db, `users/${normPhone}`), {
         name: cleanName,
         phone: normPhone,
         area: cleanArea,
         updatedAt: Date.now()
-      }),
-      2500
-    ).catch((err) => console.warn("User sync note:", err));
+      });
+    } catch (err) {
+      console.error(err);
+    }
 
-    syncOneSignalLoginBackground(normPhone);
-  }
-
-  function syncOneSignalLoginBackground(normPhone) {
-    if (!window.OneSignalDeferred || !normPhone) return;
-    OneSignalDeferred.push(async function (OneSignal) {
-      try {
-        if (OneSignal?.Notifications && OneSignal.Notifications.permission !== "granted") {
-          await withTimeout(OneSignal.Notifications.requestPermission(), 2500);
-        }
-        if (OneSignal?.login) {
-          await withTimeout(OneSignal.login(normPhone), 2000);
-        }
-      } catch (err) {
-        console.warn("OneSignal background note:", err);
-      }
-    });
+    await enableMobilePushForAccount();
+    updateInboxBadge();
+    applyAuthLayout();
+    renderCarouselSlides();
+    renderProducts();
   }
 
   window.submitGatewayRegistration = async function (e) {
     e.preventDefault();
-    const btn = document.getElementById("gateSubmitBtn");
     const name = document.getElementById("gateNameInput").value;
     const phone = document.getElementById("gatePhoneInput").value;
     const area = document.getElementById("gateAreaInput").value;
-
-    btn.disabled = true;
-    btn.textContent = "جاري إنشاء الحساب...";
-    try {
-      await registerAndIdentifyUser(name, phone, area);
-      showToast(`أهلاً بك ${savedUser.name}! تم إنشاء حسابك وفتح العروض.`);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "إنشاء حساب جديد والدخول للعروض";
-    }
-  };
-
-  window.submitExistingAccountLogin = async function (e) {
-    e.preventDefault();
-    const btn = document.getElementById("existingLoginBtn");
-    const rawPhone = document.getElementById("existingPhoneInput").value;
-    const normPhone = normalizePhone(rawPhone);
-    const typedName = document.getElementById("existingNameInput").value.trim();
-
-    btn.disabled = true;
-    btn.textContent = "جاري تسجيل الدخول...";
-    try {
-      const matchedUser = registeredUsers.find((u) => normalizePhone(u.phone) === normPhone);
-      const finalName = typedName || matchedUser?.name || (savedUser?.phone === normPhone ? savedUser.name : "") || `عميل ${rawPhone}`;
-      const finalArea = matchedUser?.area || (savedUser?.phone === normPhone ? savedUser.area : "") || "بني سويف";
-
-      await registerAndIdentifyUser(finalName, normPhone, finalArea);
-      showToast(`تم تسجيل الدخول بحساب (${finalName})!`);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "دخول بالحساب الحالي";
-    }
-  };
-
-  window.submitGatewayAdminLogin = function (e) {
-    e.preventDefault();
-    const code = document.getElementById("gatewayAdminCodeInput").value;
-    if (code === ADMIN_PASSCODE) {
-      document.getElementById("gatewayAdminCodeInput").value = "";
-      isAdminSession = true;
-      applyLayoutForCurrentState();
-      showToast("تم دخول الإدارة وتفعيل الثيم الأسود!");
-    } else {
-      showToast("كود الإدارة غير صحيح!");
-    }
+    await registerAndIdentifyUser(name, phone, area);
+    showToast(`تم تعريف حسابك (${savedUser.name}) وفتح العروض!`);
   };
 
   function getMyNotifications() {
@@ -1797,7 +1143,7 @@
             : "";
           return `
             <div class="notif-list-item ${isUnread ? "unread" : ""}">
-              ${n.title ? `<h4>${n.title}</h4>` : ""}
+              <h4>${n.title || "إشعار"}</h4>
               <p>${n.body || ""}</p>
               <small>${timeStr}</small>
             </div>
@@ -1831,52 +1177,45 @@
 
   window.saveCustomerAccount = async function (e) {
     e.preventDefault();
-    const btn = document.getElementById("accSaveBtn");
     const name = document.getElementById("accNameInput").value;
     const phone = document.getElementById("accPhoneInput").value;
     const area = document.getElementById("accAreaInput").value;
-
-    btn.disabled = true;
-    btn.textContent = "جاري الحفظ...";
-    try {
-      await registerAndIdentifyUser(name, phone, area);
-      closeAccountModal();
-      showToast(`تم حفظ حسابك (${savedUser.name}) وتفعيل الإشعارات!`);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "حفظ الحساب وتفعيل الإشعارات";
-    }
+    await registerAndIdentifyUser(name, phone, area);
+    closeAccountModal();
+    showToast(`تم حفظ حسابك (${savedUser.name}) وتفعيل الإشعارات!`);
   };
 
   window.logoutCustomerAccount = function () {
     localStorage.removeItem("hb_saved_user");
     savedUser = null;
-    isAdminSession = false;
-    currentTab = "home";
     document.getElementById("gateNameInput").value = "";
     document.getElementById("gatePhoneInput").value = "";
     document.getElementById("gateAreaInput").value = "";
     updateInboxBadge();
-    updateOrdersBadge();
-    syncUserPresence(true);
-    showGatewayScreen();
-    switchGatewayMode("new");
-    showToast("تم تسجيل الخروج. اختر طريقة الدخول مرة أخرى.");
+    applyAuthLayout();
+    showToast("تم تسجيل الخروج. أدخل بياناتك لتعريف حساب جديد.");
   };
 
   window.enableMobilePushForAccount = async function () {
     if ("Notification" in window && Notification.permission !== "granted") {
-      try { await withTimeout(Notification.requestPermission(), 2500); } catch (e) {}
+      try { await Notification.requestPermission(); } catch (e) {}
     }
-    if (savedUser?.phone) {
-      syncOneSignalLoginBackground(normalizePhone(savedUser.phone));
-      showToast("تم بدء ربط موبايلك بإشعارات التطبيق!");
+    if (window.OneSignalDeferred && savedUser?.phone) {
+      OneSignalDeferred.push(async function (OneSignal) {
+        try {
+          await OneSignal.Notifications.requestPermission();
+          await OneSignal.login(normalizePhone(savedUser.phone));
+          showToast("تم ربط موبايلك بإشعارات التطبيق بنجاح!");
+        } catch (err) {
+          console.warn("Push permission note:", err);
+        }
+      });
     }
   };
 
   function showLiveBanner(title, body) {
     const banner = document.getElementById("liveNotifBanner");
-    document.getElementById("liveNotifMessage").innerHTML = title ? `<strong>${title}:</strong> ${body}` : `${body}`;
+    document.getElementById("liveNotifMessage").innerHTML = `<strong>${title}:</strong> ${body}`;
     banner.classList.add("show");
   }
 
@@ -1888,16 +1227,14 @@
     if (!("Notification" in window) || Notification.permission !== "granted") return;
     try {
       if ("serviceWorker" in navigator) {
-        const reg = await withTimeout(navigator.serviceWorker.ready, 2000);
-        if (reg && reg.showNotification) {
-          await reg.showNotification(title, {
-            body,
-            icon: "./icon-192.png",
-            dir: "rtl",
-            lang: "ar"
-          });
-          return;
-        }
+        const reg = await navigator.serviceWorker.ready;
+        await reg.showNotification(title, {
+          body,
+          icon: "./icon-192.png",
+          dir: "rtl",
+          lang: "ar"
+        });
+        return;
       }
       new Notification(title, { body });
     } catch (err) {
@@ -1914,138 +1251,6 @@
 
   function isSoldOut(p) {
     return Boolean(p.soldOut) || Number(p.current || 0) >= Number(p.target || 1);
-  }
-
-  function renderMyOrders() {
-    const container = document.getElementById("myOrdersContainer");
-    if (!container) return;
-    if (!savedUser) {
-      container.innerHTML = `<div class="empty-state">سجّل دخولك لعرض طلباتك.</div>`;
-      return;
-    }
-    const mine = getMyOrders();
-    if (mine.length === 0) {
-      container.innerHTML = `
-        <div class="empty-state">
-          <h3>لا توجد طلبات مسجلة لحسابك حتى الآن</h3>
-          <p>ابدأ بحجز أي سلعة من الصفحة الرئيسية وستظهر تفاصيلها هنا تلقائياً.</p>
-        </div>
-      `;
-      return;
-    }
-
-    container.innerHTML = mine
-      .map((ord) => {
-        const prod = products.find((p) => p.key === ord.productKey) || {};
-        const qty = Math.max(1, Number(ord.qty || 1));
-        const unitPrice = Number(prod.groupPrice || 0);
-        const unitDeposit = Number(prod.deposit || 0);
-        const totalDeposit = unitDeposit * qty;
-        const totalPrice = unitPrice * qty;
-        return `
-          <div class="order-item-card">
-            <div>
-              <h3 style="margin:0 0 4px; font-size:1.05rem;">${ord.productName || prod.name || "سلعة"} × ${qty}</h3>
-              <div style="font-size:0.85rem; color:var(--muted);">
-                المنطقة: <strong>${ord.area || savedUser.area || "-"}</strong>
-                ${prod.pickup ? ` • التسليم: <strong>${prod.pickup}</strong>` : ""}
-              </div>
-              <div style="font-size:0.85rem; margin-top:4px;">
-                إجمالي السعر: <strong>${totalPrice} ج</strong> • المقدم المطلوب: <strong>${totalDeposit} ج</strong>
-              </div>
-            </div>
-            <div style="text-align:left;">
-              <span class="status-pill ${ord.paid ? "status-paid" : "status-pending"}">
-                ${ord.paid ? "تم تأكيد المقدم ✓" : "في انتظار المقدم"}
-              </span>
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-  }
-
-  function renderHatHaPayView() {
-    const summaryBox = document.getElementById("hatHaPaySummaryBox");
-    const listEl = document.getElementById("hatHaPayItemsList");
-    if (!summaryBox || !listEl) return;
-
-    if (!savedUser) {
-      summaryBox.innerHTML = "";
-      listEl.innerHTML = `<div class="empty-state">سجّل دخولك لاستخدام هاتها باي.</div>`;
-      return;
-    }
-
-    const mine = getMyOrders();
-    let totalOrderValue = 0;
-    let totalDepositValue = 0;
-    let paidDepositValue = 0;
-
-    mine.forEach((ord) => {
-      const prod = products.find((p) => p.key === ord.productKey) || {};
-      const qty = Math.max(1, Number(ord.qty || 1));
-      const orderVal = Number(prod.groupPrice || 0) * qty;
-      const depVal = Number(prod.deposit || 0) * qty;
-      totalOrderValue += orderVal;
-      totalDepositValue += depVal;
-      if (ord.paid) paidDepositValue += depVal;
-    });
-
-    const remainingPay = Math.max(0, totalOrderValue - paidDepositValue);
-
-    summaryBox.innerHTML = `
-      <div class="panel-box" style="margin:0;">
-        <div style="font-size:0.82rem; color:var(--muted);">إجمالي قيمة الحجوزات</div>
-        <div style="font-size:1.35rem; font-weight:900;">${totalOrderValue} جنيه</div>
-      </div>
-      <div class="panel-box" style="margin:0;">
-        <div style="font-size:0.82rem; color:var(--muted);">إجمالي المقدمات / المدفوع</div>
-        <div style="font-size:1.35rem; font-weight:900; color:#16a34a;">${paidDepositValue} / ${totalDepositValue} جنيه</div>
-      </div>
-      <div class="panel-box" style="margin:0;">
-        <div style="font-size:0.82rem; color:var(--muted);">المتبقي عند الاستلام</div>
-        <div style="font-size:1.35rem; font-weight:900; color:#f59e0b;">${remainingPay} جنيه</div>
-      </div>
-    `;
-
-    if (mine.length === 0) {
-      listEl.innerHTML = `<div class="empty-state">لا توجد حجوزات حالية لحساب مقدماتها في هاتها باي.</div>`;
-      return;
-    }
-
-    listEl.innerHTML = mine
-      .map((ord) => {
-        const prod = products.find((p) => p.key === ord.productKey) || {};
-        const qty = Math.max(1, Number(ord.qty || 1));
-        const dep = Number(prod.deposit || 0) * qty;
-        return `
-          <div class="order-item-card">
-            <div>
-              <strong>${ord.productName || prod.name || "سلعة"}</strong> × ${qty}
-              <div style="font-size:0.84rem; color:var(--muted);">مقدم الحجز: <strong>${dep} جنيه</strong></div>
-            </div>
-            <span class="status-pill ${ord.paid ? "status-paid" : "status-pending"}">
-              ${ord.paid ? "مقدم مؤكد ✓" : "مطلوب سداد المقدم"}
-            </span>
-          </div>
-        `;
-      })
-      .join("");
-  }
-
-  function renderAccountTabView() {
-    const card = document.getElementById("accountProfileCard");
-    if (!card || !savedUser) return;
-    card.innerHTML = `
-      <div class="order-item-card">
-        <div>
-          <h3 style="margin:0 0 6px;">${savedUser.name}</h3>
-          <div style="font-size:0.9rem; color:var(--muted);">رقم الموبايل: <strong dir="ltr">${savedUser.phone}</strong></div>
-          <div style="font-size:0.9rem; color:var(--muted);">المنطقة / نقطة الاستلام: <strong>${savedUser.area || "-"}</strong></div>
-        </div>
-        <span class="status-pill status-paid">حساب مفعّل</span>
-      </div>
-    `;
   }
 
   function renderCarouselSlides() {
@@ -2234,18 +1439,14 @@
   function updateSavedUserBar() {
     const bar = document.getElementById("savedUserBar");
     const accBtn = document.getElementById("accountBtn");
-    if (isAdminSession) {
-      bar.style.display = "flex";
-      document.getElementById("savedUserText").innerHTML = `وضع الإدارة نشط • <strong>الثيم الأسود مفعّل</strong>`;
-      accBtn.textContent = "حساب الإدارة";
-    } else if (savedUser) {
+    if (savedUser) {
       bar.style.display = "flex";
       document.getElementById("savedUserText").innerHTML =
         `المستخدم الحالي: <strong>${savedUser.name}</strong> • موبايل: <strong>${savedUser.phone}</strong> • المنطقة: <strong>${savedUser.area || "-"}</strong>`;
-      accBtn.textContent = `حسابك (${savedUser.name.split(" ")[0]})`;
+      accBtn.textContent = `حسابي (${savedUser.name.split(" ")[0]})`;
     } else {
       bar.style.display = "none";
-      accBtn.textContent = "حسابك";
+      accBtn.textContent = "تسجيل حساب / دخول";
     }
   }
 
@@ -2452,25 +1653,25 @@
     }
   };
 
-  window.openAdminGate = () => {
-    document.getElementById("adminCodeInput").value = "";
-    document.getElementById("adminGateModal").classList.add("active");
-  };
+  window.openAdminGate = () => { document.getElementById("adminCodeInput").value = ""; document.getElementById("adminGateModal").classList.add("active"); };
   window.closeAdminGate = () => document.getElementById("adminGateModal").classList.remove("active");
   window.verifyAdminCode = function () {
     if (document.getElementById("adminCodeInput").value === ADMIN_PASSCODE) {
       closeAdminGate();
-      isAdminSession = true;
-      applyLayoutForCurrentState();
-      showToast("تم دخول الإدارة وتفعيل الثيم الأسود!");
+      document.getElementById("authGatewayScreen").style.display = "none";
+      document.getElementById("storeView").style.display = "none";
+      document.getElementById("adminView").classList.add("active");
+      populateAdminFilters();
+      renderRegisteredUsersTable();
+      renderAdminProductsTable();
+      renderSubscribersTable();
     } else {
       showToast("كود الوصول غير صحيح!");
     }
   };
-  window.exitAdminToCustomerStore = function () {
-    isAdminSession = false;
-    currentTab = "home";
-    applyLayoutForCurrentState();
+  window.switchToStore = function () {
+    document.getElementById("adminView").classList.remove("active");
+    applyAuthLayout();
     renderCarouselSlides();
     renderProducts();
   };
@@ -2485,148 +1686,29 @@
     document.getElementById("choicePromoBtn").classList.add("selected");
     document.getElementById("choiceDepositBtn").classList.remove("selected");
     selectedNotifPreset = "promo";
-    document.getElementById("customNotifTitle").value = "";
-    document.getElementById("customNotifText").value = `أهلاً ${name || "بك"}! يوجد عرض جديد ومهم متاح الآن.`;
+    document.getElementById("customNotifTitle").value = "تنبيه من هاتها بجملتها";
+    document.getElementById("customNotifText").value = `أهلاً ${name || "بك"}! يوجد عرض جديد ومهم متاح الآن على هاتها بجملتها.`;
     document.getElementById("mobileNotifModal").classList.add("active");
   };
-
-  function formatLastSeen(ts) {
-    if (!ts) return "غير معروف";
-    const numTs = typeof ts === "number" ? ts : Number(ts);
-    if (!Number.isFinite(numTs) || numTs <= 0) return "الآن";
-    const diffSec = Math.max(0, Math.floor((Date.now() - numTs) / 1000));
-    if (diffSec < 45) return "الآن";
-    if (diffSec < 3600) return `منذ ${Math.floor(diffSec / 60)} دقيقة`;
-    if (diffSec < 86400) return `منذ ${Math.floor(diffSec / 3600)} ساعة`;
-    return new Date(numTs).toLocaleString("ar-EG");
-  }
-
-  function isUserActiveNow(normPhone, presObj) {
-    if (!presObj || presObj.online !== true) return false;
-    const lastSeenNum = typeof presObj.lastSeen === "number" ? presObj.lastSeen : Number(presObj.lastSeen || 0);
-    if (!lastSeenNum) return true;
-    return (Date.now() - lastSeenNum) < 180000;
-  }
-
-  function renderAdminSummaryMetrics() {
-    const onlineEl = document.getElementById("kpiOnlineUsersCount");
-    const onlineSubEl = document.getElementById("kpiOnlineUsersSub");
-    const totalValEl = document.getElementById("kpiTotalOrdersValue");
-    const totalCntEl = document.getElementById("kpiTotalOrdersCount");
-    const depSumEl = document.getElementById("kpiDepositsSummary");
-    const remEl = document.getElementById("kpiRemainingTotal");
-    if (!onlineEl || !totalValEl) return;
-
-    const allPhones = new Set([
-      ...registeredUsers.map((u) => normalizePhone(u.phone)).filter(Boolean),
-      ...Object.keys(presenceMap || {}).map(normalizePhone).filter(Boolean)
-    ]);
-
-    let onlineCount = 0;
-    allPhones.forEach((ph) => {
-      if (isUserActiveNow(ph, presenceMap[ph])) {
-        onlineCount += 1;
-      }
-    });
-
-    let totalOrdersAmount = 0;
-    let totalDepositsAmount = 0;
-    let paidDepositsAmount = 0;
-
-    subscribers.forEach((ord) => {
-      const prod = products.find((p) => p.key === ord.productKey) || {};
-      const qty = Math.max(1, Number(ord.qty || 1));
-      const orderVal = Number(prod.groupPrice || 0) * qty;
-      const depVal = Number(prod.deposit || 0) * qty;
-      totalOrdersAmount += orderVal;
-      totalDepositsAmount += depVal;
-      if (ord.paid) paidDepositsAmount += depVal;
-    });
-
-    const remainingAmount = Math.max(0, totalOrdersAmount - paidDepositsAmount);
-
-    onlineEl.textContent = `${onlineCount}`;
-    if (onlineSubEl) {
-      onlineSubEl.textContent = `من أصل ${allPhones.size} حساب مسجل`;
-    }
-    totalValEl.textContent = `${totalOrdersAmount} ج`;
-    if (totalCntEl) {
-      totalCntEl.textContent = `${subscribers.length} حجز مسجل`;
-    }
-    if (depSumEl) {
-      depSumEl.textContent = `${paidDepositsAmount} / ${totalDepositsAmount} ج`;
-    }
-    if (remEl) {
-      remEl.textContent = `${remainingAmount} ج`;
-    }
-  }
 
   function renderRegisteredUsersTable() {
     const tbody = document.getElementById("registeredUsersTableBody");
     if (!tbody) return;
-
-    const mergedMap = new Map();
-    registeredUsers.forEach((u) => {
-      const ph = normalizePhone(u.phone || u.key);
-      if (!ph) return;
-      mergedMap.set(ph, {
-        phone: ph,
-        name: u.name || ph,
-        area: u.area || "-",
-        lastSeen: u.lastSeen || u.updatedAt || 0,
-        online: false
-      });
-    });
-
-    Object.entries(presenceMap || {}).forEach(([k, pVal]) => {
-      const ph = normalizePhone(pVal?.phone || k);
-      if (!ph) return;
-      const existing = mergedMap.get(ph) || { phone: ph, name: pVal?.name || ph, area: pVal?.area || "-", lastSeen: 0, online: false };
-      const pLastSeen = typeof pVal?.lastSeen === "number" ? pVal.lastSeen : Number(pVal?.lastSeen || 0);
-      mergedMap.set(ph, {
-        ...existing,
-        name: pVal?.name || existing.name,
-        area: pVal?.area || existing.area,
-        lastSeen: Math.max(Number(existing.lastSeen || 0), pLastSeen),
-        online: isUserActiveNow(ph, pVal)
-      });
-    });
-
-    const rowsArr = [...mergedMap.values()].sort((a, b) => {
-      if (a.online !== b.online) return a.online ? -1 : 1;
-      return Number(b.lastSeen || 0) - Number(a.lastSeen || 0);
-    });
-
-    if (!rowsArr.length) {
+    if (!registeredUsers.length) {
       tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد حسابات مسجلة بعد.</td></tr>`;
       return;
     }
-
-    tbody.innerHTML = rowsArr
+    tbody.innerHTML = registeredUsers
       .map((u) => {
-        const userOrders = subscribers.filter((s) => normalizePhone(s.phone) === u.phone);
-        const userTotal = userOrders.reduce((acc, ord) => {
-          const prod = products.find((p) => p.key === ord.productKey) || {};
-          const qty = Math.max(1, Number(ord.qty || 1));
-          return acc + Number(prod.groupPrice || 0) * qty;
-        }, 0);
-        const localPhone = u.phone.startsWith("20") ? "0" + u.phone.slice(2) : u.phone;
-        const badgeHtml = u.online
-          ? `<span class="online-badge">فاتح الآن</span>`
-          : `<span class="offline-badge">غير متصل</span>`;
-
+        const dt = u.updatedAt ? new Date(u.updatedAt).toLocaleString("ar-EG") : "-";
         return `
           <tr>
+            <td><strong>${u.name || "-"}</strong></td>
+            <td dir="ltr" style="text-align:right;">${u.phone || "-"}</td>
+            <td>${u.area || "-"}</td>
+            <td>${dt}</td>
             <td>
-              <strong>${u.name}</strong><br>
-              <small style="color:var(--muted);" dir="ltr">${localPhone}</small>
-              ${u.area && u.area !== "-" ? `<small style="color:var(--muted);"> • ${u.area}</small>` : ""}
-            </td>
-            <td>${badgeHtml}</td>
-            <td><strong>${formatLastSeen(u.lastSeen)}</strong></td>
-            <td><strong>${userTotal} ج</strong> <small style="color:var(--muted);">(${userOrders.length} طلب)</small></td>
-            <td>
-              <button type="button" class="btn-push btn-sm" onclick="openUserNotifByPhone('${u.phone}', '${(u.name || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'")}')">إرسال إشعار</button>
+              <button type="button" class="btn-push btn-sm" onclick="openUserNotifByPhone('${u.phone}', '${(u.name || "").replace(/'/g, "\'")}')">إرسال إشعار</button>
             </td>
           </tr>
         `;
@@ -2711,7 +1793,7 @@
   window.confirmAndSendMobileNotif = async function () {
     if (!activeNotifTarget) return;
     const { sub } = activeNotifTarget;
-    const customTitle = document.getElementById("customNotifTitle").value.trim();
+    const customTitle = document.getElementById("customNotifTitle").value.trim() || "هاتها بجملتها";
     const msgBody = document.getElementById("customNotifText").value.trim();
     if (!msgBody) return showToast("اكتب مضمون الرسالة أولاً.");
 
@@ -2738,7 +1820,8 @@
     if (!subscribers.length) return;
     const header = ["الاسم", "الموبايل", "السلعة", "الكمية", "العنوان", "حالة المقدم"];
     const rows = subscribers.map((s) => [s.name, s.phone, s.productName, s.qty || 1, s.area, s.paid ? "مدفوع" : "معلق"]);
-    const csv = "\uFEFF" + [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const csv = "﻿" + [header.join(","), ...rows.map((r) => r.join(","))].join("
+");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
     a.download = "customers.csv";
@@ -2795,7 +1878,7 @@
             <td dir="ltr" style="text-align:right;">${cleanLocalPhone}</td>
             <td>${prod.name} (الكمية: ${subQty})</td>
             <td>
-              <button class="btn-sm" style="background:${sub.paid ? "#dcfce7" : "#fee2e2"}; color:#1e293b;" onclick="togglePaid('${sub.key}', ${Boolean(sub.paid)})">
+              <button class="btn-sm" style="background:${sub.paid ? "#dcfce7" : "#fee2e2"};" onclick="togglePaid('${sub.key}', ${Boolean(sub.paid)})">
                 ${sub.paid ? "مدفوع ✓" : "في انتظار المقدم"}
               </button>
             </td>
@@ -2811,9 +1894,8 @@
       .join("");
   };
 
-  applyLayoutForCurrentState();
+  applyAuthLayout();
   updateInboxBadge();
-  updateOrdersBadge();
   renderCarouselSlides();
   renderProducts();
 </script>
