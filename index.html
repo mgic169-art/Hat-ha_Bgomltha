@@ -1363,7 +1363,8 @@
             appId: ONESIGNAL_APP_ID,
             serviceWorkerPath: "OneSignalSDKWorker.js",
             serviceWorkerParam: { scope: "/Hat-ha_Bgomltha/" },
-            allowLocalhostAsSecureOrigin: true
+            allowLocalhostAsSecureOrigin: true,
+            notifyButton: { enable: false }
           }),
           3000
         );
@@ -1390,7 +1391,7 @@
     if (cleanIds.length === 0) return;
 
     try {
-      await withTimeout(
+      const res = await withTimeout(
         fetch("https://api.onesignal.com/notifications", {
           method: "POST",
           headers: {
@@ -1401,13 +1402,17 @@
             app_id: ONESIGNAL_APP_ID,
             include_aliases: { external_id: cleanIds },
             target_channel: "push",
-            headings: { ar: title, en: title },
+            ...(title ? { headings: { ar: title, en: title } } : {}),
             contents: { ar: body, en: body },
             url: "https://mgic169-art.github.io/Hat-ha_Bgomltha/"
           })
         }),
-        3000
+        4000
       );
+      if (res && !res.ok) {
+        const errText = await res.text().catch(() => "");
+        console.warn("OneSignal response status:", res.status, errText);
+      }
     } catch (err) {
       console.error("OneSignal Push Error:", err);
     }
@@ -1792,7 +1797,7 @@
             : "";
           return `
             <div class="notif-list-item ${isUnread ? "unread" : ""}">
-              <h4>${n.title || "إشعار"}</h4>
+              ${n.title ? `<h4>${n.title}</h4>` : ""}
               <p>${n.body || ""}</p>
               <small>${timeStr}</small>
             </div>
@@ -1871,7 +1876,7 @@
 
   function showLiveBanner(title, body) {
     const banner = document.getElementById("liveNotifBanner");
-    document.getElementById("liveNotifMessage").innerHTML = `<strong>${title}:</strong> ${body}`;
+    document.getElementById("liveNotifMessage").innerHTML = title ? `<strong>${title}:</strong> ${body}` : `${body}`;
     banner.classList.add("show");
   }
 
@@ -2480,8 +2485,8 @@
     document.getElementById("choicePromoBtn").classList.add("selected");
     document.getElementById("choiceDepositBtn").classList.remove("selected");
     selectedNotifPreset = "promo";
-    document.getElementById("customNotifTitle").value = "تنبيه من هاتها بجملتها";
-    document.getElementById("customNotifText").value = `أهلاً ${name || "بك"}! يوجد عرض جديد ومهم متاح الآن على هاتها بجملتها.`;
+    document.getElementById("customNotifTitle").value = "";
+    document.getElementById("customNotifText").value = `أهلاً ${name || "بك"}! يوجد عرض جديد ومهم متاح الآن.`;
     document.getElementById("mobileNotifModal").classList.add("active");
   };
 
@@ -2706,7 +2711,7 @@
   window.confirmAndSendMobileNotif = async function () {
     if (!activeNotifTarget) return;
     const { sub } = activeNotifTarget;
-    const customTitle = document.getElementById("customNotifTitle").value.trim() || "هاتها بجملتها";
+    const customTitle = document.getElementById("customNotifTitle").value.trim();
     const msgBody = document.getElementById("customNotifText").value.trim();
     if (!msgBody) return showToast("اكتب مضمون الرسالة أولاً.");
 
